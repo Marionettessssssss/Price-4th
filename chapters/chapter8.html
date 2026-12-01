@@ -7,6 +7,456 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css" />
+  <style>/* Modern Bilingual Pricing Study Portal CSS */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --accent: #0ea5e9;
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --warning: #f59e0b;
+  --warning-bg: #fffbeb;
+  --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.15);
+  --accent: #38bdf8;
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-family: 'Inter', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding-bottom: 100px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Top Header */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.brand-badge {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-hover); color: #fff; }
+.btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Sticky Floating Chapter Selector Bar */
+.floating-nav-wrap {
+  position: sticky;
+  top: 12px;
+  z-index: 999;
+  padding: 0 16px;
+  margin-top: 14px;
+}
+.floating-nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+[data-theme="dark"] .floating-nav {
+  background: rgba(30, 41, 59, 0.88);
+}
+.nav-pill {
+  padding: 7px 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.18s;
+  border: 1px solid transparent;
+}
+.nav-pill:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.nav-pill.current {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Main Container */
+.container {
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 0 18px;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 32px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+.hero h1 { font-size: 1.85rem; line-height: 1.3; margin-bottom: 8px; }
+.hero p { opacity: 0.92; font-size: 1rem; max-width: 820px; }
+
+/* Bilingual Display Modes */
+body.lang-th .en-text { display: none !important; }
+body.lang-en .th-text { display: none !important; }
+.en-text { color: var(--text-muted); font-size: 0.94em; margin-top: 4px; }
+body.lang-en .en-text { color: var(--text); font-size: 1em; margin-top: 0; }
+
+/* Cards & Sections */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--primary-soft);
+  padding-bottom: 10px;
+}
+.card h3 {
+  font-size: 1.12rem;
+  margin: 18px 0 8px;
+  color: var(--text);
+}
+.callout {
+  background: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+  padding: 14px 18px;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+.callout-warn {
+  background: var(--warning-bg);
+  border-left: 4px solid var(--warning);
+  padding: 14px 18px;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+.formula-box {
+  background: var(--surface-alt);
+  border: 1px dashed var(--primary);
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.93rem;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-alt); font-weight: 700; color: var(--text); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--primary-soft); }
+
+/* Glossary Grid */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.vocab-term { font-weight: 800; color: var(--primary); font-size: 1rem; margin-bottom: 4px; }
+.vocab-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  margin-bottom: 6px;
+}
+
+/* Quiz Engine */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: var(--surface-alt);
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+}
+.mode-btn {
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+.q-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+.q-card.answered-correct { border-color: var(--success); }
+.q-card.answered-wrong { border-color: var(--danger); }
+.q-title { font-weight: 700; font-size: 1.03rem; margin-bottom: 12px; }
+.q-num {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 7px;
+  margin-right: 8px;
+  font-size: 0.88rem;
+}
+.options-list { display: flex; flex-direction: column; gap: 9px; }
+.opt-btn {
+  text-align: left;
+  padding: 11px 15px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.94rem;
+  transition: all 0.15s;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.opt-letter {
+  font-weight: 800;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+}
+.opt-btn.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+.opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+.opt-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+.opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+.feedback-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: none;
+}
+.feedback-box.show { display: block; }
+.fb-status { font-weight: 800; margin-bottom: 6px; font-size: 0.96rem; }
+.fb-status.ok { color: var(--success); }
+.fb-status.no { color: var(--danger); }
+.wrong-breakdown {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.9rem;
+}
+.wrong-breakdown li { margin-left: 18px; margin-bottom: 5px; }
+
+/* Hub Cards */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hub-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
+.hub-ch-num { font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+.hub-card h3 { font-size: 1.15rem; margin: 6px 0 8px; }
+.hub-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--text-muted); }
+
+/* Quick Jump Dock */
+.quick-dock {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 998;
+  display: flex;
+  gap: 8px;
+}
+.dock-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dock-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+ul.clean-list { margin-left: 20px; margin-top: 6px; }
+ul.clean-list li { margin-bottom: 6px; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.4rem; }
+  .card { padding: 18px; }
+}
+</style>
 </head>
 <body data-chapter="ch8" id="top">
   <header class="topbar">
@@ -186,10 +636,10 @@
 
     
     <section class="card" id="quiz-section">
-      <h2>📝 แบบฝึกหัดทบทวน 50 ข้อ (5 ตัวเลือก) / 50-Question Multiple Choice Practice</h2>
+      <h2>📝 แบบฝึกหัดทบทวน 30 ข้อ (5 ตัวเลือก) / 30-Question Multiple Choice Practice</h2>
       <div class="quiz-header">
         <div>
-          <div id="scoreDisplay" style="font-size:0.95rem;">ทำแล้ว <strong>0/50</strong> ข้อ</div>
+          <div id="scoreDisplay" style="font-size:0.95rem;">ทำแล้ว <strong>0/30</strong> ข้อ</div>
           <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">เลือกโหมดการแสดงเฉลยได้ตลอดเวลา (ระบบบันทึกความคืบหน้าอัตโนมัติ)</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -200,7 +650,1236 @@
           <button type="button" class="btn" onclick="resetQuiz()">🔄 ล้างคำตอบ / Reset</button>
         </div>
       </div>
-      <div id="quizContainer"></div>
+      <div id="quizContainer"><div class="q-card" id="q-card-0">
+          <div class="q-title">
+            <span class="q-num">ข้อ 1</span>
+            <span class="th-text">แนวคิดพื้นฐานของ Van Westendorp Model (PSM) แตกต่างจากวิธี Direct Asking (บทที่ 6) และ Gabor-Granger Model (บทที่ 7) อย่างไร?</span>
+            <div class="en-text">How does the foundational concept of the Van Westendorp Model (PSM) differ from Direct Asking (Ch.6) and Gabor-Granger (Ch.7)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(0, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Van Westendorp ใช้คำถามเพียง 1 ข้อคือ 'ต้นทุนการผลิตสินค้านี้คือเท่าใด?'</span>
+                <div class="en-text">Van Westendorp asks only one question: 'What is the production cost?'</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Van Westendorp ใช้ได้เฉพาะกับสินค้าเกษตรกรรมเท่านั้น</span>
+                <div class="en-text">Van Westendorp works only for agricultural commodities</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Van Westendorp บังคับให้ลูกค้าจัดอันดับการ์ดสินค้า 8 ใบพร้อมกัน</span>
+                <div class="en-text">Van Westendorp forces respondents to rank 8 product cards simultaneously</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Van Westendorp มองว่าคุณค่าในใจผู้บริโภคเป็น 'ช่วงราคา (Price Range)' ที่มีขอบเขตล่างและบน ไม่ใช่จุดราคาสูงสุดเพียงจุดเดียว</span>
+                <div class="en-text">Van Westendorp views perceived value as an acceptable 'price range' with upper and lower bounds rather than a single maximum price point</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Van Westendorp คำนวณเฉพาะกำไรสุทธิต่อหน่วยจากงบกำไรขาดทุน</span>
+                <div class="en-text">Van Westendorp calculates only net profit per unit from income statements</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-0"></div>
+        </div>
+<div class="q-card" id="q-card-1">
+          <div class="q-title">
+            <span class="q-num">ข้อ 2</span>
+            <span class="th-text">เหตุใดคำถามทั้ง 4 ข้อในแบบสอบถาม Van Westendorp Model จึงต้องเน้นคำว่า 'จุดเริ่มต้น (Starting)' ในทุกข้อ?</span>
+            <div class="en-text">Why must all four questions in the van Westendorp survey emphasize the word 'starting'?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(1, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพราะสินค้าทุกชนิดมีราคาเริ่มต้นที่ 0 บาท</span>
+                <div class="en-text">Because all products start at 0 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะกฎหมายคุ้มครองผู้บริโภคบังคับให้พิมพ์คำว่า 'เริ่มต้น' ตัวหนา</span>
+                <div class="en-text">Because consumer protection laws mandate bolding the word 'starting'</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพื่อหลีกเลี่ยงการคำนวณความถี่สะสมใน Excel</span>
+                <div class="en-text">To avoid calculating cumulative frequencies in Excel</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพื่อให้ผู้ตอบกรอกราคาต่ำที่สุดเพียงตัวเลขเดียวทั้ง 4 ช่อง</span>
+                <div class="en-text">So respondents enter the exact same lowest number in all four blanks</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพื่อให้ผู้ตอบระบุจุดเปลี่ยนผ่านทางความรู้สึกที่ 'เริ่ม' รู้สึกว่าถูก ถูกเกินไป แพง หรือแพงเกินไป ได้อย่างแม่นยำตามเส้นจำนวน</span>
+                <div class="en-text">So respondents pinpoint the exact threshold where each price perception ('too cheap', 'cheap', 'expensive', 'too expensive') begins</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-1"></div>
+        </div>
+<div class="q-card" id="q-card-2">
+          <div class="q-title">
+            <span class="q-num">ข้อ 3</span>
+            <span class="th-text">ข้อใดระบุทิศทางการคำนวณ 'ความถี่สะสม' (Cumulative Frequency) ใน Step 4 ของ Van Westendorp Model ได้ถูกต้อง?</span>
+            <div class="en-text">Which option correctly states the cumulative frequency summation directions in Step 4 of the van Westendorp Model?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(2, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">'Too Cheap' และ 'Too Expensive' บวกจากบนลงล่าง ส่วน 'Cheap' และ 'Expensive' บวกจากล่างขึ้นบน</span>
+                <div class="en-text">'Too Cheap' & 'Too Expensive' sum top-down; 'Cheap' & 'Expensive' sum bottom-up</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ทั้ง 4 คำถามต้องบวกสะสมจากราคาต่ำสุดขึ้นไปหาสูงสุดเหมือนกันทั้งหมด</span>
+                <div class="en-text">All four questions sum from lowest price up to highest price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ทั้ง 4 คำถามต้องบวกสะสมจากราคาสูงสุดลงมาหาต่ำสุดเหมือนกันทั้งหมด</span>
+                <div class="en-text">All four questions sum from highest price down to lowest price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">'Too Cheap' และ 'Cheap' บวกสะสมจากราคาสูงสุดลงมาต่ำสุด ส่วน 'Expensive' และ 'Too Expensive' บวกสะสมจากราคาต่ำสุดขึ้นไปสูงสุด</span>
+                <div class="en-text">'Too Cheap' & 'Cheap' sum from highest price down to lowest; 'Expensive' & 'Too Expensive' sum from lowest price up to highest</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่ต้องคำนวณความถี่สะสม ให้พล็อตกราฟจากความถี่ดิบโดยตรง</span>
+                <div class="en-text">Do not compute cumulative frequencies; plot raw frequencies directly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-2"></div>
+        </div>
+<div class="q-card" id="q-card-3">
+          <div class="q-title">
+            <span class="q-num">ข้อ 4</span>
+            <span class="th-text">จุดราคาเหมาะสมที่สุด (Optimal Price Point: OPP) บนกราฟ Price Sensitivity Meter (Figure 8.2) เกิดจากจุดตัดของเส้นกราฟคู่ใด?</span>
+            <div class="en-text">On the Price Sensitivity Meter graph (Figure 8.2), the Optimal Price Point (OPP) is the intersection of which two curves?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(3, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เส้น 'Too Cheap' ตัดกับเส้น 'Too Expensive'</span>
+                <div class="en-text">The 'Too Cheap' curve intersecting the 'Too Expensive' curve</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เส้น 'Cheap' ตัดกับเส้น 'Too Expensive'</span>
+                <div class="en-text">The 'Cheap' curve intersecting the 'Too Expensive' curve</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เส้น 'Too Cheap' ตัดกับเส้น 'Expensive'</span>
+                <div class="en-text">The 'Too Cheap' curve intersecting the 'Expensive' curve</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เส้น 'Cheap' ตัดกับเส้น 'Expensive'</span>
+                <div class="en-text">The 'Cheap' curve intersecting the 'Expensive' curve</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เส้น 'Total Revenue' ตัดกับเส้น 'Total Cost'</span>
+                <div class="en-text">Total Revenue intersecting Total Cost</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-3"></div>
+        </div>
+<div class="q-card" id="q-card-4">
+          <div class="q-title">
+            <span class="q-num">ข้อ 5</span>
+            <span class="th-text">จุดขอบล่าง (Point of Marginal Cheapness: PMC) และจุดขอบบน (Point of Marginal Expensiveness: PME) เกิดจากเส้นกราฟคู่ใดตัดกันตามลำดับ?</span>
+            <div class="en-text">Which curve intersections define the Point of Marginal Cheapness (PMC) and Point of Marginal Expensiveness (PME), respectively?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(4, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">PMC = 'Too Cheap' ตัดกับ 'Expensive' | PME = 'Cheap' ตัดกับ 'Too Expensive'</span>
+                <div class="en-text">PMC = 'Too Cheap' × 'Expensive' | PME = 'Cheap' × 'Too Expensive'</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">PMC = 'Too Cheap' ตัดกับ 'Too Expensive' | PME = 'Cheap' ตัดกับ 'Expensive'</span>
+                <div class="en-text">PMC = 'Too Cheap' × 'Too Expensive' | PME = 'Cheap' × 'Expensive'</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">PMC = 'Too Cheap' ตัดกับ 'Cheap' | PME = 'Expensive' ตัดกับ 'Too Expensive'</span>
+                <div class="en-text">PMC = 'Too Cheap' × 'Cheap' | PME = 'Expensive' × 'Too Expensive'</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">PMC = 'Cheap' ตัดกับ 'Too Expensive' | PME = 'Too Cheap' ตัดกับ 'Expensive'</span>
+                <div class="en-text">PMC = 'Cheap' × 'Too Expensive' | PME = 'Too Cheap' × 'Expensive'</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">PMC และ PME คือจุดเดียวกันที่ราคา 0 บาท</span>
+                <div class="en-text">PMC and PME are the same point at 0 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-4"></div>
+        </div>
+<div class="q-card" id="q-card-5">
+          <div class="q-title">
+            <span class="q-num">ข้อ 6</span>
+            <span class="th-text">จากกรณีศึกษาร้านรองเท้ากีฬาในบทที่ 8.2 (PMC = 1,200 บาท, OPP = 1,600 บาท, PME = 2,000 บาท) หากร้านต้องการจัดโปรโมชันลดราคา 20% จากราคาปกติ (1,600 บาท) เหตุใดจึงทำได้อย่างปลอดภัย และข้อควรระวังในการทำโปรโมชันลดราคาคืออะไร?</span>
+            <div class="en-text">In the sports shoe case (PMC = 1,200, OPP = 1,600, PME = 2,000 Baht), why is a 20% discount off OPP safe, and what is the key promotional warning?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(5, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ลด 20% เหลือ 1,280 บาท ซึ่งเกิน PME (2,000 บาท) ทำให้ลูกค้าคิดว่าแพงเกินไป</span>
+                <div class="en-text">1,280 Baht exceeds PME (2,000 Baht), making it seem too expensive</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ลด 20% เหลือ 1,280 บาท ซึ่งยังสูงกว่า PMC (1,200 บาท) จึงปลอดภัย แต่ต้องระวังห้ามลดราคาต่ำกว่า PMC เพราะลูกค้าจะสงสัยในคุณภาพสินค้า</span>
+                <div class="en-text">A 20% discount yields 1,280 Baht, staying above PMC (1,200 Baht); businesses must avoid discounting below PMC because buyers will doubt product quality</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ลด 20% เหลือ 1,400 บาท และควรลดต่ำกว่า 1,200 บาทให้มากที่สุดเพื่อให้ดูหรูหรา</span>
+                <div class="en-text">20% off is 1,400 Baht, and discounting far below 1,200 Baht builds luxury prestige</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ห้ามจัดโปรโมชันลดราคาในทุกกรณีเมื่อใช้โมเดล Van Westendorp</span>
+                <div class="en-text">Promotional discounts are strictly forbidden under Van Westendorp</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ควรขึ้นราคาจาก 1,600 เป็น 2,500 บาทในช่วงโปรโมชันลดราคา</span>
+                <div class="en-text">Raise price from 1,600 to 2,500 Baht during a discount sale</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-5"></div>
+        </div>
+<div class="q-card" id="q-card-6">
+          <div class="q-title">
+            <span class="q-num">ข้อ 7</span>
+            <span class="th-text">จากงานวิจัยโรงแรม 3 ดาว และ 5 ดาว (Dominique-Ferreira & Antunes, 2019 - Figure 8.4) พบว่าช่วงราคาที่ยอมรับได้ของโรงแรม 3 ดาวคือ 40–55 ยูโร ส่วนโรงแรม 5 ดาวคือ 90–120 ยูโร ผลลัพธ์นี้ส่งผลต่อการทำ Seasonal Pricing อย่างไร?</span>
+            <div class="en-text">In Figure 8.4 (Dominique-Ferreira & Antunes, 2019), 3-star hotels have an acceptable range of 40–55 € vs. 90–120 € for 5-star hotels. How does this affect Seasonal Pricing?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(6, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">โรงแรม 3 ดาวมีช่วงราคาแคบกว่า (กว้าง 15 ยูโร) จึงมีความยืดหยุ่นในการปรับราคาขึ้นลงตามฤดูกาลน้อยกว่าโรงแรม 5 ดาว (กว้าง 30 ยูโร)</span>
+                <div class="en-text">3-star hotels have a narrower range (15 € span) and thus less flexibility to adjust seasonal prices than 5-star hotels (30 € span)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">โรงแรม 5 ดาวห้ามปรับราคาตามฤดูกาลโดยเด็ดขาด</span>
+                <div class="en-text">5-star hotels are forbidden from seasonal pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ขนาดของช่วงราคาไม่มีผลต่อกลยุทธ์การตั้งราคาตามฤดูกาล</span>
+                <div class="en-text">Price range width has no effect on seasonal pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">โรงแรม 3 ดาวสามารถขึ้นราคาเป็น 120 ยูโรได้โดยลูกค้ายังรู้สึกคุ้มค่า</span>
+                <div class="en-text">3-star hotels can charge 120 € while maintaining perceived value</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">โรงแรม 3 ดาวควรตั้งราคาต่ำกว่า 10 ยูโรเพื่อดึงดูดนักท่องเที่ยว</span>
+                <div class="en-text">3-star hotels should price below 10 €</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-6"></div>
+        </div>
+<div class="q-card" id="q-card-7">
+          <div class="q-title">
+            <span class="q-num">ข้อ 8</span>
+            <span class="th-text">ในการนับจำนวนผู้ตอบที่แต่ละระดับราคาใน Microsoft Excel (Step 3 - Table 8.2) ผู้เขียนแนะนำให้ใช้สูตรใด?</span>
+            <div class="en-text">Which Microsoft Excel formula does Step 3 (Table 8.2) recommend for counting respondent frequencies at each price point?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(7, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">=COUNTIF(range, price)</span>
+                <div class="en-text">=COUNTIF(range, price)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">=NPV(rate, values)</span>
+                <div class="en-text">=NPV(rate, values)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">=VLOOKUP(price, table, 2)</span>
+                <div class="en-text">=VLOOKUP(price, table, 2)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">=LINEST(known_y's, known_x's)</span>
+                <div class="en-text">=LINEST(known_y's, known_x's)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">=INTERCEPT(Y, X)</span>
+                <div class="en-text">=INTERCEPT(Y, X)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-7"></div>
+        </div>
+<div class="q-card" id="q-card-8">
+          <div class="q-title">
+            <span class="q-num">ข้อ 9</span>
+            <span class="th-text">หากร้านกาแฟวิเคราะห์ PSM แล้วได้ค่า PMC = 45 บาท, OPP = 65 บาท และ PME = 90 บาท และต้องการใช้กลยุทธ์ 'Product Line Pricing' (แบ่งเมนู 3 ระดับ) ควรตั้งราคาเมนูแต่ละระดับอย่างไรตามบทที่ 8.2?</span>
+            <div class="en-text">A coffee shop finds PMC = 45, OPP = 65, and PME = 90 Baht. How should it price a 3-tier Product Line according to Section 8.2?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(8, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เมนูประหยัด (Value) ใกล้ PMC ที่ 45 บาท, เมนูมาตรฐาน (Standard) ที่ OPP 65 บาท และเมนูพรีเมียม (Premium) ใกล้ PME ที่ 90 บาท</span>
+                <div class="en-text">Value menu near PMC (45 Baht), Standard menu at OPP (65 Baht), and Premium menu near PME (90 Baht)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ตั้งเมนูประหยัด 20 บาท เมนูมาตรฐาน 30 บาท และเมนูพรีเมียม 40 บาท</span>
+                <div class="en-text">Price Value at 20, Standard at 30, and Premium at 40 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ตั้งทุกเมนูสูงกว่า 150 บาททั้งหมด</span>
+                <div class="en-text">Price all menus above 150 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ตั้งเมนูประหยัด 90 บาท และเมนูพรีเมียม 45 บาท</span>
+                <div class="en-text">Price Value at 90 Baht and Premium at 45 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ตั้งราคาทั้ง 3 เมนูเท่ากันที่ 65 บาททั้งหมด</span>
+                <div class="en-text">Price all three menus identically at 65 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-8"></div>
+        </div>
+<div class="q-card" id="q-card-9">
+          <div class="q-title">
+            <span class="q-num">ข้อ 10</span>
+            <span class="th-text">บริษัทอิเล็กทรอนิกส์เปิดตัวหูฟังไร้สายรุ่นใหม่ โดยมีช่วงราคาที่ยอมรับได้ 1,500–2,500 บาท และ OPP = 2,000 บาท หากต้องการสร้างภาพลักษณ์พรีเมียมช่วงเปิดตัวแล้วค่อยขยายฐานลูกค้าภายหลัง ควรวางกลยุทธ์อย่างไร (Section 8.2)?</span>
+            <div class="en-text">An electronics firm launches wireless headphones with an acceptable range of 1,500–2,500 Baht and OPP = 2,000 Baht. How should it price at launch vs. post-launch (Section 8.2)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(9, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ตั้งราคา 2,000 บาทช่วงเปิดตัว แล้วขึ้นเป็น 2,500 บาทเมื่อสินค้าตกรุ่น</span>
+                <div class="en-text">Price at 2,000 Baht at launch and raise to 2,500 Baht when obsolete</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ช่วงเปิดตัวตั้งราคาใกล้ PME (2,500 บาท) เพื่อสร้างภาพลักษณ์พรีเมียม แล้วค่อยปรับลดลงมาใกล้ OPP (2,000 บาท) เพื่อขยายฐานลูกค้า</span>
+                <div class="en-text">Launch near PME (2,500 Baht) to establish a premium image, then gradually adjust down toward OPP (2,000 Baht) to attract a broader market</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">แจกฟรีช่วงเปิดตัว 10,000 เครื่อง</span>
+                <div class="en-text">Give away 10,000 units free at launch</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ช่วงเปิดตัวตั้งราคา 500 บาท แล้วค่อยขึ้นเป็น 5,000 บาทในเดือนถัดไป</span>
+                <div class="en-text">Launch at 500 Baht then jump to 5,000 Baht next month</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ตั้งราคา 1,500 บาทตลอดชีวิตและห้ามเปลี่ยนแปลง</span>
+                <div class="en-text">Fix price at 1,500 Baht forever</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-9"></div>
+        </div>
+<div class="q-card" id="q-card-10">
+          <div class="q-title">
+            <span class="q-num">ข้อ 11</span>
+            <span class="th-text">ใน Table 8.1 (กลุ่มตัวอย่าง 10 คน) ผู้ตอบคนที่ 1 ระบุราคา 100, 150, 300, 400 บาท ช่วงราคาใดที่ผู้ตอบรายนี้รู้สึกว่าเป็นราคา 'ปกติ (Normal)'?</span>
+            <div class="en-text">In Table 8.1 (Respondent 1: 100, 150, 300, 400 Baht), which price range represents 'Normal'?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(10, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">สูงกว่า 400 บาท</span>
+                <div class="en-text">Above 400 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ต่ำกว่า 100 บาท</span>
+                <div class="en-text">Below 100 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">300 – 400 บาท</span>
+                <div class="en-text">300 – 400 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">150 – 300 บาท</span>
+                <div class="en-text">150 – 300 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">100 – 150 บาท</span>
+                <div class="en-text">100 – 150 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-10"></div>
+        </div>
+<div class="q-card" id="q-card-11">
+          <div class="q-title">
+            <span class="q-num">ข้อ 12</span>
+            <span class="th-text">ในการสร้างตารางความถี่ Step 3 (Table 8.2) เหตุใดจึงต้องใส่เลข '0' ในช่องราคาที่ไม่มีผู้ตอบเลย (เช่น 450 บาท และ 650 บาท) และกำหนดช่วงห่างราคาให้เท่ากัน (เช่น ทีละ 50 บาท)?</span>
+            <div class="en-text">In Step 3 (Table 8.2), why must we enter '0' for price intervals with no responses (e.g., 450 and 650 Baht) and use equal intervals (50 Baht)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(11, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพื่อทำให้กราฟดูซับซ้อนขึ้น</span>
+                <div class="en-text">To make the chart look complicated</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะสูตร COUNTIF จะพังถ้าไม่มีเลข 0</span>
+                <div class="en-text">Because COUNTIF crashes without zeros</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพื่อให้สามารถพล็อตกราฟเส้นที่มีแกน X ระยะห่างสม่ำเสมอและถูกต้องตามสัดส่วนราคาจริง</span>
+                <div class="en-text">So the line chart plots evenly spaced X-axis intervals proportional to actual prices</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพื่อหลอกโปรแกรม Excel ว่ามีผู้ตอบเพิ่มขึ้น</span>
+                <div class="en-text">To trick Excel into counting extra respondents</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-11"></div>
+        </div>
+<div class="q-card" id="q-card-12">
+          <div class="q-title">
+            <span class="q-num">ข้อ 13</span>
+            <span class="th-text">จาก Table 8.2 และ 8.3 (n = 10 คน) สำหรับคำถาม 'Too Cheap' มีผู้ตอบที่ 200 บาท (3 คน), 150 บาท (1 คน), 100 บาท (4 คน), 50 บาท (2 คน) ความถี่สะสมที่ราคา 100 บาทคือเท่าใด?</span>
+            <div class="en-text">In Tables 8.2–8.3 (n = 10), 'Too Cheap' counts are 3 at 200, 1 at 150, 4 at 100, and 2 at 50 Baht. What is the cumulative frequency at 100 Baht?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(12, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">10 คน (100%)</span>
+                <div class="en-text">10 respondents (100%)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">2 คน (20%)</span>
+                <div class="en-text">2 respondents (20%)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">8 คน (80%)</span>
+                <div class="en-text">8 respondents (80%)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">4 คน (40%)</span>
+                <div class="en-text">4 respondents (40%)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">3 คน (30%)</span>
+                <div class="en-text">3 respondents (30%)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-12"></div>
+        </div>
+<div class="q-card" id="q-card-13">
+          <div class="q-title">
+            <span class="q-num">ข้อ 14</span>
+            <span class="th-text">จาก Table 8.2 และ 8.3 (n = 10 คน) สำหรับคำถาม 'Expensive' มีผู้ตอบที่ 150 บาท (1 คน), 250 บาท (1 คน), 300 บาท (2 คน), 400 บาท (3 คน) ความถี่สะสมที่ราคา 300 บาทคือเท่าใด?</span>
+            <div class="en-text">In Tables 8.2–8.3 (n = 10), 'Expensive' counts are 1 at 150, 1 at 250, 2 at 300, and 3 at 400 Baht. What is the cumulative frequency at 300 Baht?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(13, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">6 คน (60%)</span>
+                <div class="en-text">6 respondents (60%)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">10 คน (100%)</span>
+                <div class="en-text">10 respondents (100%)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">4 คน (40%)</span>
+                <div class="en-text">4 respondents (40%)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">2 คน (20%)</span>
+                <div class="en-text">2 respondents (20%)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">7 คน (70%)</span>
+                <div class="en-text">7 respondents (70%)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-13"></div>
+        </div>
+<div class="q-card" id="q-card-14">
+          <div class="q-title">
+            <span class="q-num">ข้อ 15</span>
+            <span class="th-text">ในการประยุกต์ใช้ PSM ร่วมกับกลยุทธ์ 'International Pricing' (เช่น บริษัทซอฟต์แวร์ขายในไทยได้ OPP 1,400 บาท และสิงคโปร์ได้ OPP 65 ดอลลาร์สิงคโปร์) ควรใช้ประโยชน์อย่างไร (Section 8.2)?</span>
+            <div class="en-text">In International Pricing (e.g., software OPP = 1,400 Baht in Thailand vs. 65 SGD in Singapore), how should PSM results be used (Section 8.2)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(14, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ใช้ค่า OPP และช่วงราคาที่ยอมรับได้ของแต่ละประเทศเป็นเกณฑ์ตั้งราคาให้สอดคล้องกับอำนาจซื้อและการรับรู้คุณค่าของตลาดนั้น ๆ</span>
+                <div class="en-text">Use each country's local OPP and acceptable price band as the benchmark, aligning prices and discounts with local purchasing power</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">บังคับขายราคา 1,400 ดอลลาร์สิงคโปร์ในสิงคโปร์</span>
+                <div class="en-text">Charge 1,400 SGD in Singapore</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">นำค่า OPP ของไทยและสิงคโปร์มาหาร 2 แล้วขายราคาเดียวทั่วโลก</span>
+                <div class="en-text">Average Thai and Singapore OPPs into one global price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ห้ามขายซอฟต์แวร์ในประเทศที่มี OPP ต่ำกว่า</span>
+                <div class="en-text">Stop selling in countries with lower OPPs</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-14"></div>
+        </div>
+<div class="q-card" id="q-card-15">
+          <div class="q-title">
+            <span class="q-num">ข้อ 16</span>
+            <span class="th-text">ในการประยุกต์ใช้ PSM ร่วมกับ 'Bundled Pricing' (ตัวอย่างร้านอาหารชุดกลางวัน: ช่วง 180–250 บาท, OPP 220 บาท) ร้านออกแบบชุดเมนูอย่างไร (Section 8.2)?</span>
+            <div class="en-text">In Bundled Pricing (lunch set range 180–250 Baht, OPP 220 Baht), how does the restaurant structure its sets (Section 8.2)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(15, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ตั้งชุดมาตรฐาน (อาหารจานหลัก + เครื่องดื่ม) ที่ OPP 220 บาท และเสนอชุดอัปเกรดเพิ่มของหวานที่ 250 บาท (ใกล้ PME) เพื่อเพิ่มความคุ้มค่า</span>
+                <div class="en-text">Price the standard set (main + drink) at OPP (220 Baht) and offer an upgraded set with dessert at 250 Baht (near PME)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ตั้งชุดมาตรฐาน 100 บาท และชุดอัปเกรด 500 บาท</span>
+                <div class="en-text">Price standard at 100 Baht and upgrade at 500 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ตั้งราคา 250 บาทโดยไม่ให้อาหารจานหลัก</span>
+                <div class="en-text">Charge 250 Baht without a main course</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ยกเลิกชุดอาหารกลางวันทั้งหมด</span>
+                <div class="en-text">Cancel all lunch sets</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-15"></div>
+        </div>
+<div class="q-card" id="q-card-16">
+          <div class="q-title">
+            <span class="q-num">ข้อ 17</span>
+            <span class="th-text">ในการออกแบบแบบสอบถาม PSM แบบมีตัวเลือกช่วงราคาให้วงกลม (เช่น งานวิจัยค่าหอพักในตุรกี Figure 8.3: 150 ถึง 600 ลีรา ห่างทีละ 50 ลีรา) มีข้อดีอย่างไร?</span>
+            <div class="en-text">What is the advantage of offering predefined equal-interval price options in a PSM questionnaire (e.g., Turkish dormitory study 150–600 Lira in Figure 8.3)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(16, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่ต้องใช้กลุ่มตัวอย่างอีกต่อไป</span>
+                <div class="en-text">Eliminates the need for respondents</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ช่วยให้ผู้ตอบตัดสินใจเลือกได้ง่าย ลดความสับสน และทำให้ข้อมูลที่ได้มีรูปแบบสม่ำเสมอพร้อมวิเคราะห์กราฟทันที</span>
+                <div class="en-text">Makes responding easier, reduces uncertainty errors, and yields consistent interval data ready for immediate analysis</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ทำให้ผู้ตอบไม่สามารถตอบราคาแพงได้</span>
+                <div class="en-text">Prevents respondents from picking expensive options</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">บังคับให้ทุกคนเลือก 150 ลีราเหมือนกันหมด</span>
+                <div class="en-text">Forces everyone to pick 150 Lira</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-16"></div>
+        </div>
+<div class="q-card" id="q-card-17">
+          <div class="q-title">
+            <span class="q-num">ข้อ 18</span>
+            <span class="th-text">หากในกราฟ PSM จุดตัด 'Cheap' กับ 'Expensive' (IPP) อยู่ที่ราคา 275 บาท และมีสัดส่วนผู้ตอบ 30% หมายความว่าอย่างไร?</span>
+            <div class="en-text">If the 'Cheap' × 'Expensive' intersection (IPP) occurs at 275 Baht with 30% of respondents, what does this mean?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(17, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ที่ราคา 275 บาท มีผู้ตอบ 30% รู้สึกว่าราคานี้ถูก และอีก 30% รู้สึกว่าราคานี้แพงเท่ากันพอดี</span>
+                <div class="en-text">At 275 Baht, 30% of respondents consider the price cheap and an equal 30% consider it expensive</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ต้นทุนการผลิตเท่ากับ 275 บาท</span>
+                <div class="en-text">Production cost is 275 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">กำไรสุทธิของบริษัทเท่ากับ 30%</span>
+                <div class="en-text">Company net profit is 30%</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">มีผู้ตอบ 30% ปฏิเสธไม่ซื้อสินค้าเด็ดขาด</span>
+                <div class="en-text">30% refuse to buy at all</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-17"></div>
+        </div>
+<div class="q-card" id="q-card-18">
+          <div class="q-title">
+            <span class="q-num">ข้อ 19</span>
+            <span class="th-text">หากธุรกิจตั้งราคาขายสูงเกินจุด PME (Point of Marginal Expensiveness) จะเกิดผลกระทบอย่างไรต่อการรับรู้ของผู้บริโภค?</span>
+            <div class="en-text">What happens to consumer perception if a business sets its price above the Point of Marginal Expensiveness (PME)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(18, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ยอดขายจะเพิ่มขึ้น 100% ทันที</span>
+                <div class="en-text">Sales double immediately</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ผู้บริโภคจะรู้สึกว่าสินค้าถูกจนสงสัยในคุณภาพ</span>
+                <div class="en-text">Consumers feel it is too cheap and doubt quality</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ผู้บริโภคส่วนใหญ่จะมองว่าราคาแพงเกินเหตุและไม่สมเหตุสมผล ทำให้ยอดขายลดลงอย่างรวดเร็ว</span>
+                <div class="en-text">Consumers perceive the price as unreasonably high and unjustified, causing demand to drop off sharply</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ผู้บริโภคจะมองว่าเป็นราคาถูกคุ้มค่ามาก</span>
+                <div class="en-text">Consumers view it as a great bargain</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-18"></div>
+        </div>
+<div class="q-card" id="q-card-19">
+          <div class="q-title">
+            <span class="q-num">ข้อ 20</span>
+            <span class="th-text">หากธุรกิจตั้งราคาขายต่ำกว่าจุด PMC (Point of Marginal Cheapness) จะเกิดความเสี่ยงด้านใด?</span>
+            <div class="en-text">What risk arises if a business sets its price below the Point of Marginal Cheapness (PMC)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(19, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">กำไรต่อหน่วยจะสูงสุดในประวัติศาสตร์</span>
+                <div class="en-text">Per-unit profit hits an all-time high</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">คู่แข่งจะขึ้นราคาตามทันที</span>
+                <div class="en-text">Competitors raise prices immediately</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ผู้บริโภคจะมองว่าสินค้าหรูหราเกินไป</span>
+                <div class="en-text">Consumers view the product as overly luxurious</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ผู้บริโภคจะเริ่มสงสัยในคุณภาพของสินค้าว่าอาจด้อยมาตรฐานหรือไม่มีคุณภาพ</span>
+                <div class="en-text">Consumers begin to doubt product quality, suspecting inferior standards</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-19"></div>
+        </div>
+<div class="q-card" id="q-card-20">
+          <div class="q-title">
+            <span class="q-num">ข้อ 21</span>
+            <span class="th-text">ใน Step 5 ของ Van Westendorp Model สูตรแปลงความถี่สะสมให้เป็น 'ร้อยละความถี่สะสม' (Table 8.4) คือข้อใด?</span>
+            <div class="en-text">In Step 5 of the van Westendorp Model, how is Cumulative Frequency converted into Cumulative Frequency Percentage (Table 8.4)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(20, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ความถี่สะสม × ราคาขาย</span>
+                <div class="en-text">Cumulative frequency × Selling price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">(ราคาขาย ÷ ต้นทุนคงที่) × 100</span>
+                <div class="en-text">(Selling price ÷ Fixed cost) × 100</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">(ความถี่สะสม ณ ราคานั้น ÷ จำนวนผู้ตอบทั้งหมด) × 100</span>
+                <div class="en-text">(Cumulative frequency at that price ÷ Total number of respondents) × 100</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">จำนวนผู้ตอบทั้งหมด ÷ ความถี่สะสม</span>
+                <div class="en-text">Total respondents ÷ Cumulative frequency</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-20"></div>
+        </div>
+<div class="q-card" id="q-card-21">
+          <div class="q-title">
+            <span class="q-num">ข้อ 22</span>
+            <span class="th-text">ในกราฟ Price Sensitivity Meter (Figure 8.2) แกน X และแกน Y แทนค่าใดตามลำดับ?</span>
+            <div class="en-text">On the Price Sensitivity Meter chart (Figure 8.2), what do the X-axis and Y-axis represent respectively?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(21, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">แกน X = ระดับราคา (Price) และ แกน Y = ร้อยละความถี่สะสมของผู้ตอบ (0–100%)</span>
+                <div class="en-text">X-axis = Price, and Y-axis = Cumulative Frequency Percentage of respondents (0–100%)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">แกน X = ร้อยละผู้ตอบ และ แกน Y = ราคาสินค้า</span>
+                <div class="en-text">X-axis = Percentage, Y-axis = Price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">แกน X = จำนวนพนักงาน และ แกน Y = กำไรสุทธิ</span>
+                <div class="en-text">X-axis = Employees, Y-axis = Net Profit</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">แกน X = เวลา และ แกน Y = ต้นทุนคงที่</span>
+                <div class="en-text">X-axis = Time, Y-axis = Fixed Cost</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-21"></div>
+        </div>
+<div class="q-card" id="q-card-22">
+          <div class="q-title">
+            <span class="q-num">ข้อ 23</span>
+            <span class="th-text">การนำผลวิเคราะห์ PSM ไปใช้ร่วมกับฐานต้นทุนและคู่แข่ง (ตัวอย่างหน้า 11 บทที่ 8: ต้นทุน 200 บาท, คู่แข่งสูงสุด 300 บาท, OPP 240 บาท) ควรตัดสินใจตั้งราคาอย่างไร?</span>
+            <div class="en-text">Combining PSM with cost and competitor benchmarks (Ch.8 p.11: Cost = 200, Rival max = 300, OPP = 240 Baht), what price decision is recommended?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(22, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ตั้งราคาที่ 240 บาท (ตามค่า OPP) ซึ่งสูงกว่าต้นทุน 200 บาทและต่ำกว่าเพดานคู่แข่ง 300 บาท สร้างสมดุลระหว่างคุณค่าในใจลูกค้าและกำไร</span>
+                <div class="en-text">Set price at 240 Baht (OPP), which covers the 200 Baht cost and stays below the 300 Baht rival cap, balancing value and profit</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ตั้งราคา 450 บาท (เกินคู่แข่งและเกิน PME)</span>
+                <div class="en-text">Set price at 450 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ตั้งราคา 150 บาท (ต่ำกว่าต้นทุน)</span>
+                <div class="en-text">Set price at 150 Baht (below cost)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ตั้งราคา 200 บาทพอดีเพื่อให้กำไรเป็นศูนย์</span>
+                <div class="en-text">Set price at 200 Baht for zero profit</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-22"></div>
+        </div>
+<div class="q-card" id="q-card-23">
+          <div class="q-title">
+            <span class="q-num">ข้อ 24</span>
+            <span class="th-text">ใน Figure 8.2 หากลากเส้นจากจุดตัดบนกราฟลงมาตั้งฉากกับแกน X และลากไปตั้งฉากกับแกน Y จะได้ข้อมูลอะไรตามลำดับ?</span>
+            <div class="en-text">In Figure 8.2, projecting a curve intersection down to the X-axis and across to the Y-axis yields what two values respectively?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(23, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">แกน X บอกอายุ และแกน Y บอกรายได้</span>
+                <div class="en-text">X-axis gives Age, Y-axis gives Income</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">แกน X บอกกำไร และแกน Y บอกต้นทุน</span>
+                <div class="en-text">X-axis gives Profit, Y-axis gives Cost</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">แกน X บอกจำนวนคู่แข่ง และแกน Y บอกภาษี</span>
+                <div class="en-text">X-axis gives Competitors, Y-axis gives Tax</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">แกน X บอก 'ระดับราคา' และแกน Y บอก 'ร้อยละของผู้ตอบแบบสอบถาม' ณ จุดตัดนั้น</span>
+                <div class="en-text">X-axis gives the 'Price', and Y-axis gives the 'Percentage of respondents' at that intersection</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-23"></div>
+        </div>
+<div class="q-card" id="q-card-24">
+          <div class="q-title">
+            <span class="q-num">ข้อ 25</span>
+            <span class="th-text">หากสินค้าหนึ่งมีเส้น 'Too Cheap' และ 'Too Expensive' ตัดกันที่ราคา 500 บาท (OPP) และมีช่วงราคาที่ยอมรับได้ (PMC–PME) กว้างมาก (เช่น 300–800 บาท) หมายความว่าอย่างไร?</span>
+            <div class="en-text">If a product's OPP is 500 Baht and its Range of Acceptable Prices (PMC–PME) is very wide (e.g., 300–800 Baht), what does this imply?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(24, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ธุรกิจมีอิสระและความยืดหยุ่นสูงในการตั้งราคาหลากหลายระดับหรือทำโปรโมชันได้กว้างโดยไม่กระทบการรับรู้คุณค่า</span>
+                <div class="en-text">The business enjoys wide pricing flexibility for tiered pricing, seasonal shifts, or promotions without harming perceived value</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ลูกค้าทุกคนมองว่าสินค้าไม่มีคุณภาพ</span>
+                <div class="en-text">All customers think quality is poor</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ธุรกิจต้องขายที่ราคา 500 บาทเท่านั้นห้ามลดหรือเพิ่มแม้แต่บาทเดียว</span>
+                <div class="en-text">Must sell strictly at 500 Baht with zero variation</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">สินค้านี้ไม่สามารถขายได้เลยในตลาด</span>
+                <div class="en-text">The product cannot be sold at all</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-24"></div>
+        </div>
+<div class="q-card" id="q-card-25">
+          <div class="q-title">
+            <span class="q-num">ข้อ 26</span>
+            <span class="th-text">ข้อใดเรียงลำดับจุดราคาสำคัญบนแกน X จากซ้ายไปขวา (จากราคาต่ำไปสูง) ได้ถูกต้องตามหลักการของ Van Westendorp Model?</span>
+            <div class="en-text">Which sequence orders the four van Westendorp intersections from lowest price to highest price (left to right on the X-axis)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(25, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">IPP → PMC → PME</span>
+                <div class="en-text">IPP → PMC → PME</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">PME → OPP → PMC</span>
+                <div class="en-text">PME → OPP → PMC</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">PMC (ขอบล่าง) → OPP / IPP (ช่วงกลาง) → PME (ขอบบน)</span>
+                <div class="en-text">PMC (Lower Bound) → OPP / IPP (Mid-range) → PME (Upper Bound)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">OPP → PME → PMC</span>
+                <div class="en-text">OPP → PME → PMC</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-25"></div>
+        </div>
+<div class="q-card" id="q-card-26">
+          <div class="q-title">
+            <span class="q-num">ข้อ 27</span>
+            <span class="th-text">การทำ PSM แยกตามภูมิลำเนาของผู้ตอบ (เช่น ลูกค้ากรุงเทพฯ vs ลูกค้าต่างจังหวัด ในบทที่ 8.2) ช่วยสนับสนุนกลยุทธ์การตั้งราคาแบบใด?</span>
+            <div class="en-text">Analyzing PSM results separately by respondent home province (e.g., Bangkok vs. upcountry in Section 8.2) supports which pricing strategy?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(26, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Predatory Pricing</span>
+                <div class="en-text">Predatory Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Segmented Pricing / Geographic Pricing (การตั้งราคาแยกตามกลุ่มลูกค้าหรือพื้นที่ทางภูมิศาสตร์)</span>
+                <div class="en-text">Segmented Pricing / Geographic Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">By-product Pricing</span>
+                <div class="en-text">By-product Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Cost-Plus Markup Pricing</span>
+                <div class="en-text">Cost-Plus Markup Pricing</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-26"></div>
+        </div>
+<div class="q-card" id="q-card-27">
+          <div class="q-title">
+            <span class="q-num">ข้อ 28</span>
+            <span class="th-text">เหตุใดการสำรวจ PSM จึงควรอธิบายคุณสมบัติของสินค้าให้ผู้ตอบเข้าใจชัดเจนก่อนตอบคำถามทั้ง 4 ข้อ?</span>
+            <div class="en-text">Why should respondents clearly understand the product's features before answering the four PSM questions?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(27, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพราะการประเมินว่า 'ถูก' หรือ 'แพง' จะเกิดขึ้นได้ก็ต่อเมื่อผู้บริโภคทราบคุณค่าและคุณสมบัติของสินค้าที่จะได้รับ</span>
+                <div class="en-text">Because judging whether a price is 'cheap' or 'expensive' requires knowing what product features and value are offered</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะกฎหมายบังคับให้อ่านคู่มือสินค้า</span>
+                <div class="en-text">Because laws require reading a manual</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพื่อลดจำนวนเส้นกราฟจาก 4 เส้นเหลือ 1 เส้น</span>
+                <div class="en-text">To reduce 4 curves to 1 curve</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพื่อทำให้ผู้ตอบตอบราคา 0 บาททุกข้อ</span>
+                <div class="en-text">To make respondents enter 0 Baht for every question</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-27"></div>
+        </div>
+<div class="q-card" id="q-card-28">
+          <div class="q-title">
+            <span class="q-num">ข้อ 29</span>
+            <span class="th-text">ความสัมพันธ์ระหว่างเส้นกราฟ 'Too Cheap' และ 'Cheap' บนกราฟ PSM (Figure 8.2) มีลักษณะทิศทางเป็นอย่างไรเมื่อราคาสูงขึ้นจากซ้ายไปขวา?</span>
+            <div class="en-text">On the PSM graph (Figure 8.2), how do the 'Too Cheap' and 'Cheap' curves slope as price increases from left to right?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(28, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ชันขึ้นจากซ้ายไปขวา (จาก 0% เพิ่มขึ้นสู่ 100%)</span>
+                <div class="en-text">Upward-sloping from 0% to 100%</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เป็นรูปวงกลมปิด</span>
+                <div class="en-text">A closed circle</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เป็นเส้นตรงแนวนอนขนานแกน X ที่ 50%</span>
+                <div class="en-text">Flat horizontal line at 50%</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ลาดลงจากซ้ายไปขวา (จาก 100% ลดลงสู่ 0%) เพราะยิ่งราคาสูงขึ้น จำนวนคนที่มองว่าถูกย่อมลดลงเรื่อย ๆ</span>
+                <div class="en-text">Downward-sloping from left to right (100% down to 0%), because fewer people perceive the product as cheap as price rises</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-28"></div>
+        </div>
+<div class="q-card" id="q-card-29">
+          <div class="q-title">
+            <span class="q-num">ข้อ 30</span>
+            <span class="th-text">ความสัมพันธ์ระหว่างเส้นกราฟ 'Expensive' และ 'Too Expensive' บนกราฟ PSM (Figure 8.2) มีลักษณะทิศทางเป็นอย่างไรเมื่อราคาสูงขึ้นจากซ้ายไปขวา?</span>
+            <div class="en-text">On the PSM graph (Figure 8.2), how do the 'Expensive' and 'Too Expensive' curves slope as price increases from left to right?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(29, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ลาดลงจากซ้ายไปขวา (จาก 100% เหลือ 0%)</span>
+                <div class="en-text">Downward-sloping from 100% to 0%</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เป็นเส้นแนวตั้งดิ่งลง</span>
+                <div class="en-text">Vertical line</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่มีจุดตัดกับเส้นอื่นเลย</span>
+                <div class="en-text">Never intersects any other line</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ชันขึ้นจากซ้ายไปขวา (จาก 0% เพิ่มขึ้นสู่ 100%) เพราะยิ่งราคาสูงขึ้น จำนวนคนที่มองว่าแพงย่อมเพิ่มขึ้นเรื่อย ๆ</span>
+                <div class="en-text">Upward-sloping from left to right (0% up to 100%), because more people perceive the price as expensive as price rises</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-29"></div>
+        </div></div>
     </section>
     <script>window.QUIZ_DATA = [{"q_th": "แนวคิดพื้นฐานของ Van Westendorp Model (PSM) แตกต่างจากวิธี Direct Asking (บทที่ 6) และ Gabor-Granger Model (บทที่ 7) อย่างไร?", "q_en": "How does the foundational concept of the Van Westendorp Model (PSM) differ from Direct Asking (Ch.6) and Gabor-Granger (Ch.7)?", "opts": [{"th": "Van Westendorp ใช้คำถามเพียง 1 ข้อคือ 'ต้นทุนการผลิตสินค้านี้คือเท่าใด?'", "en": "Van Westendorp asks only one question: 'What is the production cost?'"}, {"th": "Van Westendorp ใช้ได้เฉพาะกับสินค้าเกษตรกรรมเท่านั้น", "en": "Van Westendorp works only for agricultural commodities"}, {"th": "Van Westendorp บังคับให้ลูกค้าจัดอันดับการ์ดสินค้า 8 ใบพร้อมกัน", "en": "Van Westendorp forces respondents to rank 8 product cards simultaneously"}, {"th": "Van Westendorp มองว่าคุณค่าในใจผู้บริโภคเป็น 'ช่วงราคา (Price Range)' ที่มีขอบเขตล่างและบน ไม่ใช่จุดราคาสูงสุดเพียงจุดเดียว", "en": "Van Westendorp views perceived value as an acceptable 'price range' with upper and lower bounds rather than a single maximum price point"}, {"th": "Van Westendorp คำนวณเฉพาะกำไรสุทธิต่อหน่วยจากงบกำไรขาดทุน", "en": "Van Westendorp calculates only net profit per unit from income statements"}], "ans": 3, "short_th": "มองคุณค่าเป็น 'ช่วงราคาที่ยอมรับได้' (Range) ไม่ใช่จุดราคาสูงสุดจุดเดียว", "short_en": "Treats perceived value as an acceptable price range rather than a single maximum price point.", "why_th": "Direct Asking และ GG Model มุ่งหาราคาสูงสุดจุดเดียวที่ลูกค้ายังซื้อ แต่ Van Westendorp Calibrate ความรู้สึก 4 มิติเพื่อหาช่วงราคาที่ยอมรับได้ (PMC–PME) และจุดเหมาะสม (OPP)", "why_en": "Unlike Direct Asking and GG which seek a single max price, PSM calibrates four price perceptions to find an acceptable range (PMC–PME) and OPP.", "wrong_th": {"0": "PSM ใช้ 4 คำถามเกี่ยวกับการรับรู้ราคาของผู้บริโภค", "1": "ใช้ได้กับสินค้าและบริการหลากหลาย เช่น โรงแรม ซอฟต์แวร์ ร้านกาแฟ หูฟัง", "2": "การจัดอันดับการ์ดสินค้าเป็นวิธีของ Conjoint Analysis (บทที่ 9)", "4": "นั่นคือขั้นตอนของ Markup Pricing (บทที่ 3)"}, "wrong_en": {"0": "PSM asks 4 consumer price-perception questions.", "1": "Applicable across hotels, software, coffee, electronics, etc.", "2": "Ranking product cards belongs to Conjoint Analysis (Ch.9).", "4": "That is part of Markup Pricing (Ch.3)."}}, {"q_th": "เหตุใดคำถามทั้ง 4 ข้อในแบบสอบถาม Van Westendorp Model จึงต้องเน้นคำว่า 'จุดเริ่มต้น (Starting)' ในทุกข้อ?", "q_en": "Why must all four questions in the van Westendorp survey emphasize the word 'starting'?", "opts": [{"th": "เพราะสินค้าทุกชนิดมีราคาเริ่มต้นที่ 0 บาท", "en": "Because all products start at 0 Baht"}, {"th": "เพราะกฎหมายคุ้มครองผู้บริโภคบังคับให้พิมพ์คำว่า 'เริ่มต้น' ตัวหนา", "en": "Because consumer protection laws mandate bolding the word 'starting'"}, {"th": "เพื่อหลีกเลี่ยงการคำนวณความถี่สะสมใน Excel", "en": "To avoid calculating cumulative frequencies in Excel"}, {"th": "เพื่อให้ผู้ตอบกรอกราคาต่ำที่สุดเพียงตัวเลขเดียวทั้ง 4 ช่อง", "en": "So respondents enter the exact same lowest number in all four blanks"}, {"th": "เพื่อให้ผู้ตอบระบุจุดเปลี่ยนผ่านทางความรู้สึกที่ 'เริ่ม' รู้สึกว่าถูก ถูกเกินไป แพง หรือแพงเกินไป ได้อย่างแม่นยำตามเส้นจำนวน", "en": "So respondents pinpoint the exact threshold where each price perception ('too cheap', 'cheap', 'expensive', 'too expensive') begins"}], "ans": 4, "short_th": "เพื่อระบุ 'จุดเปลี่ยนผ่าน' (Threshold) บนเส้นจำนวนที่ความรู้สึกแต่ละแบบเริ่มต้นขึ้น", "short_en": "To pinpoint the exact threshold on the price continuum where each perception begins.", "why_th": "Figure 8.1 แสดงให้เห็นว่าคำว่า 'จุดเริ่มต้น' ช่วยแบ่งเส้นจำนวนออกเป็นช่วงชัดเจน เช่น เริ่มรู้สึกถูกไป (100), เริ่มรู้สึกคุ้มค่า (150), เริ่มรู้สึกแพง (300), เริ่มรู้สึกแพงเกินไป (400)", "why_en": "Figure 8.1 shows 'starting' points divide the price continuum into distinct zones (Too Cheap, Cheap, Normal, Expensive, Too Expensive).", "wrong_th": {"0": "ไม่เป็นความจริง", "1": "ไม่เกี่ยวกับกฎหมาย แต่เป็นหลักการวัดเส้นแบ่งช่วงราคา", "2": "ยังคงต้องคำนวณความถี่สะสมทั้ง 4 เส้น", "3": "แต่ละข้อต้องเป็นตัวเลขที่เรียงลำดับจาก Too Cheap < Cheap < Expensive < Too Expensive"}, "wrong_en": {"0": "Incorrect.", "1": "It is a measurement principle for price thresholds, not a legal rule.", "2": "Cumulative frequencies are still computed for all four curves.", "3": "The four answers progress along a price continuum."}}, {"q_th": "ข้อใดระบุทิศทางการคำนวณ 'ความถี่สะสม' (Cumulative Frequency) ใน Step 4 ของ Van Westendorp Model ได้ถูกต้อง?", "q_en": "Which option correctly states the cumulative frequency summation directions in Step 4 of the van Westendorp Model?", "opts": [{"th": "'Too Cheap' และ 'Too Expensive' บวกจากบนลงล่าง ส่วน 'Cheap' และ 'Expensive' บวกจากล่างขึ้นบน", "en": "'Too Cheap' & 'Too Expensive' sum top-down; 'Cheap' & 'Expensive' sum bottom-up"}, {"th": "ทั้ง 4 คำถามต้องบวกสะสมจากราคาต่ำสุดขึ้นไปหาสูงสุดเหมือนกันทั้งหมด", "en": "All four questions sum from lowest price up to highest price"}, {"th": "ทั้ง 4 คำถามต้องบวกสะสมจากราคาสูงสุดลงมาหาต่ำสุดเหมือนกันทั้งหมด", "en": "All four questions sum from highest price down to lowest price"}, {"th": "'Too Cheap' และ 'Cheap' บวกสะสมจากราคาสูงสุดลงมาต่ำสุด ส่วน 'Expensive' และ 'Too Expensive' บวกสะสมจากราคาต่ำสุดขึ้นไปสูงสุด", "en": "'Too Cheap' & 'Cheap' sum from highest price down to lowest; 'Expensive' & 'Too Expensive' sum from lowest price up to highest"}, {"th": "ไม่ต้องคำนวณความถี่สะสม ให้พล็อตกราฟจากความถี่ดิบโดยตรง", "en": "Do not compute cumulative frequencies; plot raw frequencies directly"}], "ans": 3, "short_th": "กลุ่มถูก (Too Cheap, Cheap) สะสมจาก สูง → ต่ำ | กลุ่มแพง (Expensive, Too Expensive) สะสมจาก ต่ำ → สูง", "short_en": "Cheap curves sum High → Low; Expensive curves sum Low → High.", "why_th": "หากมีคนมองว่า 350 บาทถูก ย่อมมองว่าราคาที่ถูกกว่า 350 บาททั้งหมดถูกด้วย (จึงสะสมจากบนลงล่าง) ในทางกลับกัน หากมองว่า 150 บาทแพง ย่อมมองว่าราคาที่แพงกว่า 150 บาททั้งหมดแพงด้วย (จึงสะสมจากล่างขึ้นบน)", "why_en": "If 350 Baht feels cheap, all lower prices feel cheap too (sum high → low). If 150 Baht feels expensive, all higher prices feel expensive too (sum low → high).", "wrong_th": {"0": "จับคู่ทิศทางผิด", "1": "ถ้าบวก 'Cheap' จากล่างขึ้นบนจะผิด เพราะคนที่มองว่า 350 บาทถูก ย่อมมองว่า 100 บาทถูกด้วย", "2": "ถ้าบวก 'Expensive' จากบนลงล่างจะผิดความหมาย เพราะคนที่มองว่า 150 บาทแพง ย่อมมองว่า 300 และ 500 บาทแพงด้วย", "4": "กราฟ PSM ต้องใช้ 'ร้อยละความถี่สะสม' (Cumulative Frequency Percentage) ใน Table 8.4"}, "wrong_en": {"0": "Incorrect pairing of directions.", "1": "Summing 'Cheap' bottom-up reverses logic: someone finding 350 Baht cheap also finds 100 Baht cheap.", "2": "Summing 'Expensive' top-down reverses logic: someone finding 150 Baht expensive also finds 300 Baht expensive.", "4": "PSM charts require cumulative frequency percentages from Table 8.4."}}, {"q_th": "จุดราคาเหมาะสมที่สุด (Optimal Price Point: OPP) บนกราฟ Price Sensitivity Meter (Figure 8.2) เกิดจากจุดตัดของเส้นกราฟคู่ใด?", "q_en": "On the Price Sensitivity Meter graph (Figure 8.2), the Optimal Price Point (OPP) is the intersection of which two curves?", "opts": [{"th": "เส้น 'Too Cheap' ตัดกับเส้น 'Too Expensive'", "en": "The 'Too Cheap' curve intersecting the 'Too Expensive' curve"}, {"th": "เส้น 'Cheap' ตัดกับเส้น 'Too Expensive'", "en": "The 'Cheap' curve intersecting the 'Too Expensive' curve"}, {"th": "เส้น 'Too Cheap' ตัดกับเส้น 'Expensive'", "en": "The 'Too Cheap' curve intersecting the 'Expensive' curve"}, {"th": "เส้น 'Cheap' ตัดกับเส้น 'Expensive'", "en": "The 'Cheap' curve intersecting the 'Expensive' curve"}, {"th": "เส้น 'Total Revenue' ตัดกับเส้น 'Total Cost'", "en": "Total Revenue intersecting Total Cost"}], "ans": 0, "short_th": "OPP = จุดตัดระหว่าง Too Cheap × Too Expensive (~240 บาทใน Figure 8.2)", "short_en": "OPP = Intersection of Too Cheap × Too Expensive (~240 Baht in Figure 8.2).", "why_th": "OPP คือจุดที่สัดส่วนผู้บริโภคที่มองว่า 'ถูกเกินไป' เท่ากับสัดส่วนผู้บริโภคที่มองว่า 'แพงเกินไป' ทำให้เกิดแรงต้านจากทั้งสองฝั่งน้อยที่สุด", "why_en": "OPP is where the shares perceiving the price as 'too cheap' and 'too expensive' are equal, minimizing price resistance from both extremes.", "wrong_th": {"1": "จุดตัดระหว่าง Cheap กับ Too Expensive คือ Point of Marginal Expensiveness (PME)", "2": "จุดตัดระหว่าง Too Cheap กับ Expensive คือ Point of Marginal Cheapness (PMC)", "3": "จุดตัดระหว่าง Cheap กับ Expensive คือ Indifference Price Point (IPP)", "4": "นั่นคือจุดคุ้มทุน (Break-Even Point) ในบทที่ 4"}, "wrong_en": {"1": "Cheap × Too Expensive is the Point of Marginal Expensiveness (PME).", "2": "Too Cheap × Expensive is the Point of Marginal Cheapness (PMC).", "3": "Cheap × Expensive is the Indifference Price Point (IPP).", "4": "That is the Break-Even Point in Chapter 4."}}, {"q_th": "จุดขอบล่าง (Point of Marginal Cheapness: PMC) และจุดขอบบน (Point of Marginal Expensiveness: PME) เกิดจากเส้นกราฟคู่ใดตัดกันตามลำดับ?", "q_en": "Which curve intersections define the Point of Marginal Cheapness (PMC) and Point of Marginal Expensiveness (PME), respectively?", "opts": [{"th": "PMC = 'Too Cheap' ตัดกับ 'Expensive' | PME = 'Cheap' ตัดกับ 'Too Expensive'", "en": "PMC = 'Too Cheap' × 'Expensive' | PME = 'Cheap' × 'Too Expensive'"}, {"th": "PMC = 'Too Cheap' ตัดกับ 'Too Expensive' | PME = 'Cheap' ตัดกับ 'Expensive'", "en": "PMC = 'Too Cheap' × 'Too Expensive' | PME = 'Cheap' × 'Expensive'"}, {"th": "PMC = 'Too Cheap' ตัดกับ 'Cheap' | PME = 'Expensive' ตัดกับ 'Too Expensive'", "en": "PMC = 'Too Cheap' × 'Cheap' | PME = 'Expensive' × 'Too Expensive'"}, {"th": "PMC = 'Cheap' ตัดกับ 'Too Expensive' | PME = 'Too Cheap' ตัดกับ 'Expensive'", "en": "PMC = 'Cheap' × 'Too Expensive' | PME = 'Too Cheap' × 'Expensive'"}, {"th": "PMC และ PME คือจุดเดียวกันที่ราคา 0 บาท", "en": "PMC and PME are the same point at 0 Baht"}], "ans": 0, "short_th": "PMC = Too Cheap × Expensive (ขอบล่าง) | PME = Cheap × Too Expensive (ขอบบน)", "short_en": "PMC = Too Cheap × Expensive (lower bound) | PME = Cheap × Too Expensive (upper bound).", "why_th": "PMC (ขอบล่าง ~225 บาท) คือจุดตัด Too Cheap × Expensive ส่วน PME (ขอบบน ~300 บาท) คือจุดตัด Cheap × Too Expensive และช่วงระหว่าง PMC ถึง PME คือ Range of Acceptable Prices", "why_en": "PMC (~225 Baht) is Too Cheap × Expensive, and PME (~300 Baht) is Cheap × Too Expensive; the interval between them is the Range of Acceptable Prices.", "wrong_th": {"1": "คู่นี้คือ OPP และ IPP ตามลำดับ", "2": "เส้นกลุ่มเดียวกันไม่ได้ตัดกันเป็นจุดขอบเขต", "3": "สลับขอบล่าง (PMC) กับขอบบน (PME) กัน", "4": "PMC คือขอบล่าง (~225 บาท) และ PME คือขอบบน (~300 บาท)"}, "wrong_en": {"1": "Those pairs define OPP and IPP respectively.", "2": "Same-direction curves do not form the marginal boundaries.", "3": "Swaps the lower bound (PMC) and upper bound (PME).", "4": "PMC is the lower bound (~225 Baht) and PME is the upper bound (~300 Baht)."}}, {"q_th": "จากกรณีศึกษาร้านรองเท้ากีฬาในบทที่ 8.2 (PMC = 1,200 บาท, OPP = 1,600 บาท, PME = 2,000 บาท) หากร้านต้องการจัดโปรโมชันลดราคา 20% จากราคาปกติ (1,600 บาท) เหตุใดจึงทำได้อย่างปลอดภัย และข้อควรระวังในการทำโปรโมชันลดราคาคืออะไร?", "q_en": "In the sports shoe case (PMC = 1,200, OPP = 1,600, PME = 2,000 Baht), why is a 20% discount off OPP safe, and what is the key promotional warning?", "opts": [{"th": "ลด 20% เหลือ 1,280 บาท ซึ่งเกิน PME (2,000 บาท) ทำให้ลูกค้าคิดว่าแพงเกินไป", "en": "1,280 Baht exceeds PME (2,000 Baht), making it seem too expensive"}, {"th": "ลด 20% เหลือ 1,280 บาท ซึ่งยังสูงกว่า PMC (1,200 บาท) จึงปลอดภัย แต่ต้องระวังห้ามลดราคาต่ำกว่า PMC เพราะลูกค้าจะสงสัยในคุณภาพสินค้า", "en": "A 20% discount yields 1,280 Baht, staying above PMC (1,200 Baht); businesses must avoid discounting below PMC because buyers will doubt product quality"}, {"th": "ลด 20% เหลือ 1,400 บาท และควรลดต่ำกว่า 1,200 บาทให้มากที่สุดเพื่อให้ดูหรูหรา", "en": "20% off is 1,400 Baht, and discounting far below 1,200 Baht builds luxury prestige"}, {"th": "ห้ามจัดโปรโมชันลดราคาในทุกกรณีเมื่อใช้โมเดล Van Westendorp", "en": "Promotional discounts are strictly forbidden under Van Westendorp"}, {"th": "ควรขึ้นราคาจาก 1,600 เป็น 2,500 บาทในช่วงโปรโมชันลดราคา", "en": "Raise price from 1,600 to 2,500 Baht during a discount sale"}], "ans": 1, "short_th": "1,600 - 20% = 1,280 บาท (> PMC 1,200 บาท) — กฎเหล็กคือห้ามลดโปรโมชันต่ำกว่า PMC", "short_en": "1,600 - 20% = 1,280 Baht (> PMC 1,200 Baht) — never discount below PMC.", "why_th": "PMC คือจุดขอบล่างที่ลูกค้าเริ่มสงสัยในคุณภาพ หากลดราคาต่ำกว่า PMC ลูกค้าจะไม่กล้าซื้อเพราะกลัวสินค้าด้อยคุณภาพ แต่ 1,280 บาทอยู่เหนือ 1,200 บาทจึงปลอดภัย", "why_en": "PMC is the threshold where quality doubts begin; 1,280 Baht stays above the 1,200 Baht PMC, preserving quality perception.", "wrong_th": {"0": "1,280 บาทต่ำกว่า PME (2,000 บาท) ไม่ได้เกิน PME", "2": "1,600 × 0.80 = 1,280 บาท และการลดต่ำกว่า PMC ทำลายภาพลักษณ์คุณภาพ", "3": "จัดโปรโมชันได้ตราบใดที่ราคาหลังหักส่วนลดไม่ต่ำกว่า PMC", "4": "2,500 บาทเกิน PME (2,000 บาท)"}, "wrong_en": {"0": "1,280 Baht is well below PME (2,000 Baht).", "2": "1,600 × 0.80 = 1,280 Baht, and pricing below PMC triggers quality doubts.", "3": "Discounts work well as long as the sale price stays above PMC.", "4": "2,500 Baht exceeds PME (2,000 Baht)."}}, {"q_th": "จากงานวิจัยโรงแรม 3 ดาว และ 5 ดาว (Dominique-Ferreira & Antunes, 2019 - Figure 8.4) พบว่าช่วงราคาที่ยอมรับได้ของโรงแรม 3 ดาวคือ 40–55 ยูโร ส่วนโรงแรม 5 ดาวคือ 90–120 ยูโร ผลลัพธ์นี้ส่งผลต่อการทำ Seasonal Pricing อย่างไร?", "q_en": "In Figure 8.4 (Dominique-Ferreira & Antunes, 2019), 3-star hotels have an acceptable range of 40–55 € vs. 90–120 € for 5-star hotels. How does this affect Seasonal Pricing?", "opts": [{"th": "โรงแรม 3 ดาวมีช่วงราคาแคบกว่า (กว้าง 15 ยูโร) จึงมีความยืดหยุ่นในการปรับราคาขึ้นลงตามฤดูกาลน้อยกว่าโรงแรม 5 ดาว (กว้าง 30 ยูโร)", "en": "3-star hotels have a narrower range (15 € span) and thus less flexibility to adjust seasonal prices than 5-star hotels (30 € span)"}, {"th": "โรงแรม 5 ดาวห้ามปรับราคาตามฤดูกาลโดยเด็ดขาด", "en": "5-star hotels are forbidden from seasonal pricing"}, {"th": "ขนาดของช่วงราคาไม่มีผลต่อกลยุทธ์การตั้งราคาตามฤดูกาล", "en": "Price range width has no effect on seasonal pricing"}, {"th": "โรงแรม 3 ดาวสามารถขึ้นราคาเป็น 120 ยูโรได้โดยลูกค้ายังรู้สึกคุ้มค่า", "en": "3-star hotels can charge 120 € while maintaining perceived value"}, {"th": "โรงแรม 3 ดาวควรตั้งราคาต่ำกว่า 10 ยูโรเพื่อดึงดูดนักท่องเที่ยว", "en": "3-star hotels should price below 10 €"}], "ans": 0, "short_th": "โรงแรม 3 ดาวช่วงแคบ (15 €) จึงปรับราคาตามฤดูกาลได้น้อยกว่าโรงแรม 5 ดาว (30 €)", "short_en": "3-star hotels have a narrower 15 € band, giving less seasonal flexibility than 5-star hotels (30 €).", "why_th": "ช่วงราคาที่ยอมรับได้ของโรงแรม 3 ดาวแคบกว่า (40–55 € = 15 €) เมื่อเทียบกับ 5 ดาว (90–120 € = 30 €) ทำให้ 5 ดาวขยับราคาขึ้นลงตามฤดูกาลได้กว้างกว่าโดยไม่เสียการรับรู้คุณค่า", "why_en": "The 3-star acceptable range (40–55 €) is half as wide as the 5-star range (90–120 €), limiting seasonal price adjustments for 3-star properties.", "wrong_th": {"1": "โรงแรม 5 ดาวมีช่วงกว้าง (90–120 ยูโร) จึงปรับราคาตามฤดูกาลได้ยืดหยุ่นมาก", "2": "ความกว้างของช่วง PMC–PME กำหนดขอบเขตความยืดหยุ่นในการปรับราคา", "3": "120 ยูโรเกิน PME ของโรงแรม 3 ดาว (55 ยูโร) ไปมาก", "4": "ต่ำกว่า 40 ยูโร (PMC) จะทำให้ลูกค้าสงสัยในคุณภาพห้องพัก"}, "wrong_en": {"1": "5-star hotels have a wider 30 € corridor for seasonal adjustments.", "2": "The width between PMC and PME directly defines pricing flexibility.", "3": "120 € far exceeds the 55 € PME for 3-star hotels.", "4": "Below 40 € (PMC) raises quality concerns."}}, {"q_th": "ในการนับจำนวนผู้ตอบที่แต่ละระดับราคาใน Microsoft Excel (Step 3 - Table 8.2) ผู้เขียนแนะนำให้ใช้สูตรใด?", "q_en": "Which Microsoft Excel formula does Step 3 (Table 8.2) recommend for counting respondent frequencies at each price point?", "opts": [{"th": "=COUNTIF(range, price)", "en": "=COUNTIF(range, price)"}, {"th": "=NPV(rate, values)", "en": "=NPV(rate, values)"}, {"th": "=VLOOKUP(price, table, 2)", "en": "=VLOOKUP(price, table, 2)"}, {"th": "=LINEST(known_y's, known_x's)", "en": "=LINEST(known_y's, known_x's)"}, {"th": "=INTERCEPT(Y, X)", "en": "=INTERCEPT(Y, X)"}], "ans": 0, "short_th": "=COUNTIF(range, price to count) เช่น =COUNTIF(B2:B11, 150)", "short_en": "=COUNTIF(range, price to count), e.g., =COUNTIF(B2:B11, 150).", "why_th": "Step 3 ใช้ฟังก์ชัน =COUNTIF(ช่วงข้อมูล, ราคาที่ต้องการนับ) เพื่อนับจำนวนผู้ตอบในแต่ละระดับราคาของทั้ง 4 คำถาม", "why_en": "Step 3 uses =COUNTIF(range, price) to count frequencies at each price tier across all four questions.", "wrong_th": {"1": "NPV เป็นฟังก์ชันการเงิน", "2": "VLOOKUP ใช้ค้นหาค่า ไม่ใช่นับความถี่", "3": "LINEST ใช้รันสมการถดถอยใน Conjoint Analysis (บทที่ 9)", "4": "INTERCEPT ใช้หาจุดตัดแกนของสมการอุปสงค์ในบทที่ 4"}, "wrong_en": {"1": "NPV is a financial function.", "2": "VLOOKUP retrieves values rather than counting frequencies.", "3": "LINEST runs regression in Conjoint Analysis (Ch.9).", "4": "INTERCEPT finds the demand intercept in Ch.4."}}, {"q_th": "หากร้านกาแฟวิเคราะห์ PSM แล้วได้ค่า PMC = 45 บาท, OPP = 65 บาท และ PME = 90 บาท และต้องการใช้กลยุทธ์ 'Product Line Pricing' (แบ่งเมนู 3 ระดับ) ควรตั้งราคาเมนูแต่ละระดับอย่างไรตามบทที่ 8.2?", "q_en": "A coffee shop finds PMC = 45, OPP = 65, and PME = 90 Baht. How should it price a 3-tier Product Line according to Section 8.2?", "opts": [{"th": "เมนูประหยัด (Value) ใกล้ PMC ที่ 45 บาท, เมนูมาตรฐาน (Standard) ที่ OPP 65 บาท และเมนูพรีเมียม (Premium) ใกล้ PME ที่ 90 บาท", "en": "Value menu near PMC (45 Baht), Standard menu at OPP (65 Baht), and Premium menu near PME (90 Baht)"}, {"th": "ตั้งเมนูประหยัด 20 บาท เมนูมาตรฐาน 30 บาท และเมนูพรีเมียม 40 บาท", "en": "Price Value at 20, Standard at 30, and Premium at 40 Baht"}, {"th": "ตั้งทุกเมนูสูงกว่า 150 บาททั้งหมด", "en": "Price all menus above 150 Baht"}, {"th": "ตั้งเมนูประหยัด 90 บาท และเมนูพรีเมียม 45 บาท", "en": "Price Value at 90 Baht and Premium at 45 Baht"}, {"th": "ตั้งราคาทั้ง 3 เมนูเท่ากันที่ 65 บาททั้งหมด", "en": "Price all three menus identically at 65 Baht"}], "ans": 0, "short_th": "Value ใกล้ PMC (45 บาท) | Standard ที่ OPP (65 บาท) | Premium ใกล้ PME (90 บาท)", "short_en": "Value near PMC (45 Baht) | Standard at OPP (65 Baht) | Premium near PME (90 Baht).", "why_th": "บทที่ 8.2 อธิบายการใช้ค่าสำคัญ 3 จุดของ PSM ออกแบบ Product Line: เมนูคุ้มค่าใกล้ PMC (45), เมนูหลักที่ OPP (65) และเมนูพิเศษใกล้ PME (90)", "why_en": "Section 8.2 maps Product Line tiers directly to PSM landmarks: Value near PMC (45), Standard at OPP (65), and Premium near PME (90).", "wrong_th": {"1": "ราคาทั้งหมดต่ำกว่า PMC (45 บาท) ทำให้ลูกค้าสงสัยคุณภาพ", "2": "เกิน PME (90 บาท) ไปมาก", "3": "สลับระดับราคาผิดด้าน", "4": "Product Line Pricing ต้องแยกหลายระดับราคาตามคุณค่าของแต่ละเมนู"}, "wrong_en": {"1": "All three prices fall below PMC (45 Baht), hurting perceived quality.", "2": "Far exceeds PME (90 Baht).", "3": "Inverts the tier pricing.", "4": "Product Line Pricing requires distinct price tiers."}}, {"q_th": "บริษัทอิเล็กทรอนิกส์เปิดตัวหูฟังไร้สายรุ่นใหม่ โดยมีช่วงราคาที่ยอมรับได้ 1,500–2,500 บาท และ OPP = 2,000 บาท หากต้องการสร้างภาพลักษณ์พรีเมียมช่วงเปิดตัวแล้วค่อยขยายฐานลูกค้าภายหลัง ควรวางกลยุทธ์อย่างไร (Section 8.2)?", "q_en": "An electronics firm launches wireless headphones with an acceptable range of 1,500–2,500 Baht and OPP = 2,000 Baht. How should it price at launch vs. post-launch (Section 8.2)?", "opts": [{"th": "ตั้งราคา 2,000 บาทช่วงเปิดตัว แล้วขึ้นเป็น 2,500 บาทเมื่อสินค้าตกรุ่น", "en": "Price at 2,000 Baht at launch and raise to 2,500 Baht when obsolete"}, {"th": "ช่วงเปิดตัวตั้งราคาใกล้ PME (2,500 บาท) เพื่อสร้างภาพลักษณ์พรีเมียม แล้วค่อยปรับลดลงมาใกล้ OPP (2,000 บาท) เพื่อขยายฐานลูกค้า", "en": "Launch near PME (2,500 Baht) to establish a premium image, then gradually adjust down toward OPP (2,000 Baht) to attract a broader market"}, {"th": "แจกฟรีช่วงเปิดตัว 10,000 เครื่อง", "en": "Give away 10,000 units free at launch"}, {"th": "ช่วงเปิดตัวตั้งราคา 500 บาท แล้วค่อยขึ้นเป็น 5,000 บาทในเดือนถัดไป", "en": "Launch at 500 Baht then jump to 5,000 Baht next month"}, {"th": "ตั้งราคา 1,500 บาทตลอดชีวิตและห้ามเปลี่ยนแปลง", "en": "Fix price at 1,500 Baht forever"}], "ans": 1, "short_th": "เปิดตัวใกล้ PME (2,500 บาท) สร้างภาพพรีเมียม → ภายหลังปรับลงใกล้ OPP (2,000 บาท) ขยายตลาด", "short_en": "Launch near PME (2,500 Baht) for prestige → later adjust toward OPP (2,000 Baht) for broader reach.", "why_th": "บทที่ 8.2 ยกตัวอย่างหูฟังไร้สาย: เริ่มใกล้ขอบบน PME (2,500 บาท) ช่วงเปิดตัวเพื่อสร้างภาพลักษณ์พรีเมียม แล้วค่อยปรับลดมาใกล้ OPP (2,000 บาท) เพื่อดึงดูดลูกค้ากลุ่มใหญ่", "why_en": "Section 8.2 illustrates launching near PME (2,500 Baht) for prestige before gradually lowering toward OPP (2,000 Baht) to expand volume.", "wrong_th": {"0": "สลับลำดับช่วงเวลาผิด", "2": "ไม่ตรงกับกลยุทธ์ในบทที่ 8.2", "3": "500 บาทต่ำกว่า PMC มาก และ 5,000 บาทสูงเกิน PME มาก", "4": "พลาดโอกาสเก็บส่วนเกินผู้บริโภคช่วงเปิดตัว"}, "wrong_en": {"0": "Reverses the product life cycle timing.", "2": "Does not match Section 8.2.", "3": "500 is far below PMC and 5,000 far exceeds PME.", "4": "Misses launch-phase premium positioning."}}, {"q_th": "ใน Table 8.1 (กลุ่มตัวอย่าง 10 คน) ผู้ตอบคนที่ 1 ระบุราคา 100, 150, 300, 400 บาท ช่วงราคาใดที่ผู้ตอบรายนี้รู้สึกว่าเป็นราคา 'ปกติ (Normal)'?", "q_en": "In Table 8.1 (Respondent 1: 100, 150, 300, 400 Baht), which price range represents 'Normal'?", "opts": [{"th": "สูงกว่า 400 บาท", "en": "Above 400 Baht"}, {"th": "ต่ำกว่า 100 บาท", "en": "Below 100 Baht"}, {"th": "300 – 400 บาท", "en": "300 – 400 Baht"}, {"th": "150 – 300 บาท", "en": "150 – 300 Baht"}, {"th": "100 – 150 บาท", "en": "100 – 150 Baht"}], "ans": 3, "short_th": "ระหว่างจุดเริ่มต้นของ Cheap (150) ถึงจุดเริ่มต้นของ Expensive (300)", "short_en": "Between starting Cheap (150) and starting Expensive (300).", "why_th": "ระหว่างจุดเริ่มต้นของ Cheap (150) ถึงจุดเริ่มต้นของ Expensive (300)", "why_en": "Between starting Cheap (150) and starting Expensive (300).", "wrong_th": {"0": "ตัวเลือก สูงกว่า 400 บาท ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก ต่ำกว่า 100 บาท ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "2": "ตัวเลือก 300 – 400 บาท ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 100 – 150 บาท คลาดเคลื่อนจากจุดตัดบนกราฟ PSM"}, "wrong_en": {"0": "Above 400 Baht is incorrect.", "1": "Below 100 Baht does not match Chapter 8 rules or data.", "2": "300 – 400 Baht is inconsistent with the case study.", "4": "100 – 150 Baht deviates from PSM curve intersections."}}, {"q_th": "ในการสร้างตารางความถี่ Step 3 (Table 8.2) เหตุใดจึงต้องใส่เลข '0' ในช่องราคาที่ไม่มีผู้ตอบเลย (เช่น 450 บาท และ 650 บาท) และกำหนดช่วงห่างราคาให้เท่ากัน (เช่น ทีละ 50 บาท)?", "q_en": "In Step 3 (Table 8.2), why must we enter '0' for price intervals with no responses (e.g., 450 and 650 Baht) and use equal intervals (50 Baht)?", "opts": [{"th": "เพื่อทำให้กราฟดูซับซ้อนขึ้น", "en": "To make the chart look complicated"}, {"th": "เพราะสูตร COUNTIF จะพังถ้าไม่มีเลข 0", "en": "Because COUNTIF crashes without zeros"}, {"th": "เพื่อให้สามารถพล็อตกราฟเส้นที่มีแกน X ระยะห่างสม่ำเสมอและถูกต้องตามสัดส่วนราคาจริง", "en": "So the line chart plots evenly spaced X-axis intervals proportional to actual prices"}, {"th": "เพื่อหลอกโปรแกรม Excel ว่ามีผู้ตอบเพิ่มขึ้น", "en": "To trick Excel into counting extra respondents"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 2, "short_th": "ช่วงห่างที่เท่ากันและมีค่า 0 ในช่วงว่างทำให้สเกลแกน X ของกราฟไม่บิดเบี้ยว", "short_en": "Equal intervals with explicit zeros prevent X-axis distortion on the PSM chart.", "why_th": "ช่วงห่างที่เท่ากันและมีค่า 0 ในช่วงว่างทำให้สเกลแกน X ของกราฟไม่บิดเบี้ยว", "why_en": "Equal intervals with explicit zeros prevent X-axis distortion on the PSM chart.", "wrong_th": {"0": "ตัวเลือก เพื่อทำให้กราฟดูซับซ้อนขึ้น ไม่ถูกต้องตามกรณีศึกษา", "1": "ตัวเลือก เพราะสูตร COUNTIF จะพังถ้าไม่มีเลข 0 คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "3": "ตัวเลือก เพื่อหลอกโปรแกรม Excel ว่ามีผู้ตอบเพิ่มขึ้น ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "To make the chart look complicated is inconsistent with the case study.", "1": "Because COUNTIF crashes without zeros deviates from PSM curve intersections.", "3": "To trick Excel into counting extra respondents does not match Chapter 8 rules or data.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "จาก Table 8.2 และ 8.3 (n = 10 คน) สำหรับคำถาม 'Too Cheap' มีผู้ตอบที่ 200 บาท (3 คน), 150 บาท (1 คน), 100 บาท (4 คน), 50 บาท (2 คน) ความถี่สะสมที่ราคา 100 บาทคือเท่าใด?", "q_en": "In Tables 8.2–8.3 (n = 10), 'Too Cheap' counts are 3 at 200, 1 at 150, 4 at 100, and 2 at 50 Baht. What is the cumulative frequency at 100 Baht?", "opts": [{"th": "10 คน (100%)", "en": "10 respondents (100%)"}, {"th": "2 คน (20%)", "en": "2 respondents (20%)"}, {"th": "8 คน (80%)", "en": "8 respondents (80%)"}, {"th": "4 คน (40%)", "en": "4 respondents (40%)"}, {"th": "3 คน (30%)", "en": "3 respondents (30%)"}], "ans": 2, "short_th": "สะสมจากสูงลงต่ำ: 3 (ที่ 200) + 1 (ที่ 150) + 4 (ที่ 100) = 8 คน (80%)", "short_en": "High-to-low sum: 3 + 1 + 4 = 8 respondents (80%).", "why_th": "สะสมจากสูงลงต่ำ: 3 (ที่ 200) + 1 (ที่ 150) + 4 (ที่ 100) = 8 คน (80%)", "why_en": "High-to-low sum: 3 + 1 + 4 = 8 respondents (80%).", "wrong_th": {"0": "ตัวเลือก 10 คน (100%) ไม่ถูกต้องตามกรณีศึกษา", "1": "ตัวเลือก 2 คน (20%) คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "3": "ตัวเลือก 4 คน (40%) ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "4": "ตัวเลือก 3 คน (30%) ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "10 respondents (100%) is inconsistent with the case study.", "1": "2 respondents (20%) deviates from PSM curve intersections.", "3": "4 respondents (40%) does not match Chapter 8 rules or data.", "4": "3 respondents (30%) is incorrect."}}, {"q_th": "จาก Table 8.2 และ 8.3 (n = 10 คน) สำหรับคำถาม 'Expensive' มีผู้ตอบที่ 150 บาท (1 คน), 250 บาท (1 คน), 300 บาท (2 คน), 400 บาท (3 คน) ความถี่สะสมที่ราคา 300 บาทคือเท่าใด?", "q_en": "In Tables 8.2–8.3 (n = 10), 'Expensive' counts are 1 at 150, 1 at 250, 2 at 300, and 3 at 400 Baht. What is the cumulative frequency at 300 Baht?", "opts": [{"th": "6 คน (60%)", "en": "6 respondents (60%)"}, {"th": "10 คน (100%)", "en": "10 respondents (100%)"}, {"th": "4 คน (40%)", "en": "4 respondents (40%)"}, {"th": "2 คน (20%)", "en": "2 respondents (20%)"}, {"th": "7 คน (70%)", "en": "7 respondents (70%)"}], "ans": 2, "short_th": "สะสมจากต่ำขึ้นสูง: 1 (ที่ 150) + 1 (ที่ 250) + 2 (ที่ 300) = 4 คน (40%)", "short_en": "Low-to-high sum: 1 + 1 + 2 = 4 respondents (40%).", "why_th": "สะสมจากต่ำขึ้นสูง: 1 (ที่ 150) + 1 (ที่ 250) + 2 (ที่ 300) = 4 คน (40%)", "why_en": "Low-to-high sum: 1 + 1 + 2 = 4 respondents (40%).", "wrong_th": {"0": "ตัวเลือก 6 คน (60%) ไม่ถูกต้องตามกรณีศึกษา", "1": "ตัวเลือก 10 คน (100%) ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก 2 คน (20%) ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "4": "ตัวเลือก 7 คน (70%) คลาดเคลื่อนจากจุดตัดบนกราฟ PSM"}, "wrong_en": {"0": "6 respondents (60%) is inconsistent with the case study.", "1": "10 respondents (100%) is incorrect.", "3": "2 respondents (20%) does not match Chapter 8 rules or data.", "4": "7 respondents (70%) deviates from PSM curve intersections."}}, {"q_th": "ในการประยุกต์ใช้ PSM ร่วมกับกลยุทธ์ 'International Pricing' (เช่น บริษัทซอฟต์แวร์ขายในไทยได้ OPP 1,400 บาท และสิงคโปร์ได้ OPP 65 ดอลลาร์สิงคโปร์) ควรใช้ประโยชน์อย่างไร (Section 8.2)?", "q_en": "In International Pricing (e.g., software OPP = 1,400 Baht in Thailand vs. 65 SGD in Singapore), how should PSM results be used (Section 8.2)?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ใช้ค่า OPP และช่วงราคาที่ยอมรับได้ของแต่ละประเทศเป็นเกณฑ์ตั้งราคาให้สอดคล้องกับอำนาจซื้อและการรับรู้คุณค่าของตลาดนั้น ๆ", "en": "Use each country's local OPP and acceptable price band as the benchmark, aligning prices and discounts with local purchasing power"}, {"th": "บังคับขายราคา 1,400 ดอลลาร์สิงคโปร์ในสิงคโปร์", "en": "Charge 1,400 SGD in Singapore"}, {"th": "นำค่า OPP ของไทยและสิงคโปร์มาหาร 2 แล้วขายราคาเดียวทั่วโลก", "en": "Average Thai and Singapore OPPs into one global price"}, {"th": "ห้ามขายซอฟต์แวร์ในประเทศที่มี OPP ต่ำกว่า", "en": "Stop selling in countries with lower OPPs"}], "ans": 1, "short_th": "แต่ละตลาดมีกำลังซื้อและการรับรู้ต่างกัน จึงยึด OPP เฉพาะประเทศนั้น", "short_en": "Local OPP calibrates pricing to each region's purchasing power.", "why_th": "แต่ละตลาดมีกำลังซื้อและการรับรู้ต่างกัน จึงยึด OPP เฉพาะประเทศนั้น", "why_en": "Local OPP calibrates pricing to each region's purchasing power.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก บังคับขายราคา 1,400 ดอลลาร์สิงคโปร์ในสิงคโปร์ ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "3": "ตัวเลือก นำค่า OPP ของไทยและสิงคโปร์มาหาร 2 แล้วขายราคาเดียวทั่วโลก คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "4": "ตัวเลือก ห้ามขายซอฟต์แวร์ในประเทศที่มี OPP ต่ำกว่า ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "2": "Charge 1,400 SGD in Singapore does not match Chapter 8 rules or data.", "3": "Average Thai and Singapore OPPs into one global price deviates from PSM curve intersections.", "4": "Stop selling in countries with lower OPPs is inconsistent with the case study."}}, {"q_th": "ในการประยุกต์ใช้ PSM ร่วมกับ 'Bundled Pricing' (ตัวอย่างร้านอาหารชุดกลางวัน: ช่วง 180–250 บาท, OPP 220 บาท) ร้านออกแบบชุดเมนูอย่างไร (Section 8.2)?", "q_en": "In Bundled Pricing (lunch set range 180–250 Baht, OPP 220 Baht), how does the restaurant structure its sets (Section 8.2)?", "opts": [{"th": "ตั้งชุดมาตรฐาน (อาหารจานหลัก + เครื่องดื่ม) ที่ OPP 220 บาท และเสนอชุดอัปเกรดเพิ่มของหวานที่ 250 บาท (ใกล้ PME) เพื่อเพิ่มความคุ้มค่า", "en": "Price the standard set (main + drink) at OPP (220 Baht) and offer an upgraded set with dessert at 250 Baht (near PME)"}, {"th": "ตั้งชุดมาตรฐาน 100 บาท และชุดอัปเกรด 500 บาท", "en": "Price standard at 100 Baht and upgrade at 500 Baht"}, {"th": "ตั้งราคา 250 บาทโดยไม่ให้อาหารจานหลัก", "en": "Charge 250 Baht without a main course"}, {"th": "ยกเลิกชุดอาหารกลางวันทั้งหมด", "en": "Cancel all lunch sets"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 0, "short_th": "ใช้ OPP เป็นชุดหลัก และใช้ขอบบน PME เป็นชุดอัปเกรดเพิ่มของหวาน", "short_en": "Uses OPP for the core bundle and PME for the upgraded dessert bundle.", "why_th": "ใช้ OPP เป็นชุดหลัก และใช้ขอบบน PME เป็นชุดอัปเกรดเพิ่มของหวาน", "why_en": "Uses OPP for the core bundle and PME for the upgraded dessert bundle.", "wrong_th": {"1": "ตัวเลือก ตั้งชุดมาตรฐาน 100 บาท และชุดอัปเกรด 500 บาท ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "2": "ตัวเลือก ตั้งราคา 250 บาทโดยไม่ให้อาหารจานหลัก ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก ยกเลิกชุดอาหารกลางวันทั้งหมด คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"1": "Price standard at 100 Baht and upgrade at 500 Baht does not match Chapter 8 rules or data.", "2": "Charge 250 Baht without a main course is inconsistent with the case study.", "3": "Cancel all lunch sets deviates from PSM curve intersections.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ในการออกแบบแบบสอบถาม PSM แบบมีตัวเลือกช่วงราคาให้วงกลม (เช่น งานวิจัยค่าหอพักในตุรกี Figure 8.3: 150 ถึง 600 ลีรา ห่างทีละ 50 ลีรา) มีข้อดีอย่างไร?", "q_en": "What is the advantage of offering predefined equal-interval price options in a PSM questionnaire (e.g., Turkish dormitory study 150–600 Lira in Figure 8.3)?", "opts": [{"th": "ไม่ต้องใช้กลุ่มตัวอย่างอีกต่อไป", "en": "Eliminates the need for respondents"}, {"th": "ช่วยให้ผู้ตอบตัดสินใจเลือกได้ง่าย ลดความสับสน และทำให้ข้อมูลที่ได้มีรูปแบบสม่ำเสมอพร้อมวิเคราะห์กราฟทันที", "en": "Makes responding easier, reduces uncertainty errors, and yields consistent interval data ready for immediate analysis"}, {"th": "ทำให้ผู้ตอบไม่สามารถตอบราคาแพงได้", "en": "Prevents respondents from picking expensive options"}, {"th": "บังคับให้ทุกคนเลือก 150 ลีราเหมือนกันหมด", "en": "Forces everyone to pick 150 Lira"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 1, "short_th": "ตัวเลือกช่วงราคาที่เท่ากันช่วยให้ตอบง่ายและลดความคลาดเคลื่อนของข้อมูล", "short_en": "Predefined equal-step scales ease respondent effort and standardize data.", "why_th": "ตัวเลือกช่วงราคาที่เท่ากันช่วยให้ตอบง่ายและลดความคลาดเคลื่อนของข้อมูล", "why_en": "Predefined equal-step scales ease respondent effort and standardize data.", "wrong_th": {"0": "ตัวเลือก ไม่ต้องใช้กลุ่มตัวอย่างอีกต่อไป คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "2": "ตัวเลือก ทำให้ผู้ตอบไม่สามารถตอบราคาแพงได้ ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "3": "ตัวเลือก บังคับให้ทุกคนเลือก 150 ลีราเหมือนกันหมด ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Eliminates the need for respondents deviates from PSM curve intersections.", "2": "Prevents respondents from picking expensive options does not match Chapter 8 rules or data.", "3": "Forces everyone to pick 150 Lira is inconsistent with the case study.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "หากในกราฟ PSM จุดตัด 'Cheap' กับ 'Expensive' (IPP) อยู่ที่ราคา 275 บาท และมีสัดส่วนผู้ตอบ 30% หมายความว่าอย่างไร?", "q_en": "If the 'Cheap' × 'Expensive' intersection (IPP) occurs at 275 Baht with 30% of respondents, what does this mean?", "opts": [{"th": "ที่ราคา 275 บาท มีผู้ตอบ 30% รู้สึกว่าราคานี้ถูก และอีก 30% รู้สึกว่าราคานี้แพงเท่ากันพอดี", "en": "At 275 Baht, 30% of respondents consider the price cheap and an equal 30% consider it expensive"}, {"th": "ต้นทุนการผลิตเท่ากับ 275 บาท", "en": "Production cost is 275 Baht"}, {"th": "กำไรสุทธิของบริษัทเท่ากับ 30%", "en": "Company net profit is 30%"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "มีผู้ตอบ 30% ปฏิเสธไม่ซื้อสินค้าเด็ดขาด", "en": "30% refuse to buy at all"}], "ans": 0, "short_th": "IPP คือจุดสมดุลระหว่างความรู้สึกว่า 'ถูก' กับ 'แพง'", "short_en": "IPP balances 'cheap' and 'expensive' perceptions equally.", "why_th": "IPP คือจุดสมดุลระหว่างความรู้สึกว่า 'ถูก' กับ 'แพง'", "why_en": "IPP balances 'cheap' and 'expensive' perceptions equally.", "wrong_th": {"1": "ตัวเลือก ต้นทุนการผลิตเท่ากับ 275 บาท ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก กำไรสุทธิของบริษัทเท่ากับ 30% คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก มีผู้ตอบ 30% ปฏิเสธไม่ซื้อสินค้าเด็ดขาด ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8"}, "wrong_en": {"1": "Production cost is 275 Baht is inconsistent with the case study.", "2": "Company net profit is 30% deviates from PSM curve intersections.", "3": "Exclude all data and price randomly is incorrect.", "4": "30% refuse to buy at all does not match Chapter 8 rules or data."}}, {"q_th": "หากธุรกิจตั้งราคาขายสูงเกินจุด PME (Point of Marginal Expensiveness) จะเกิดผลกระทบอย่างไรต่อการรับรู้ของผู้บริโภค?", "q_en": "What happens to consumer perception if a business sets its price above the Point of Marginal Expensiveness (PME)?", "opts": [{"th": "ยอดขายจะเพิ่มขึ้น 100% ทันที", "en": "Sales double immediately"}, {"th": "ผู้บริโภคจะรู้สึกว่าสินค้าถูกจนสงสัยในคุณภาพ", "en": "Consumers feel it is too cheap and doubt quality"}, {"th": "ผู้บริโภคส่วนใหญ่จะมองว่าราคาแพงเกินเหตุและไม่สมเหตุสมผล ทำให้ยอดขายลดลงอย่างรวดเร็ว", "en": "Consumers perceive the price as unreasonably high and unjustified, causing demand to drop off sharply"}, {"th": "ผู้บริโภคจะมองว่าเป็นราคาถูกคุ้มค่ามาก", "en": "Consumers view it as a great bargain"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 2, "short_th": "PME คือเพดานบนของช่วงราคาที่ตลาดยอมรับได้", "short_en": "PME is the upper boundary of market price acceptance.", "why_th": "PME คือเพดานบนของช่วงราคาที่ตลาดยอมรับได้", "why_en": "PME is the upper boundary of market price acceptance.", "wrong_th": {"0": "ตัวเลือก ยอดขายจะเพิ่มขึ้น 100% ทันที ไม่ถูกต้องตามกรณีศึกษา", "1": "ตัวเลือก ผู้บริโภคจะรู้สึกว่าสินค้าถูกจนสงสัยในคุณภาพ ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "3": "ตัวเลือก ผู้บริโภคจะมองว่าเป็นราคาถูกคุ้มค่ามาก คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Sales double immediately is inconsistent with the case study.", "1": "Consumers feel it is too cheap and doubt quality does not match Chapter 8 rules or data.", "3": "Consumers view it as a great bargain deviates from PSM curve intersections.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "หากธุรกิจตั้งราคาขายต่ำกว่าจุด PMC (Point of Marginal Cheapness) จะเกิดความเสี่ยงด้านใด?", "q_en": "What risk arises if a business sets its price below the Point of Marginal Cheapness (PMC)?", "opts": [{"th": "กำไรต่อหน่วยจะสูงสุดในประวัติศาสตร์", "en": "Per-unit profit hits an all-time high"}, {"th": "คู่แข่งจะขึ้นราคาตามทันที", "en": "Competitors raise prices immediately"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ผู้บริโภคจะมองว่าสินค้าหรูหราเกินไป", "en": "Consumers view the product as overly luxurious"}, {"th": "ผู้บริโภคจะเริ่มสงสัยในคุณภาพของสินค้าว่าอาจด้อยมาตรฐานหรือไม่มีคุณภาพ", "en": "Consumers begin to doubt product quality, suspecting inferior standards"}], "ans": 4, "short_th": "PMC คือขอบล่างของความน่าเชื่อถือด้านคุณภาพ", "short_en": "PMC is the lower threshold below which quality skepticism dominates.", "why_th": "PMC คือขอบล่างของความน่าเชื่อถือด้านคุณภาพ", "why_en": "PMC is the lower threshold below which quality skepticism dominates.", "wrong_th": {"0": "ตัวเลือก กำไรต่อหน่วยจะสูงสุดในประวัติศาสตร์ ไม่ถูกต้องตามกรณีศึกษา", "1": "ตัวเลือก คู่แข่งจะขึ้นราคาตามทันที คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก ผู้บริโภคจะมองว่าสินค้าหรูหราเกินไป ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8"}, "wrong_en": {"0": "Per-unit profit hits an all-time high is inconsistent with the case study.", "1": "Competitors raise prices immediately deviates from PSM curve intersections.", "2": "Exclude all data and price randomly is incorrect.", "3": "Consumers view the product as overly luxurious does not match Chapter 8 rules or data."}}, {"q_th": "ใน Step 5 ของ Van Westendorp Model สูตรแปลงความถี่สะสมให้เป็น 'ร้อยละความถี่สะสม' (Table 8.4) คือข้อใด?", "q_en": "In Step 5 of the van Westendorp Model, how is Cumulative Frequency converted into Cumulative Frequency Percentage (Table 8.4)?", "opts": [{"th": "ความถี่สะสม × ราคาขาย", "en": "Cumulative frequency × Selling price"}, {"th": "(ราคาขาย ÷ ต้นทุนคงที่) × 100", "en": "(Selling price ÷ Fixed cost) × 100"}, {"th": "(ความถี่สะสม ณ ราคานั้น ÷ จำนวนผู้ตอบทั้งหมด) × 100", "en": "(Cumulative frequency at that price ÷ Total number of respondents) × 100"}, {"th": "จำนวนผู้ตอบทั้งหมด ÷ ความถี่สะสม", "en": "Total respondents ÷ Cumulative frequency"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 2, "short_th": "แปลงจำนวนคนเป็นร้อยละเพื่อพล็อตแกน Y (0–100%) ของกราฟ PSM", "short_en": "Converts counts into percentages (0–100%) for the PSM chart's Y-axis.", "why_th": "แปลงจำนวนคนเป็นร้อยละเพื่อพล็อตแกน Y (0–100%) ของกราฟ PSM", "why_en": "Converts counts into percentages (0–100%) for the PSM chart's Y-axis.", "wrong_th": {"0": "ตัวเลือก ความถี่สะสม × ราคาขาย คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "1": "ตัวเลือก (ราคาขาย ÷ ต้นทุนคงที่) × 100 ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "3": "ตัวเลือก จำนวนผู้ตอบทั้งหมด ÷ ความถี่สะสม ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Cumulative frequency × Selling price deviates from PSM curve intersections.", "1": "(Selling price ÷ Fixed cost) × 100 does not match Chapter 8 rules or data.", "3": "Total respondents ÷ Cumulative frequency is inconsistent with the case study.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ในกราฟ Price Sensitivity Meter (Figure 8.2) แกน X และแกน Y แทนค่าใดตามลำดับ?", "q_en": "On the Price Sensitivity Meter chart (Figure 8.2), what do the X-axis and Y-axis represent respectively?", "opts": [{"th": "แกน X = ระดับราคา (Price) และ แกน Y = ร้อยละความถี่สะสมของผู้ตอบ (0–100%)", "en": "X-axis = Price, and Y-axis = Cumulative Frequency Percentage of respondents (0–100%)"}, {"th": "แกน X = ร้อยละผู้ตอบ และ แกน Y = ราคาสินค้า", "en": "X-axis = Percentage, Y-axis = Price"}, {"th": "แกน X = จำนวนพนักงาน และ แกน Y = กำไรสุทธิ", "en": "X-axis = Employees, Y-axis = Net Profit"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "แกน X = เวลา และ แกน Y = ต้นทุนคงที่", "en": "X-axis = Time, Y-axis = Fixed Cost"}], "ans": 0, "short_th": "แกน X คือระดับราคา และแกน Y คือร้อยละความถี่สะสมของทั้ง 4 เส้น", "short_en": "Price is plotted on X and Cumulative Frequency % on Y.", "why_th": "แกน X คือระดับราคา และแกน Y คือร้อยละความถี่สะสมของทั้ง 4 เส้น", "why_en": "Price is plotted on X and Cumulative Frequency % on Y.", "wrong_th": {"1": "ตัวเลือก แกน X = ร้อยละผู้ตอบ และ แกน Y = ราคาสินค้า ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก แกน X = จำนวนพนักงาน และ แกน Y = กำไรสุทธิ ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก แกน X = เวลา และ แกน Y = ต้นทุนคงที่ คลาดเคลื่อนจากจุดตัดบนกราฟ PSM"}, "wrong_en": {"1": "X-axis = Percentage, Y-axis = Price is inconsistent with the case study.", "2": "X-axis = Employees, Y-axis = Net Profit does not match Chapter 8 rules or data.", "3": "Exclude all data and price randomly is incorrect.", "4": "X-axis = Time, Y-axis = Fixed Cost deviates from PSM curve intersections."}}, {"q_th": "การนำผลวิเคราะห์ PSM ไปใช้ร่วมกับฐานต้นทุนและคู่แข่ง (ตัวอย่างหน้า 11 บทที่ 8: ต้นทุน 200 บาท, คู่แข่งสูงสุด 300 บาท, OPP 240 บาท) ควรตัดสินใจตั้งราคาอย่างไร?", "q_en": "Combining PSM with cost and competitor benchmarks (Ch.8 p.11: Cost = 200, Rival max = 300, OPP = 240 Baht), what price decision is recommended?", "opts": [{"th": "ตั้งราคาที่ 240 บาท (ตามค่า OPP) ซึ่งสูงกว่าต้นทุน 200 บาทและต่ำกว่าเพดานคู่แข่ง 300 บาท สร้างสมดุลระหว่างคุณค่าในใจลูกค้าและกำไร", "en": "Set price at 240 Baht (OPP), which covers the 200 Baht cost and stays below the 300 Baht rival cap, balancing value and profit"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ตั้งราคา 450 บาท (เกินคู่แข่งและเกิน PME)", "en": "Set price at 450 Baht"}, {"th": "ตั้งราคา 150 บาท (ต่ำกว่าต้นทุน)", "en": "Set price at 150 Baht (below cost)"}, {"th": "ตั้งราคา 200 บาทพอดีเพื่อให้กำไรเป็นศูนย์", "en": "Set price at 200 Baht for zero profit"}], "ans": 0, "short_th": "240 บาท (OPP) อยู่เหนือต้นทุนและอยู่ในช่วงที่ตลาดยอมรับได้", "short_en": "240 Baht (OPP) clears cost while sitting at optimal consumer acceptance.", "why_th": "240 บาท (OPP) อยู่เหนือต้นทุนและอยู่ในช่วงที่ตลาดยอมรับได้", "why_en": "240 Baht (OPP) clears cost while sitting at optimal consumer acceptance.", "wrong_th": {"1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก ตั้งราคา 450 บาท (เกินคู่แข่งและเกิน PME) คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "3": "ตัวเลือก ตั้งราคา 150 บาท (ต่ำกว่าต้นทุน) ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "4": "ตัวเลือก ตั้งราคา 200 บาทพอดีเพื่อให้กำไรเป็นศูนย์ ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"1": "Exclude all data and price randomly is incorrect.", "2": "Set price at 450 Baht deviates from PSM curve intersections.", "3": "Set price at 150 Baht (below cost) does not match Chapter 8 rules or data.", "4": "Set price at 200 Baht for zero profit is inconsistent with the case study."}}, {"q_th": "ใน Figure 8.2 หากลากเส้นจากจุดตัดบนกราฟลงมาตั้งฉากกับแกน X และลากไปตั้งฉากกับแกน Y จะได้ข้อมูลอะไรตามลำดับ?", "q_en": "In Figure 8.2, projecting a curve intersection down to the X-axis and across to the Y-axis yields what two values respectively?", "opts": [{"th": "แกน X บอกอายุ และแกน Y บอกรายได้", "en": "X-axis gives Age, Y-axis gives Income"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "แกน X บอกกำไร และแกน Y บอกต้นทุน", "en": "X-axis gives Profit, Y-axis gives Cost"}, {"th": "แกน X บอกจำนวนคู่แข่ง และแกน Y บอกภาษี", "en": "X-axis gives Competitors, Y-axis gives Tax"}, {"th": "แกน X บอก 'ระดับราคา' และแกน Y บอก 'ร้อยละของผู้ตอบแบบสอบถาม' ณ จุดตัดนั้น", "en": "X-axis gives the 'Price', and Y-axis gives the 'Percentage of respondents' at that intersection"}], "ans": 4, "short_th": "ลากลงแกน X อ่านราคา ลากไปแกน Y อ่านร้อยละของกลุ่มตัวอย่าง", "short_en": "Down to X reads Price; left to Y reads Respondent Percentage.", "why_th": "ลากลงแกน X อ่านราคา ลากไปแกน Y อ่านร้อยละของกลุ่มตัวอย่าง", "why_en": "Down to X reads Price; left to Y reads Respondent Percentage.", "wrong_th": {"0": "ตัวเลือก แกน X บอกอายุ และแกน Y บอกรายได้ คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก แกน X บอกกำไร และแกน Y บอกต้นทุน ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "3": "ตัวเลือก แกน X บอกจำนวนคู่แข่ง และแกน Y บอกภาษี ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "X-axis gives Age, Y-axis gives Income deviates from PSM curve intersections.", "1": "Exclude all data and price randomly is incorrect.", "2": "X-axis gives Profit, Y-axis gives Cost does not match Chapter 8 rules or data.", "3": "X-axis gives Competitors, Y-axis gives Tax is inconsistent with the case study."}}, {"q_th": "หากสินค้าหนึ่งมีเส้น 'Too Cheap' และ 'Too Expensive' ตัดกันที่ราคา 500 บาท (OPP) และมีช่วงราคาที่ยอมรับได้ (PMC–PME) กว้างมาก (เช่น 300–800 บาท) หมายความว่าอย่างไร?", "q_en": "If a product's OPP is 500 Baht and its Range of Acceptable Prices (PMC–PME) is very wide (e.g., 300–800 Baht), what does this imply?", "opts": [{"th": "ธุรกิจมีอิสระและความยืดหยุ่นสูงในการตั้งราคาหลากหลายระดับหรือทำโปรโมชันได้กว้างโดยไม่กระทบการรับรู้คุณค่า", "en": "The business enjoys wide pricing flexibility for tiered pricing, seasonal shifts, or promotions without harming perceived value"}, {"th": "ลูกค้าทุกคนมองว่าสินค้าไม่มีคุณภาพ", "en": "All customers think quality is poor"}, {"th": "ธุรกิจต้องขายที่ราคา 500 บาทเท่านั้นห้ามลดหรือเพิ่มแม้แต่บาทเดียว", "en": "Must sell strictly at 500 Baht with zero variation"}, {"th": "สินค้านี้ไม่สามารถขายได้เลยในตลาด", "en": "The product cannot be sold at all"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 0, "short_th": "ช่วง PMC–PME ที่กว้างให้พื้นที่ในการบริหารกลยุทธ์ราคาได้มาก", "short_en": "A wide PMC–PME corridor provides substantial strategic pricing flexibility.", "why_th": "ช่วง PMC–PME ที่กว้างให้พื้นที่ในการบริหารกลยุทธ์ราคาได้มาก", "why_en": "A wide PMC–PME corridor provides substantial strategic pricing flexibility.", "wrong_th": {"1": "ตัวเลือก ลูกค้าทุกคนมองว่าสินค้าไม่มีคุณภาพ ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก ธุรกิจต้องขายที่ราคา 500 บาทเท่านั้นห้ามลดหรือเพิ่มแม้แต่บาทเดียว คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "3": "ตัวเลือก สินค้านี้ไม่สามารถขายได้เลยในตลาด ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"1": "All customers think quality is poor is inconsistent with the case study.", "2": "Must sell strictly at 500 Baht with zero variation deviates from PSM curve intersections.", "3": "The product cannot be sold at all does not match Chapter 8 rules or data.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ข้อใดเรียงลำดับจุดราคาสำคัญบนแกน X จากซ้ายไปขวา (จากราคาต่ำไปสูง) ได้ถูกต้องตามหลักการของ Van Westendorp Model?", "q_en": "Which sequence orders the four van Westendorp intersections from lowest price to highest price (left to right on the X-axis)?", "opts": [{"th": "IPP → PMC → PME", "en": "IPP → PMC → PME"}, {"th": "PME → OPP → PMC", "en": "PME → OPP → PMC"}, {"th": "PMC (ขอบล่าง) → OPP / IPP (ช่วงกลาง) → PME (ขอบบน)", "en": "PMC (Lower Bound) → OPP / IPP (Mid-range) → PME (Upper Bound)"}, {"th": "OPP → PME → PMC", "en": "OPP → PME → PMC"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 2, "short_th": "PMC เป็นขอบล่างสุดเสมอ และ PME เป็นขอบบนสุดเสมอ", "short_en": "PMC is always the lower boundary and PME is always the upper boundary.", "why_th": "PMC เป็นขอบล่างสุดเสมอ และ PME เป็นขอบบนสุดเสมอ", "why_en": "PMC is always the lower boundary and PME is always the upper boundary.", "wrong_th": {"0": "ตัวเลือก IPP → PMC → PME ไม่ถูกต้องตามกรณีศึกษา", "1": "ตัวเลือก PME → OPP → PMC ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "3": "ตัวเลือก OPP → PME → PMC คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "IPP → PMC → PME is inconsistent with the case study.", "1": "PME → OPP → PMC does not match Chapter 8 rules or data.", "3": "OPP → PME → PMC deviates from PSM curve intersections.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "การทำ PSM แยกตามภูมิลำเนาของผู้ตอบ (เช่น ลูกค้ากรุงเทพฯ vs ลูกค้าต่างจังหวัด ในบทที่ 8.2) ช่วยสนับสนุนกลยุทธ์การตั้งราคาแบบใด?", "q_en": "Analyzing PSM results separately by respondent home province (e.g., Bangkok vs. upcountry in Section 8.2) supports which pricing strategy?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Predatory Pricing", "en": "Predatory Pricing"}, {"th": "Segmented Pricing / Geographic Pricing (การตั้งราคาแยกตามกลุ่มลูกค้าหรือพื้นที่ทางภูมิศาสตร์)", "en": "Segmented Pricing / Geographic Pricing"}, {"th": "By-product Pricing", "en": "By-product Pricing"}, {"th": "Cost-Plus Markup Pricing", "en": "Cost-Plus Markup Pricing"}], "ans": 2, "short_th": "ความแตกต่างของการรับรู้ราคาแต่ละพื้นที่ช่วยออกแบบราคาแยกตาม Segment ได้แม่นยำ", "short_en": "Regional PSM differences guide geographic/segmented pricing.", "why_th": "ความแตกต่างของการรับรู้ราคาแต่ละพื้นที่ช่วยออกแบบราคาแยกตาม Segment ได้แม่นยำ", "why_en": "Regional PSM differences guide geographic/segmented pricing.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก Predatory Pricing ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "3": "ตัวเลือก By-product Pricing ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก Cost-Plus Markup Pricing คลาดเคลื่อนจากจุดตัดบนกราฟ PSM"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Predatory Pricing does not match Chapter 8 rules or data.", "3": "By-product Pricing is inconsistent with the case study.", "4": "Cost-Plus Markup Pricing deviates from PSM curve intersections."}}, {"q_th": "เหตุใดการสำรวจ PSM จึงควรอธิบายคุณสมบัติของสินค้าให้ผู้ตอบเข้าใจชัดเจนก่อนตอบคำถามทั้ง 4 ข้อ?", "q_en": "Why should respondents clearly understand the product's features before answering the four PSM questions?", "opts": [{"th": "เพราะการประเมินว่า 'ถูก' หรือ 'แพง' จะเกิดขึ้นได้ก็ต่อเมื่อผู้บริโภคทราบคุณค่าและคุณสมบัติของสินค้าที่จะได้รับ", "en": "Because judging whether a price is 'cheap' or 'expensive' requires knowing what product features and value are offered"}, {"th": "เพราะกฎหมายบังคับให้อ่านคู่มือสินค้า", "en": "Because laws require reading a manual"}, {"th": "เพื่อลดจำนวนเส้นกราฟจาก 4 เส้นเหลือ 1 เส้น", "en": "To reduce 4 curves to 1 curve"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพื่อทำให้ผู้ตอบตอบราคา 0 บาททุกข้อ", "en": "To make respondents enter 0 Baht for every question"}], "ans": 0, "short_th": "การรับรู้ราคาเกิดจากการเทียบราคากับคุณสมบัติสินค้าที่รับรู้", "short_en": "Price perception depends on knowing the product's features.", "why_th": "การรับรู้ราคาเกิดจากการเทียบราคากับคุณสมบัติสินค้าที่รับรู้", "why_en": "Price perception depends on knowing the product's features.", "wrong_th": {"1": "ตัวเลือก เพราะกฎหมายบังคับให้อ่านคู่มือสินค้า คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "2": "ตัวเลือก เพื่อลดจำนวนเส้นกราฟจาก 4 เส้นเหลือ 1 เส้น ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก เพื่อทำให้ผู้ตอบตอบราคา 0 บาททุกข้อ ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8"}, "wrong_en": {"1": "Because laws require reading a manual deviates from PSM curve intersections.", "2": "To reduce 4 curves to 1 curve is inconsistent with the case study.", "3": "Exclude all data and price randomly is incorrect.", "4": "To make respondents enter 0 Baht for every question does not match Chapter 8 rules or data."}}, {"q_th": "ความสัมพันธ์ระหว่างเส้นกราฟ 'Too Cheap' และ 'Cheap' บนกราฟ PSM (Figure 8.2) มีลักษณะทิศทางเป็นอย่างไรเมื่อราคาสูงขึ้นจากซ้ายไปขวา?", "q_en": "On the PSM graph (Figure 8.2), how do the 'Too Cheap' and 'Cheap' curves slope as price increases from left to right?", "opts": [{"th": "ชันขึ้นจากซ้ายไปขวา (จาก 0% เพิ่มขึ้นสู่ 100%)", "en": "Upward-sloping from 0% to 100%"}, {"th": "เป็นรูปวงกลมปิด", "en": "A closed circle"}, {"th": "เป็นเส้นตรงแนวนอนขนานแกน X ที่ 50%", "en": "Flat horizontal line at 50%"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ลาดลงจากซ้ายไปขวา (จาก 100% ลดลงสู่ 0%) เพราะยิ่งราคาสูงขึ้น จำนวนคนที่มองว่าถูกย่อมลดลงเรื่อย ๆ", "en": "Downward-sloping from left to right (100% down to 0%), because fewer people perceive the product as cheap as price rises"}], "ans": 4, "short_th": "เส้นกลุ่ม Cheap ลดลงจาก 100% เหลือ 0% เมื่อราคาแพงขึ้น", "short_en": "Cheap curves decline from 100% to 0% as price increases.", "why_th": "เส้นกลุ่ม Cheap ลดลงจาก 100% เหลือ 0% เมื่อราคาแพงขึ้น", "why_en": "Cheap curves decline from 100% to 0% as price increases.", "wrong_th": {"0": "ตัวเลือก ชันขึ้นจากซ้ายไปขวา (จาก 0% เพิ่มขึ้นสู่ 100%) ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "1": "ตัวเลือก เป็นรูปวงกลมปิด ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก เป็นเส้นตรงแนวนอนขนานแกน X ที่ 50% คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Upward-sloping from 0% to 100% does not match Chapter 8 rules or data.", "1": "A closed circle is inconsistent with the case study.", "2": "Flat horizontal line at 50% deviates from PSM curve intersections.", "3": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ความสัมพันธ์ระหว่างเส้นกราฟ 'Expensive' และ 'Too Expensive' บนกราฟ PSM (Figure 8.2) มีลักษณะทิศทางเป็นอย่างไรเมื่อราคาสูงขึ้นจากซ้ายไปขวา?", "q_en": "On the PSM graph (Figure 8.2), how do the 'Expensive' and 'Too Expensive' curves slope as price increases from left to right?", "opts": [{"th": "ลาดลงจากซ้ายไปขวา (จาก 100% เหลือ 0%)", "en": "Downward-sloping from 100% to 0%"}, {"th": "เป็นเส้นแนวตั้งดิ่งลง", "en": "Vertical line"}, {"th": "ไม่มีจุดตัดกับเส้นอื่นเลย", "en": "Never intersects any other line"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ชันขึ้นจากซ้ายไปขวา (จาก 0% เพิ่มขึ้นสู่ 100%) เพราะยิ่งราคาสูงขึ้น จำนวนคนที่มองว่าแพงย่อมเพิ่มขึ้นเรื่อย ๆ", "en": "Upward-sloping from left to right (0% up to 100%), because more people perceive the price as expensive as price rises"}], "ans": 4, "short_th": "เส้นกลุ่ม Expensive เพิ่มขึ้นจาก 0% ไป 100% เมื่อราคาสูงขึ้น", "short_en": "Expensive curves rise from 0% to 100% as price increases.", "why_th": "เส้นกลุ่ม Expensive เพิ่มขึ้นจาก 0% ไป 100% เมื่อราคาสูงขึ้น", "why_en": "Expensive curves rise from 0% to 100% as price increases.", "wrong_th": {"0": "ตัวเลือก ลาดลงจากซ้ายไปขวา (จาก 100% เหลือ 0%) ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 8", "1": "ตัวเลือก เป็นเส้นแนวตั้งดิ่งลง คลาดเคลื่อนจากจุดตัดบนกราฟ PSM", "2": "ตัวเลือก ไม่มีจุดตัดกับเส้นอื่นเลย ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Downward-sloping from 100% to 0% does not match Chapter 8 rules or data.", "1": "Vertical line deviates from PSM curve intersections.", "2": "Never intersects any other line is inconsistent with the case study.", "3": "Exclude all data and price randomly is incorrect."}}];</script>
     
@@ -210,9 +1889,254 @@
     <div class="quick-dock">
       <a class="dock-btn" href="#top">⬆️ บนสุด</a>
       <a class="dock-btn" href="#vocab-section">📚 คำศัพท์</a>
-      <a class="dock-btn" href="#quiz-section">📝 แบบฝึกหัด (50 ข้อ)</a>
+      <a class="dock-btn" href="#quiz-section">📝 แบบฝึกหัด (30 ข้อ)</a>
     </div>
     
-  <script src="../app.js"></script>
+  <script>/* Interactive Bilingual Pricing Study & Quiz Engine */
+(function() {
+  function initApp() {
+    const chapterId = (document.body && document.body.dataset.chapter) || 'hub';
+    const STORAGE_THEME = 'pricing_guide_theme';
+    const STORAGE_LANG = 'pricing_guide_lang';
+    const STORAGE_MODE = 'pricing_guide_exp_mode';
+    const STORAGE_ANS = 'pricing_guide_answers_' + chapterId;
+
+    // Safe Storage Wrapper (works even in strict file:// or private browsing modes)
+    const memStore = {};
+    function getStore(key) {
+      try { return localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
+    }
+    function setStore(key, val) {
+      memStore[key] = val;
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+    function delStore(key) {
+      delete memStore[key];
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
+
+    // Theme Initialization
+    const savedTheme = getStore(STORAGE_THEME) || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeBtn(savedTheme);
+
+    window.toggleTheme = function() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      setStore(STORAGE_THEME, next);
+      updateThemeBtn(next);
+    };
+
+    function updateThemeBtn(theme) {
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+
+    // Language Toggle (Both / TH / EN)
+    window.setLang = function(mode, save = true) {
+      document.body.classList.remove('lang-th', 'lang-en');
+      if (mode === 'th') document.body.classList.add('lang-th');
+      if (mode === 'en') document.body.classList.add('lang-en');
+      if (save) setStore(STORAGE_LANG, mode);
+      document.querySelectorAll('[data-lang-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.langBtn === mode);
+      });
+    };
+    const savedLang = getStore(STORAGE_LANG) || 'both';
+    window.setLang(savedLang, false);
+
+    // Explanation Mode Toggle (Simple Key vs Detailed Breakdown)
+    let expMode = getStore(STORAGE_MODE) || 'detailed';
+    window.setExpMode = function(mode) {
+      expMode = mode;
+      setStore(STORAGE_MODE, mode);
+      document.querySelectorAll('[data-exp-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.expBtn === mode);
+      });
+      if (window.QUIZ_DATA) {
+        const saved = getSavedAnswers();
+        Object.keys(saved).forEach(idx => {
+          renderFeedback(parseInt(idx, 10), saved[idx]);
+        });
+      }
+    };
+
+    function getSavedAnswers() {
+      try {
+        return JSON.parse(getStore(STORAGE_ANS) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAnswer(qIdx, optIdx) {
+      const saved = getSavedAnswers();
+      saved[qIdx] = optIdx;
+      setStore(STORAGE_ANS, JSON.stringify(saved));
+      updateScoreBoard();
+    }
+
+    window.resetQuiz = function() {
+      if (!confirm('ล้างคำตอบทั้งหมดของบทนี้ใช่ไหม? / Reset all answers for this chapter?')) return;
+      delStore(STORAGE_ANS);
+      window.renderQuiz();
+      updateScoreBoard();
+    };
+
+    function updateScoreBoard() {
+      if (!window.QUIZ_DATA) return;
+      const saved = getSavedAnswers();
+      const total = window.QUIZ_DATA.length;
+      let answered = 0;
+      let correct = 0;
+      Object.keys(saved).forEach(k => {
+        const idx = parseInt(k, 10);
+        if (window.QUIZ_DATA[idx]) {
+          answered++;
+          if (saved[k] === window.QUIZ_DATA[idx].ans) correct++;
+        }
+      });
+      const el = document.getElementById('scoreDisplay');
+      if (el) {
+        el.innerHTML = `ทำแล้ว <strong>${answered}/${total}</strong> ข้อ &bull; ถูก <strong>${correct}</strong> ข้อ (${answered ? Math.round((correct/answered)*100) : 0}%)`;
+      }
+      try {
+        const hubProg = JSON.parse(getStore('pricing_hub_progress') || '{}');
+        hubProg[chapterId] = { answered, correct, total };
+        setStore('pricing_hub_progress', JSON.stringify(hubProg));
+      } catch(e) {}
+    }
+
+    window.selectOption = function(qIdx, optIdx) {
+      saveAnswer(qIdx, optIdx);
+      const q = window.QUIZ_DATA[qIdx];
+      const card = document.getElementById('q-card-' + qIdx);
+      if (!card) return;
+      const buttons = card.querySelectorAll('.opt-btn');
+      buttons.forEach((btn, i) => {
+        btn.classList.remove('correct', 'wrong');
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === optIdx && optIdx !== q.ans) btn.classList.add('wrong');
+      });
+      card.classList.remove('answered-correct', 'answered-wrong');
+      card.classList.add(optIdx === q.ans ? 'answered-correct' : 'answered-wrong');
+      renderFeedback(qIdx, optIdx);
+    };
+
+    function renderFeedback(qIdx, selectedIdx) {
+      const q = window.QUIZ_DATA[qIdx];
+      const fb = document.getElementById('fb-' + qIdx);
+      if (!fb || !q) return;
+      const isCorrect = selectedIdx === q.ans;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      let html = `<div class="fb-status ${isCorrect ? 'ok' : 'no'}">
+        ${isCorrect ? '✅ ถูกต้อง! / Correct!' : `❌ ยังไม่ถูก (คุณเลือก ${letters[selectedIdx]}) — คำตอบที่ถูกคือข้อ ${letters[q.ans]}`}
+      </div>`;
+
+      if (expMode === 'simple') {
+        html += `<div>
+          <div class="th-text"><strong>เฉลยสั้น:</strong> ข้อ <strong>${letters[q.ans]}</strong> — ${q.short_th}</div>
+          <div class="en-text"><strong>Quick Answer:</strong> Option <strong>${letters[q.ans]}</strong> — ${q.short_en}</div>
+        </div>`;
+      } else {
+        html += `<div>
+          <div class="th-text"><strong>💡 ทำไมข้อ ${letters[q.ans]} จึงถูก:</strong> ${q.why_th}</div>
+          <div class="en-text"><strong>💡 Why ${letters[q.ans]} is correct:</strong> ${q.why_en}</div>
+        </div>`;
+        html += `<div class="wrong-breakdown">
+          <div class="th-text"><strong>🔍 วิเคราะห์ตัวเลือกที่ผิด (ทำไมข้ออื่นถึงไม่ใช่):</strong></div>
+          <div class="en-text"><strong>🔍 Why the other options are incorrect:</strong></div>
+          <ul>`;
+        q.opts.forEach((opt, i) => {
+          if (i !== q.ans) {
+            const reasonTh = (q.wrong_th && q.wrong_th[i]) || 'ไม่ตรงกับหลักการหรือเงื่อนไขของโจทย์ข้อนี้';
+            const reasonEn = (q.wrong_en && q.wrong_en[i]) || 'Does not match the principle or condition in this question.';
+            html += `<li>
+              <strong>ข้อ ${letters[i]}:</strong>
+              <span class="th-text">${reasonTh}</span>
+              <span class="en-text">${reasonEn}</span>
+            </li>`;
+          }
+        });
+        html += `</ul></div>`;
+      }
+
+      fb.innerHTML = html;
+      fb.classList.add('show');
+    }
+
+    window.renderQuiz = function() {
+      const container = document.getElementById('quizContainer');
+      if (!container || !window.QUIZ_DATA) return;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const saved = getSavedAnswers();
+
+      document.querySelectorAll('[data-exp-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.expBtn === expMode);
+      });
+
+      container.innerHTML = window.QUIZ_DATA.map((q, idx) => {
+        const userAns = saved[idx];
+        const hasAns = userAns !== undefined;
+        const cardClass = hasAns ? (userAns === q.ans ? 'answered-correct' : 'answered-wrong') : '';
+        return `<div class="q-card ${cardClass}" id="q-card-${idx}">
+          <div class="q-title">
+            <span class="q-num">ข้อ ${idx + 1}</span>
+            <span class="th-text">${q.q_th}</span>
+            <div class="en-text">${q.q_en}</div>
+          </div>
+          <div class="options-list">
+            ${q.opts.map((o, oIdx) => {
+              let cls = 'opt-btn';
+              if (hasAns) {
+                if (oIdx === q.ans) cls += ' correct';
+                else if (oIdx === userAns) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" onclick="selectOption(${idx}, ${oIdx})">
+                <span class="opt-letter">${letters[oIdx]}</span>
+                <span>
+                  <span class="th-text">${o.th}</span>
+                  <div class="en-text">${o.en}</div>
+                </span>
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="feedback-box" id="fb-${idx}"></div>
+        </div>`;
+      }).join('');
+
+      Object.keys(saved).forEach(k => {
+        renderFeedback(parseInt(k, 10), saved[k]);
+      });
+      updateScoreBoard();
+    };
+
+    if (window.QUIZ_DATA) {
+      window.renderQuiz();
+    }
+
+    if (chapterId === 'hub') {
+      try {
+        const hubProg = JSON.parse(getStore('pricing_hub_progress') || '{}');
+        Object.keys(hubProg).forEach(ch => {
+          const el = document.getElementById('prog-' + ch);
+          if (el) {
+            const p = hubProg[ch];
+            el.textContent = `ทำแล้ว ${p.answered}/${p.total} ข้อ (ถูก ${p.correct})`;
+          }
+        });
+      } catch(e) {}
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
 </body>
 </html>

@@ -7,6 +7,456 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css" />
+  <style>/* Modern Bilingual Pricing Study Portal CSS */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --accent: #0ea5e9;
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --warning: #f59e0b;
+  --warning-bg: #fffbeb;
+  --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.15);
+  --accent: #38bdf8;
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-family: 'Inter', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding-bottom: 100px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Top Header */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.brand-badge {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-hover); color: #fff; }
+.btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Sticky Floating Chapter Selector Bar */
+.floating-nav-wrap {
+  position: sticky;
+  top: 12px;
+  z-index: 999;
+  padding: 0 16px;
+  margin-top: 14px;
+}
+.floating-nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+[data-theme="dark"] .floating-nav {
+  background: rgba(30, 41, 59, 0.88);
+}
+.nav-pill {
+  padding: 7px 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.18s;
+  border: 1px solid transparent;
+}
+.nav-pill:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.nav-pill.current {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Main Container */
+.container {
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 0 18px;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 32px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+.hero h1 { font-size: 1.85rem; line-height: 1.3; margin-bottom: 8px; }
+.hero p { opacity: 0.92; font-size: 1rem; max-width: 820px; }
+
+/* Bilingual Display Modes */
+body.lang-th .en-text { display: none !important; }
+body.lang-en .th-text { display: none !important; }
+.en-text { color: var(--text-muted); font-size: 0.94em; margin-top: 4px; }
+body.lang-en .en-text { color: var(--text); font-size: 1em; margin-top: 0; }
+
+/* Cards & Sections */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--primary-soft);
+  padding-bottom: 10px;
+}
+.card h3 {
+  font-size: 1.12rem;
+  margin: 18px 0 8px;
+  color: var(--text);
+}
+.callout {
+  background: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+  padding: 14px 18px;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+.callout-warn {
+  background: var(--warning-bg);
+  border-left: 4px solid var(--warning);
+  padding: 14px 18px;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+.formula-box {
+  background: var(--surface-alt);
+  border: 1px dashed var(--primary);
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.93rem;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-alt); font-weight: 700; color: var(--text); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--primary-soft); }
+
+/* Glossary Grid */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.vocab-term { font-weight: 800; color: var(--primary); font-size: 1rem; margin-bottom: 4px; }
+.vocab-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  margin-bottom: 6px;
+}
+
+/* Quiz Engine */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: var(--surface-alt);
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+}
+.mode-btn {
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+.q-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+.q-card.answered-correct { border-color: var(--success); }
+.q-card.answered-wrong { border-color: var(--danger); }
+.q-title { font-weight: 700; font-size: 1.03rem; margin-bottom: 12px; }
+.q-num {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 7px;
+  margin-right: 8px;
+  font-size: 0.88rem;
+}
+.options-list { display: flex; flex-direction: column; gap: 9px; }
+.opt-btn {
+  text-align: left;
+  padding: 11px 15px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.94rem;
+  transition: all 0.15s;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.opt-letter {
+  font-weight: 800;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+}
+.opt-btn.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+.opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+.opt-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+.opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+.feedback-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: none;
+}
+.feedback-box.show { display: block; }
+.fb-status { font-weight: 800; margin-bottom: 6px; font-size: 0.96rem; }
+.fb-status.ok { color: var(--success); }
+.fb-status.no { color: var(--danger); }
+.wrong-breakdown {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.9rem;
+}
+.wrong-breakdown li { margin-left: 18px; margin-bottom: 5px; }
+
+/* Hub Cards */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hub-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
+.hub-ch-num { font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+.hub-card h3 { font-size: 1.15rem; margin: 6px 0 8px; }
+.hub-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--text-muted); }
+
+/* Quick Jump Dock */
+.quick-dock {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 998;
+  display: flex;
+  gap: 8px;
+}
+.dock-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dock-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+ul.clean-list { margin-left: 20px; margin-top: 6px; }
+ul.clean-list li { margin-bottom: 6px; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.4rem; }
+  .card { padding: 18px; }
+}
+</style>
 </head>
 <body data-chapter="ethics" id="top">
   <header class="topbar">
@@ -183,10 +633,10 @@
 
     
     <section class="card" id="quiz-section">
-      <h2>📝 แบบฝึกหัดทบทวน 50 ข้อ (5 ตัวเลือก) / 50-Question Multiple Choice Practice</h2>
+      <h2>📝 แบบฝึกหัดทบทวน 30 ข้อ (5 ตัวเลือก) / 30-Question Multiple Choice Practice</h2>
       <div class="quiz-header">
         <div>
-          <div id="scoreDisplay" style="font-size:0.95rem;">ทำแล้ว <strong>0/50</strong> ข้อ</div>
+          <div id="scoreDisplay" style="font-size:0.95rem;">ทำแล้ว <strong>0/30</strong> ข้อ</div>
           <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">เลือกโหมดการแสดงเฉลยได้ตลอดเวลา (ระบบบันทึกความคืบหน้าอัตโนมัติ)</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -197,7 +647,1236 @@
           <button type="button" class="btn" onclick="resetQuiz()">🔄 ล้างคำตอบ / Reset</button>
         </div>
       </div>
-      <div id="quizContainer"></div>
+      <div id="quizContainer"><div class="q-card" id="q-card-0">
+          <div class="q-title">
+            <span class="q-num">ข้อ 1</span>
+            <span class="th-text">คำถามหลักที่แยกแยะ 'Ethical Pricing' ออกจากการตัดสินใจด้าน Profitability, Strategic Pricing และ Legal Pricing คือข้อใด?</span>
+            <div class="en-text">Which core question distinguishes 'Ethical Pricing' from Profitability, Strategic Pricing, and Legal Pricing?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(0, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">What price maximizes our profit or objectives? (ราคาใดทำกำไรสูงสุด?)</span>
+                <div class="en-text">What price maximizes our profit or objectives?</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">What is the variable cost per unit? (ต้นทุนผันแปรต่อหน่วยคือเท่าใด?)</span>
+                <div class="en-text">What is the variable cost per unit?</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Can we make money from what we sell? (เราทำกำไรได้หรือไม่?)</span>
+                <div class="en-text">Can we make money from what we sell?</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Should we charge this price? (เรา 'ควร' ตั้งราคานี้หรือไม่?)</span>
+                <div class="en-text">Should we charge this price?</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Are we allowed to charge this price? (กฎหมายอนุญาตให้ตั้งราคานี้หรือไม่?)</span>
+                <div class="en-text">Are we allowed to charge this price?</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-0"></div>
+        </div>
+<div class="q-card" id="q-card-1">
+          <div class="q-title">
+            <span class="q-num">ข้อ 2</span>
+            <span class="th-text">ความแตกต่างสำคัญระหว่างคำว่า 'Disclosure' (การเปิดเผยข้อมูลตามเทคนิค) และ 'Transparency' (ความโปร่งใสที่แท้จริง) คือข้อใด?</span>
+            <div class="en-text">What is the key difference between 'Disclosure' and 'Transparency' in Ethical Pricing?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(1, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Disclosure ผิดกฎหมายอาญาทุกกรณี ส่วน Transparency ไม่ต้องแจ้งราคาให้ลูกค้าทราบเลย</span>
+                <div class="en-text">Disclosure is always a felony, whereas Transparency hides all prices</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Disclosure คือการซ่อนข้อมูลไว้ในเงื่อนไขตัวเล็ก ๆ ที่ลูกค้าต้องไปค้นหาเอง ('เราบอกคุณแล้ว') ส่วน Transparency คือการแสดงราคาและเงื่อนไขชัดเจนเข้าใจง่าย ณ จุดตัดสินใจซื้อ</span>
+                <div class="en-text">Disclosure buries technical details in fine-print terms ('We told you'), whereas Transparency presents clear, understandable pricing upfront at the point of purchase</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Transparency ใช้ภาษาที่ซับซ้อนที่สุดเพื่อให้ลูกค้าอ่านไม่ออก</span>
+                <div class="en-text">Transparency uses overly complex legal jargon</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Disclosure ใช้เฉพาะในร้านอาหาร ส่วน Transparency ใช้เฉพาะในธนาคาร</span>
+                <div class="en-text">Disclosure applies only to restaurants; Transparency only to banks</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ทั้งสองคำมีความหมายเหมือนกันทุกประการ 100%</span>
+                <div class="en-text">Both terms mean the exact same thing</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-1"></div>
+        </div>
+<div class="q-card" id="q-card-2">
+          <div class="q-title">
+            <span class="q-num">ข้อ 3</span>
+            <span class="th-text">ตัวอักษรทั้ง 4 ตัวในแบบทดสอบจริยธรรม 'FAIR Ethical Test' ย่อมาจากคำว่าอะไรตามลำดับ?</span>
+            <div class="en-text">What do the four letters in the 'FAIR Ethical Test' stand for?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(2, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Fast, Aggressive, Immediate, Profitable</span>
+                <div class="en-text">Fast, Aggressive, Immediate, Profitable</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Fixed cost, Average cost, Indirect cost, Return</span>
+                <div class="en-text">Fixed cost, Average cost, Indirect cost, Return</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Finance, Accounting, Investment, Revenue</span>
+                <div class="en-text">Finance, Accounting, Investment, Revenue</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Floor price, Ceiling price, Indifference, Range</span>
+                <div class="en-text">Floor price, Ceiling price, Indifference, Range</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Fairness (ความเป็นธรรม), Accountability (ความรับผิดชอบที่ชี้แจงได้), Information (ความโปร่งใสของข้อมูล), Respect (ความเคารพไม่เอาเปรียบ)</span>
+                <div class="en-text">Fairness, Accountability, Information, and Respect</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-2"></div>
+        </div>
+<div class="q-card" id="q-card-3">
+          <div class="q-title">
+            <span class="q-num">ข้อ 4</span>
+            <span class="th-text">รูปแบบการตั้งราคาที่โฆษณาราคาเริ่มต้นต่ำ ๆ เพื่อดึงดูดลูกค้า แล้วค่อยทยอยบวกค่าธรรมเนียมบังคับเพิ่มเติมทีละขั้นจนถึงหน้าชำระเงิน เรียกว่าอะไร?</span>
+            <div class="en-text">What unethical pricing practice advertises a low headline price and incrementally adds mandatory hidden fees during the checkout process?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(3, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Drip Pricing / Hidden Charges</span>
+                <div class="en-text">Drip Pricing / Hidden Charges</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Captive Product Pricing</span>
+                <div class="en-text">Captive Product Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Markup on Cost Pricing</span>
+                <div class="en-text">Markup on Cost Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Penetration Pricing</span>
+                <div class="en-text">Penetration Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Activity-Based Pricing</span>
+                <div class="en-text">Activity-Based Pricing</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-3"></div>
+        </div>
+<div class="q-card" id="q-card-4">
+          <div class="q-title">
+            <span class="q-num">ข้อ 5</span>
+            <span class="th-text">ในกรณีศึกษาน้ำดื่มปกติราคาไม่เกิน 20 บาท แต่ผู้ขายตั้งราคาขวดละ 100 บาทในงานอีเวนต์ใหญ่ที่ผู้เข้าร่วมไม่มีทางเลือกอื่น เหตุใดการกระทำนี้จึงถูกวิจารณ์ในมุมมองของผู้บริโภคและสังคม?</span>
+            <div class="en-text">In the case where a 20 Baht water bottle is sold for 100 Baht at a major event with few alternatives, why is this criticized from consumer and societal perspectives?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(4, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพราะผู้ขายตั้งราคาต่ำกว่าต้นทุนการผลิตเพื่อฆ่าคู่แข่ง</span>
+                <div class="en-text">Because the seller priced below cost to bankrupt rivals</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะน้ำดื่มเป็นสินค้าฟุ่มเฟือยที่มนุษย์ไม่จำเป็นต้องดื่ม</span>
+                <div class="en-text">Because water is a luxury good humans do not need</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เป็นการฉวยโอกาสเอาเปรียบความเปราะบางและภาวะไร้ทางเลือกของผู้บริโภค (Consumer Vulnerability) ในสินค้าจำเป็น</span>
+                <div class="en-text">It exploits consumer vulnerability and lack of alternatives for an essential good</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพราะผู้บริโภคทุกคนในงานอีเวนต์มีบ่อน้ำบาดาลส่วนตัว</span>
+                <div class="en-text">Because every event attendee has a private water well</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพราะกฎหมายห้ามขายน้ำดื่มในงานอีเวนต์ทุกชนิด</span>
+                <div class="en-text">Because laws ban selling water at all events</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-4"></div>
+        </div>
+<div class="q-card" id="q-card-5">
+          <div class="q-title">
+            <span class="q-num">ข้อ 6</span>
+            <span class="th-text">การตั้งราคาต่ำกว่าต้นทุนอย่างจงใจเพื่อบีบให้คู่แข่งรายย่อยล้มละลายออกจากตลาด แล้วจึงใช้อำนาจผูกขาดขึ้นราคาเอาเปรียบผู้บริโภคในภายหลัง เรียกว่าอะไร?</span>
+            <div class="en-text">What pricing practice deliberately sets prices below cost to drive competitors out of business and later raise prices monopolistically?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(5, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Target Return Pricing</span>
+                <div class="en-text">Target Return Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Predatory Pricing (การตั้งราคาทำลายล้างคู่แข่ง)</span>
+                <div class="en-text">Predatory Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Drip Pricing</span>
+                <div class="en-text">Drip Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Optional Product Pricing</span>
+                <div class="en-text">Optional Product Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Price Gouging</span>
+                <div class="en-text">Price Gouging</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-5"></div>
+        </div>
+<div class="q-card" id="q-card-6">
+          <div class="q-title">
+            <span class="q-num">ข้อ 7</span>
+            <span class="th-text">ผลกระทบระยะยาว (Long-term Consequences) ที่ธุรกิจมักได้รับหากใช้กลยุทธ์ตั้งราคาที่ไร้จริยธรรมคือข้อใด?</span>
+            <div class="en-text">What long-term consequences is a business likely to suffer if it adopts unethical pricing strategies?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(6, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">หน่วยงานรัฐจะมอบรางวัลธุรกิจดีเด่นให้ทุกปี</span>
+                <div class="en-text">Government regulators award annual excellence prizes</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">สูญเสียความไว้วางใจ เกิดกระแสต่อต้านเชิงลบ ภาพลักษณ์แบรนด์เสียหาย ถูกภาครัฐแทรกแซง และกำไรระยะยาวลดลง</span>
+                <div class="en-text">Loss of customer trust, negative word-of-mouth, brand damage, regulatory intervention, customer switching, and long-term profitability decline</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ลูกค้าจะรักและภักดีต่อแบรนด์มากขึ้นตลอดกาล</span>
+                <div class="en-text">Customers become permanently more loyal and grateful</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">คู่แข่งทุกรายจะปิดกิจการและยกส่วนแบ่งตลาดให้ฟรี ๆ</span>
+                <div class="en-text">All rivals shut down and hand over market share</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ต้นทุนการผลิตจะลดลงเหลือศูนย์โดยอัตโนมัติ</span>
+                <div class="en-text">Production costs automatically drop to zero</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-6"></div>
+        </div>
+<div class="q-card" id="q-card-7">
+          <div class="q-title">
+            <span class="q-num">ข้อ 8</span>
+            <span class="th-text">รูปแบบใดต่อไปนี้จัดเป็น 'Deceptive Pricing' (การตั้งราคาหลอกลวง)?</span>
+            <div class="en-text">Which of the following is an example of 'Deceptive Pricing'?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(7, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">การขายน้ำดื่มขวดละ 10 บาทเท่ากับร้านค้าทั่วไป</span>
+                <div class="en-text">Selling water at 10 Baht matching standard retail prices</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">การปั่นป้ายราคาอ้างอิงหลอกลวง (Manipulative Reference Pricing) เช่น ปรับราคาปกติขึ้นก่อนแล้วติดป้ายลด 50% ทั้งที่ขายราคาเดิม</span>
+                <div class="en-text">Manipulative reference pricing, such as inflating the regular sticker price right before advertising a fake 50% discount</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">การติดป้ายแสดงราคาสุทธิรวมภาษีและค่าบริการครบถ้วนชัดเจน</span>
+                <div class="en-text">Clearly displaying the all-inclusive net price with taxes and fees</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">การตั้งราคาสินค้าตามต้นทุนบวกกำไรมาตรฐาน 15%</span>
+                <div class="en-text">Pricing at cost plus a standard 15% markup</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">การให้ส่วนลดเงินสด 5% เมื่อลูกค้าชำระเงินทันทีอย่างเปิดเผย</span>
+                <div class="en-text">Offering a transparent 5% cash discount for immediate payment</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-7"></div>
+        </div>
+<div class="q-card" id="q-card-8">
+          <div class="q-title">
+            <span class="q-num">ข้อ 9</span>
+            <span class="th-text">ข้อใดอธิบายความหมายของตัวอักษร 'A — Accountability' ในแบบทดสอบ FAIR Ethical Test ได้ถูกต้อง?</span>
+            <div class="en-text">What does 'A — Accountability' mean in the FAIR Ethical Test?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(8, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ธุรกิจต้องจ้างผู้ตรวจสอบบัญชีภายนอก 100 คนทุกวัน</span>
+                <div class="en-text">The firm must hire 100 external auditors daily</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ธุรกิจสามารถชี้แจงเหตุผลและปกป้องการตัดสินใจตั้งราคานี้ต่อสาธารณชนและผู้มีส่วนได้ส่วนเสียได้อย่างเปิดเผยและสง่างาม</span>
+                <div class="en-text">The business can openly explain and publicly justify its pricing decision to customers, regulators, and the public</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ธุรกิจต้องปกปิดวิธีคิดราคาเป็นความลับสุดยอดห้ามใครรู้เด็ดขาด</span>
+                <div class="en-text">The business must keep pricing logic a strict secret from everyone</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ธุรกิจไม่ต้องรับผิดชอบใด ๆ หากลูกค้าเข้าใจผิดเรื่องราคา</span>
+                <div class="en-text">The firm bears zero responsibility if customers are misled</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ธุรกิจสามารถเปลี่ยนราคาทุกวินาทีโดยไม่ต้องอธิบายเหตุผล</span>
+                <div class="en-text">The firm can change prices every second without explanation</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-8"></div>
+        </div>
+<div class="q-card" id="q-card-9">
+          <div class="q-title">
+            <span class="q-num">ข้อ 10</span>
+            <span class="th-text">ตามขั้นตอน 6 ขั้นในการตัดสินใจตั้งราคาอย่างมีจริยธรรม (Approach to Ethically Defensible Pricing Strategy) ขั้นตอนที่ 3 'Ethical Dilemma' หมายถึงสภาวะใด?</span>
+            <div class="en-text">In the 6-step Approach to Ethically Defensible Pricing Strategy, what does Step 3 ('Ethical Dilemma') refer to?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(9, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">สภาวะที่ผลประโยชน์หรือคุณค่าอันชอบธรรมสองฝ่ายขัดแย้งกัน เช่น ผลประโยชน์ทางธุรกิจของผู้ขาย vs ผลประโยชน์และความเป็นธรรมของผู้บริโภค</span>
+                <div class="en-text">A situation where two legitimate interests or values conflict, such as business profit interests vs. consumer fairness and welfare</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">สภาวะที่กฎหมายยกเลิกภาษีมูลค่าเพิ่มทั้งหมด</span>
+                <div class="en-text">A situation where laws abolish VAT</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">สภาวะที่โปรแกรม Excel คำนวณตัวเลขผิดพลาด</span>
+                <div class="en-text">A situation where Excel produces a formula error</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">สภาวะที่คู่แข่งทุกรายแจกสินค้าฟรี</span>
+                <div class="en-text">A situation where all rivals give products away free</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">สภาวะที่บริษัทไม่มีสินค้าเหลือในคลังเลยแม้แต่ชิ้นเดียว</span>
+                <div class="en-text">A situation where the warehouse has zero inventory left</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-9"></div>
+        </div>
+<div class="q-card" id="q-card-10">
+          <div class="q-title">
+            <span class="q-num">ข้อ 11</span>
+            <span class="th-text">ผู้มีส่วนได้ส่วนเสีย (Stakeholders) ที่ได้รับผลกระทบจากการตัดสินใจตั้งราคาของธุรกิจตามสไลด์ Ethical Pricing ครอบคลุมกลุ่มใดบ้าง?</span>
+            <div class="en-text">Which stakeholder groups are affected by a firm's pricing decisions according to the Ethical Pricing lecture?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(10, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เฉพาะซัพพลายเออร์ต่างประเทศ</span>
+                <div class="en-text">Foreign suppliers only</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เฉพาะผู้ถือหุ้นรายใหญ่เพียงกลุ่มเดียวเท่านั้น</span>
+                <div class="en-text">Major shareholders exclusively</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เฉพาะลูกค้าที่ซื้อสินค้าเกิน 10,000 บาท</span>
+                <div class="en-text">Only customers spending >10,000 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เฉพาะพนักงานฝ่ายบัญชีเท่านั้น</span>
+                <div class="en-text">Accounting staff only</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ลูกค้า บริษัท/ผู้ถือหุ้น พนักงาน คู่แข่ง ซัพพลายเออร์ รัฐบาล/หน่วยงานกำกับดูแล และสังคมทั้งหมด</span>
+                <div class="en-text">Customers, company/shareholders, employees, competitors, suppliers, government/regulators, and society as a whole</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-10"></div>
+        </div>
+<div class="q-card" id="q-card-11">
+          <div class="q-title">
+            <span class="q-num">ข้อ 12</span>
+            <span class="th-text">ตัวอักษร 'R — Respect' ในแบบทดสอบ FAIR Ethical Test ตรวจสอบประเด็นใดเป็นหลัก?</span>
+            <div class="en-text">What does 'R — Respect' primarily examine in the FAIR Ethical Test?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(11, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ตรวจสอบว่าลูกค้าเคารพพนักงานขายหรือไม่</span>
+                <div class="en-text">Whether customers respect sales staff</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ตรวจสอบว่าคู่แข่งเคารพป้ายราคาของเราหรือไม่</span>
+                <div class="en-text">Whether rivals respect our price tags</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ตรวจสอบอัตราผลตอบแทนจากการลงทุน (ROI)</span>
+                <div class="en-text">Return on Investment (ROI)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ตรวจสอบว่าธุรกิจกำลังฉวยโอกาสเอาเปรียบความเปราะบาง (Vulnerability) การขาดข้อมูล หรือภาวะไร้ทางเลือกของผู้บริโภคหรือไม่</span>
+                <div class="en-text">Whether the firm is exploiting consumer vulnerability, lack of information, or lack of alternatives</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-11"></div>
+        </div>
+<div class="q-card" id="q-card-12">
+          <div class="q-title">
+            <span class="q-num">ข้อ 13</span>
+            <span class="th-text">ตัวอักษร 'I — Information' ในแบบทดสอบ FAIR Ethical Test ตรวจสอบประเด็นใด?</span>
+            <div class="en-text">What does 'I — Information' examine in the FAIR Ethical Test?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(12, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ปริมาณกระดาษที่ใช้พิมพ์ใบเสร็จ</span>
+                <div class="en-text">Paper volume used for receipts</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">จำนวนคอมพิวเตอร์ในฝ่ายไอทีของบริษัท</span>
+                <div class="en-text">Number of IT computers in the office</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ความเร็วอินเทอร์เน็ตของลูกค้า</span>
+                <div class="en-text">Customer internet speed</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ราคาและกลไกการคิดราคาทั้งหมดมีความโปร่งใส ชัดเจน ไม่ซ่อนเร้นหรือทำให้เข้าใจผิดหรือไม่</span>
+                <div class="en-text">Whether the price and pricing mechanism are transparent, clear, and non-misleading</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-12"></div>
+        </div>
+<div class="q-card" id="q-card-13">
+          <div class="q-title">
+            <span class="q-num">ข้อ 14</span>
+            <span class="th-text">ตัวอักษร 'F — Fairness' ในแบบทดสอบ FAIR Ethical Test ตรวจสอบประเด็นใด?</span>
+            <div class="en-text">What does 'F — Fairness' examine in the FAIR Ethical Test?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(13, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ความเร็วในการจัดส่งสินค้า</span>
+                <div class="en-text">Delivery speed</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">จำนวนสาขาของร้านค้า</span>
+                <div class="en-text">Number of store branches</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">สีสันของบรรจุภัณฑ์</span>
+                <div class="en-text">Packaging colors</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ระดับราคาที่ตั้งมีความยุติธรรมและสมเหตุสมผลต่อลูกค้าและผู้มีส่วนได้ส่วนเสียทุกฝ่ายหรือไม่</span>
+                <div class="en-text">Whether the price is fair and justifiable to customers and all stakeholders</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-13"></div>
+        </div>
+<div class="q-card" id="q-card-14">
+          <div class="q-title">
+            <span class="q-num">ข้อ 15</span>
+            <span class="th-text">เหตุใด 'Long-term Impact Test' จึงถูกนำมาใช้ควบคู่กับแบบทดสอบ FAIR?</span>
+            <div class="en-text">Why is the 'Long-term Impact Test' paired with the FAIR test?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(14, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพื่อคำนวณค่าเสื่อมราคาเครื่องจักร</span>
+                <div class="en-text">To calculate machine depreciation</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพื่อคำนวณอัตราดอกเบี้ยทบต้น 100 ปี</span>
+                <div class="en-text">To compute 100-year compound interest</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพื่อคาดการณ์สภาพอากาศในอนาคต</span>
+                <div class="en-text">To forecast future weather</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพื่อประเมินผลกระทบที่จะเกิดขึ้นต่อชื่อเสียง ความไว้วางใจ กฎหมาย และกำไรระยะยาว หากสาธารณชนและหน่วยงานกำกับดูแลรับรู้กลยุทธ์ราคานี้</span>
+                <div class="en-text">To assess consequences on trust, reputation, regulation, and long-term profitability if customers, regulators, and the public learn about the pricing strategy</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-14"></div>
+        </div>
+<div class="q-card" id="q-card-15">
+          <div class="q-title">
+            <span class="q-num">ข้อ 16</span>
+            <span class="th-text">สถานการณ์ใดต่อไปนี้จัดเป็น 'Price Gouging / Excessive Pricing' ที่ขัดต่อจริยธรรม?</span>
+            <div class="en-text">Which scenario exemplifies unethical 'Price Gouging / Excessive Pricing'?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(15, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">การแจกน้ำดื่มฟรีแก่ผู้ประสบภัย</span>
+                <div class="en-text">Distributing free water to flood victims</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">การลดราคาสินค้าล้างสต็อกปลายปี 30%</span>
+                <div class="en-text">Year-end clearance discounts of 30%</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">การตั้งราคาขายปลีกตามต้นทุนบวกกำไรปกติ 10%</span>
+                <div class="en-text">Pricing at cost plus a normal 10% margin</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">การขึ้นราคาหน้ากากอนามัยหรือน้ำดื่มขึ้น 5–10 เท่าในช่วงเกิดโรคระบาดหรือน้ำท่วมใหญ่ที่ประชาชนขาดแคลน</span>
+                <div class="en-text">Raising prices of face masks or drinking water 5–10× during a pandemic or severe flood when people face acute shortages</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-15"></div>
+        </div>
+<div class="q-card" id="q-card-16">
+          <div class="q-title">
+            <span class="q-num">ข้อ 17</span>
+            <span class="th-text">การใช้ AI Algorithm ปรับราคาแบบเฉพาะบุคคลอย่างก้าวร้าว (Aggressive Personalized Pricing) โดยคิดราคาแพงขึ้นกับลูกค้าที่แบตเตอรี่มือถือใกล้หมดหรือไม่มีทางเลือก จัดเป็นปัญหาจริยธรรมในข้อใด?</span>
+            <div class="en-text">Using AI algorithms for aggressive personalized pricing—charging higher prices to buyers with low phone battery or urgent need—raises ethical concerns under which practice?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(16, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">By-product Pricing</span>
+                <div class="en-text">By-product Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Activity-Based Costing</span>
+                <div class="en-text">Activity-Based Costing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Price Discrimination (การเลือกปฏิบัติทางราคาอย่างไม่เป็นธรรม)</span>
+                <div class="en-text">Unfair Price Discrimination</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Markup on Cost</span>
+                <div class="en-text">Markup on Cost</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-16"></div>
+        </div>
+<div class="q-card" id="q-card-17">
+          <div class="q-title">
+            <span class="q-num">ข้อ 18</span>
+            <span class="th-text">การที่แอปพลิเคชันเรียกรถหรือแพลตฟอร์มขายตั๋วใช้ระบบ 'Dynamic Pricing' ปรับราคาพุ่งสูงเกินเหตุในช่วงพายุเข้าหรือคอนเสิร์ตใหญ่ จนสังคมออกมาประณามและบีบให้บริษัทต้องกำหนดเพดานราคา สะท้อนอิทธิพลของปัจจัยใด?</span>
+            <div class="en-text">When ride-hailing apps or ticket platforms surge prices excessively during storms or major events, triggering public backlash that forces price caps, what factor is demonstrated?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(17, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Dummy Coding ในโปรแกรม SPSS</span>
+                <div class="en-text">Dummy coding in SPSS</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ปฏิกิริยาของสังคม (Response of Society) และแรงกดดันด้านจริยธรรมที่ส่งผลต่อการตั้งราคา</span>
+                <div class="en-text">Response of society and ethical reputation pressure constraining pricing algorithms</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">การคำนวณจุดคุ้มทุนของร้านเบเกอรี่</span>
+                <div class="en-text">Bakery break-even calculations</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ต้นทุนค่าเสื่อมราคาเครื่องจักรโรงงาน</span>
+                <div class="en-text">Factory machinery depreciation</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-17"></div>
+        </div>
+<div class="q-card" id="q-card-18">
+          <div class="q-title">
+            <span class="q-num">ข้อ 19</span>
+            <span class="th-text">หากผู้ขายน้ำดื่มในงานอีเวนต์ตั้งราคาสูงขึ้นเล็กน้อย (เช่น จาก 10 บาท เป็น 20 บาท) เนื่องจากต้นทุนค่าเช่าพื้นที่และค่าขนส่งเข้างานอีเวนต์สูงขึ้นจริง การขึ้นราคานี้สามารถปกป้องทางจริยธรรมได้หรือไม่?</span>
+            <div class="en-text">If an event vendor raises water from 10 to 20 Baht due to genuinely higher booth rent and event logistics costs, can this price be ethically defended?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(18, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ได้ เพราะราคาที่เพิ่มขึ้นมีเหตุผลด้านต้นทุนจริงรองรับ ยังอยู่ในระดับที่เข้าถึงได้และเป็นธรรม (Pass FAIR Test)</span>
+                <div class="en-text">Yes, because the modest increase is justified by real incremental costs while remaining fair and accessible</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ไม่ได้ ต้องขึ้นเป็น 500 บาทจึงจะมีจริยธรรม</span>
+                <div class="en-text">No, must charge 500 Baht to be ethical</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ไม่ได้ ต้องขายขาดทุนที่ 1 บาทเท่านั้น</span>
+                <div class="en-text">No, must sell at a loss at 1 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่ได้ ทุกธุรกิจห้ามคิดค่าขนส่งรวมในราคาขาย</span>
+                <div class="en-text">No, logistics costs can never be included</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-18"></div>
+        </div>
+<div class="q-card" id="q-card-19">
+          <div class="q-title">
+            <span class="q-num">ข้อ 20</span>
+            <span class="th-text">ตามขั้นตอนที่ 6 ('DEFENSE') ของแนวทางตัดสินใจตั้งราคาอย่างมีจริยธรรม ผู้จัดการฝ่ายตั้งราคาควรตอบคำถามตรวจสอบตนเองข้อใดได้?</span>
+            <div class="en-text">In Step 6 ('DEFENSE') of the ethically defensible pricing approach, which self-check question must a pricing manager be able to answer?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(19, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">จะทำอย่างไรให้คู่แข่งล้มละลายเร็วที่สุด?</span>
+                <div class="en-text">How can we bankrupt rivals fastest?</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ทำไมจึงเลือกราคานี้? เหตุใดจึงยุติธรรม? ได้คำนึงถึงลูกค้าและบริษัทอย่างไร? และเปิดเผยข้อมูลครบถ้วนหรือไม่?</span>
+                <div class="en-text">Why did you choose this price? Why is it fair? How did you balance customer and company interests? What information did you disclose?</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">จะหลีกเลี่ยงการจ่ายภาษีมูลค่าเพิ่มอย่างไร?</span>
+                <div class="en-text">How can we evade VAT?</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">จะซ่อนค่าธรรมเนียมอย่างไรไม่ให้ลูกค้าเห็น?</span>
+                <div class="en-text">How can we hide fees from customers?</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-19"></div>
+        </div>
+<div class="q-card" id="q-card-20">
+          <div class="q-title">
+            <span class="q-num">ข้อ 21</span>
+            <span class="th-text">ลักษณะใดต่อไปนี้เป็นคุณสมบัติของ 'Transparency' (ความโปร่งใส) ที่ดีในการสื่อสารราคา?</span>
+            <div class="en-text">Which characteristic defines true 'Transparency' in price communication?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(20, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">แสดงข้อมูลราคาและค่าใช้จ่ายทั้งหมดอย่างชัดเจน เข้าใจง่าย ตรงไปตรงมา ณ จุดที่ลูกค้าตัดสินใจซื้อ</span>
+                <div class="en-text">Information is clear, easy to understand, and shown directly at the relevant point of purchase</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">แจ้งราคาจริงหลังจากตัดบัตรเครดิตลูกค้าไปแล้ว</span>
+                <div class="en-text">Revealing the true price only after charging the customer's card</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ซ่อนค่าบริการไว้ในหน้าสุดท้ายของเงื่อนไข 50 หน้า</span>
+                <div class="en-text">Hiding fees on the last page of a 50-page terms document</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ใช้ศัพท์กฎหมายภาษาละตินที่คนทั่วไปอ่านไม่เข้าใจ</span>
+                <div class="en-text">Using obscure legal jargon</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-20"></div>
+        </div>
+<div class="q-card" id="q-card-21">
+          <div class="q-title">
+            <span class="q-num">ข้อ 22</span>
+            <span class="th-text">ลักษณะใดต่อไปนี้สะท้อนแนวคิดแบบ 'Disclosure' ที่ขาดความโปร่งใสทางจริยธรรม?</span>
+            <div class="en-text">Which attitude reflects mere technical 'Disclosure' rather than genuine ethical transparency?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(21, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">'เราแสดงราคารวมภาษีและค่าจัดส่งชัดเจนก่อนกดยืนยันสั่งซื้อ'</span>
+                <div class="en-text">'We show total price including tax and shipping upfront before checkout'</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">'เราคืนเงินเต็มจำนวนหากเกิดข้อผิดพลาดในการคิดราคา'</span>
+                <div class="en-text">'We refund overcharges immediately'</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">'เราเขียนบอกไว้ในเงื่อนไขตัวเล็ก ๆ แล้ว ลูกค้าไม่อ่านเอง' (We told you)</span>
+                <div class="en-text">'We technically put it in the fine-print terms & conditions—it's the buyer's fault for not reading it' ('We told you')</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">'เราอธิบายโครงสร้างค่าบริการด้วยภาษาง่าย ๆ ให้ลูกค้าทราบก่อนตัดสินใจ'</span>
+                <div class="en-text">'We explain fee structures in plain language before purchase'</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-21"></div>
+        </div>
+<div class="q-card" id="q-card-22">
+          <div class="q-title">
+            <span class="q-num">ข้อ 23</span>
+            <span class="th-text">ในขั้นตอนที่ 1 ('PRICE') และขั้นตอนที่ 2 ('FAIRNESS') ของการวิเคราะห์จริยธรรมการตั้งราคา สิ่งแรกที่ต้องประเมินคืออะไร?</span>
+            <div class="en-text">In Steps 1 ('PRICE') and 2 ('FAIRNESS') of ethical pricing analysis, what must be evaluated?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(22, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">วาดกราฟ Box-and-Whisker Plot</span>
+                <div class="en-text">Draw a Box-and-Whisker plot</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ระบุระดับราคาและกลยุทธ์ที่ใช้อยู่ จากนั้นประเมินว่าราคานั้นสมเหตุสมผลหรือไม่ และลูกค้ามีทางเลือกอื่นเพียงพอหรือไม่</span>
+                <div class="en-text">Identify the current price and strategy, then evaluate whether the price is justifiable and whether customers have alternatives</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ปันส่วนเงินเดือนผู้จัดการตามชั่วโมงผลิต</span>
+                <div class="en-text">Allocate manager salary by production hours</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">คำนวณสมการถดถอย LINEST ใน Excel</span>
+                <div class="en-text">Calculate Excel LINEST regression</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-22"></div>
+        </div>
+<div class="q-card" id="q-card-23">
+          <div class="q-title">
+            <span class="q-num">ข้อ 24</span>
+            <span class="th-text">เหตุใดธุรกิจที่มีจริยธรรมในการตั้งราคาจึงมักประสบความสำเร็จและมีกำไรยั่งยืนในระยะยาวมากกว่าธุรกิจที่เอาเปรียบลูกค้า?</span>
+            <div class="en-text">Why do businesses practicing ethical pricing tend to achieve stronger long-term profitability than exploitative firms?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(23, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะพนักงานทำงานฟรีโดยไม่รับเงินเดือน</span>
+                <div class="en-text">Because employees work without salaries</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพราะสร้างความไว้วางใจ (Trust) ความภักดีต่อแบรนด์ (Brand Loyalty) การบอกต่อเชิงบวก และลดความเสี่ยงจากการถูกแทรกแซงทางกฎหมาย</span>
+                <div class="en-text">Because ethical pricing builds customer trust, brand loyalty, positive word-of-mouth, and reduces regulatory and reputational risks</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพราะไม่ต้องเสียภาษีเงินได้นิติบุคคล</span>
+                <div class="en-text">Because they pay zero corporate income tax</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพราะลูกค้าไม่เคยเปรียบเทียบราคากับคู่แข่ง</span>
+                <div class="en-text">Because customers never compare prices</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-23"></div>
+        </div>
+<div class="q-card" id="q-card-24">
+          <div class="q-title">
+            <span class="q-num">ข้อ 25</span>
+            <span class="th-text">หากสายการบินราคาประหยัดโฆษณาตั๋วเครื่องบินราคา 299 บาท แต่เมื่อกดจองจริงกลับบังคับบวกค่าธรรมเนียมระบบ ค่าเลือกที่นั่งบังคับ และค่าออกตั๋วจนยอดจ่ายจริงพุ่งเป็น 1,899 บาท พฤติกรรมนี้ตรงกับข้อใด?</span>
+            <div class="en-text">If a budget airline advertises a 299 Baht fare, but mandatory booking, system, and issuance fees push checkout to 1,899 Baht, which practice is this?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(24, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Target Return Pricing</span>
+                <div class="en-text">Target Return Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Captive Product Pricing</span>
+                <div class="en-text">Captive Product Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Drip Pricing / Hidden Charges</span>
+                <div class="en-text">Drip Pricing / Hidden Charges</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Penetration Pricing</span>
+                <div class="en-text">Penetration Pricing</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-24"></div>
+        </div>
+<div class="q-card" id="q-card-25">
+          <div class="q-title">
+            <span class="q-num">ข้อ 26</span>
+            <span class="th-text">หากห้างสรรพสินค้าติดป้ายราคาเสื้อเชิ้ต 2,000 บาท ขีดฆ่าเหลือ 1,000 บาท (ลด 50%) ทั้งที่เมื่อวานเพิ่งขายราคาปกติ 1,000 บาทมาตลอดทั้งปี พฤติกรรมนี้ตรงกับข้อใด?</span>
+            <div class="en-text">If a store tags a shirt at 2,000 Baht crossed out to 1,000 Baht ('50% OFF') when its normal everyday price was always 1,000 Baht, which practice is this?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(25, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">By-product Pricing</span>
+                <div class="en-text">By-product Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Two-Dimensional Gabor-Granger</span>
+                <div class="en-text">Two-Dimensional Gabor-Granger</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Predatory Pricing</span>
+                <div class="en-text">Predatory Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Deceptive Pricing (Manipulative Reference Pricing)</span>
+                <div class="en-text">Deceptive Pricing (Manipulative Reference Pricing)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-25"></div>
+        </div>
+<div class="q-card" id="q-card-26">
+          <div class="q-title">
+            <span class="q-num">ข้อ 27</span>
+            <span class="th-text">บริษัทยักษ์ใหญ่ที่มีเงินทุนมหาศาลจงใจลดราคาขายต่ำกว่าต้นทุนการผลิตเป็นเวลา 2 ปีเต็มเพื่อบีบให้ร้านค้าท้องถิ่นรายย่อยปิดตัวทั้งหมด แล้วจึงขึ้นราคาผูกขาดสูงลิ่ว พฤติกรรมนี้คืออะไร?</span>
+            <div class="en-text">A cash-rich giant intentionally sells below production cost for 2 years to bankrupt all small local shops, then hikes prices monopolistically. What is this called?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(26, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Bundled Pricing</span>
+                <div class="en-text">Bundled Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Price Gouging</span>
+                <div class="en-text">Price Gouging</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Predatory Pricing</span>
+                <div class="en-text">Predatory Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Drip Pricing</span>
+                <div class="en-text">Drip Pricing</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-26"></div>
+        </div>
+<div class="q-card" id="q-card-27">
+          <div class="q-title">
+            <span class="q-num">ข้อ 28</span>
+            <span class="th-text">ข้อใดคือบทเรียนสำคัญที่สุดของหัวข้อ Ethical Pricing สำหรับผู้บริหารการตลาดและการตั้งราคา?</span>
+            <div class="en-text">What is the ultimate lesson of Ethical Pricing for marketing and pricing managers?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(27, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">การตั้งราคาที่ดีต้องไม่หยุดอยู่แค่คำถามว่า 'ทำกำไรได้ไหม' หรือ 'ถูกกฎหมายไหม' แต่ต้องผ่านด่าน 'มีจริยธรรมและเป็นธรรมต่อทุกฝ่ายหรือไม่' เสมอ</span>
+                <div class="en-text">Effective pricing must go beyond 'Is it profitable?' and 'Is it legal?' to always pass 'Is it ethical, transparent, and fair to all stakeholders?'</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ควรซ่อนเงื่อนไขราคาให้ลึกที่สุดเท่าที่จะทำได้</span>
+                <div class="en-text">Hide pricing terms as deeply as possible</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ขอแค่ไม่ผิดกฎหมายก็สามารถเอาเปรียบลูกค้าได้เต็มที่</span>
+                <div class="en-text">As long as it is legal, exploiting customers is encouraged</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่ต้องสนใจมุมมองของลูกค้าและสังคมเลย</span>
+                <div class="en-text">Ignore customer and societal perspectives completely</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-27"></div>
+        </div>
+<div class="q-card" id="q-card-28">
+          <div class="q-title">
+            <span class="q-num">ข้อ 29</span>
+            <span class="th-text">ในกรณีศึกษาน้ำดื่มในงานอีเวนต์ (ปกติ 20 บาท ขาย 100 บาท) คำถามแรกในชุดคำถามชวนคิดของอาจารย์ ('Who decides whether a price is fair?') สะท้อนประเด็นใด?</span>
+            <div class="en-text">In the event water case (normally 20 Baht, sold at 100 Baht), what issue does the question 'Who decides whether a price is fair?' highlight?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(28, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">โปรแกรมเครื่องคิดเลขเป็นตัวตัดสินจริยธรรมทั้งหมด</span>
+                <div class="en-text">A calculator alone determines ethics</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ไม่มีใครสามารถตั้งคำถามเรื่องความเป็นธรรมของราคาได้</span>
+                <div class="en-text">Nobody is allowed to question price fairness</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">กฎหมายภาษีมูลค่าเพิ่มเป็นตัวกำหนดราคาของทุกงานอีเวนต์</span>
+                <div class="en-text">VAT law dictates all event prices</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ความยุติธรรมของราคาขึ้นอยู่กับมุมมองที่แตกต่างกันระหว่างผู้ขาย ผู้บริโภค และสังคม ไม่ได้ตัดสินจากตัวเลขกำไรของผู้ขายเพียงฝ่ายเดียว</span>
+                <div class="en-text">Price fairness depends on differing stakeholder perspectives (seller, consumer, society) rather than seller profit math alone</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">มีเพียงผู้ขายคนเดียวเท่านั้นที่มีสิทธิ์ตัดสินว่ายุติธรรมหรือไม่</span>
+                <div class="en-text">Only the seller has the right to decide fairness</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-28"></div>
+        </div>
+<div class="q-card" id="q-card-29">
+          <div class="q-title">
+            <span class="q-num">ข้อ 30</span>
+            <span class="th-text">จากแบบฝึกหัดกลุ่มท้ายบทเรียน Ethical Pricing (Group Classwork) นักศึกษาต้องนำเทคนิคการตั้งราคาทั้ง 6 รูปแบบไปประเมินด้วยเครื่องมือใด?</span>
+            <div class="en-text">In the Ethical Pricing Group Classwork assignment, which framework must students apply to evaluate the 6 pricing practices?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(29, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Activity-Based Costing (ABC)</span>
+                <div class="en-text">Activity-Based Costing (ABC)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Van Westendorp Countif Table</span>
+                <div class="en-text">Van Westendorp Countif Table</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Gabor-Granger 5-Point Scale</span>
+                <div class="en-text">Gabor-Granger 5-Point Scale</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Excel LINEST Regression</span>
+                <div class="en-text">Excel LINEST Regression</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">FAIR + Long-term Impact Ethical Test</span>
+                <div class="en-text">FAIR + Long-term Impact Ethical Test</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-29"></div>
+        </div></div>
     </section>
     <script>window.QUIZ_DATA = [{"q_th": "คำถามหลักที่แยกแยะ 'Ethical Pricing' ออกจากการตัดสินใจด้าน Profitability, Strategic Pricing และ Legal Pricing คือข้อใด?", "q_en": "Which core question distinguishes 'Ethical Pricing' from Profitability, Strategic Pricing, and Legal Pricing?", "opts": [{"th": "What price maximizes our profit or objectives? (ราคาใดทำกำไรสูงสุด?)", "en": "What price maximizes our profit or objectives?"}, {"th": "What is the variable cost per unit? (ต้นทุนผันแปรต่อหน่วยคือเท่าใด?)", "en": "What is the variable cost per unit?"}, {"th": "Can we make money from what we sell? (เราทำกำไรได้หรือไม่?)", "en": "Can we make money from what we sell?"}, {"th": "Should we charge this price? (เรา 'ควร' ตั้งราคานี้หรือไม่?)", "en": "Should we charge this price?"}, {"th": "Are we allowed to charge this price? (กฎหมายอนุญาตให้ตั้งราคานี้หรือไม่?)", "en": "Are we allowed to charge this price?"}], "ans": 3, "short_th": "Ethical Pricing ถามว่า 'Should we charge this price?' (เราควรตั้งราคานี้หรือไม่?)", "short_en": "Ethical Pricing asks: 'Should we charge this price?'", "why_th": "ในสไลด์ Ethical Pricing เปรียบเทียบ 4 ระดับ: Profitability (ทำเงินได้ไหม) → Strategic (ราคาไหนกำไรสูงสุด) → Legal (ทำได้ตามกฎหมายไหม) → Ethical (เราควรทำหรือไม่)", "why_en": "The lecture contrasts: Profitability (Can we make money?), Strategic (What maximizes profit?), Legal (Are we allowed?), and Ethical (Should we charge this price?).", "wrong_th": {"0": "นั่นคือคำถามของ Strategic Pricing (การตั้งราคาเชิงกลยุทธ์)", "1": "เป็นคำถามทางบัญชีต้นทุน ไม่ใช่คำถามหลักของจริยธรรมการตั้งราคา", "2": "นั่นคือคำถามของ Profitability (การทำกำไร)", "4": "นั่นคือคำถามของ Legal Pricing (ความถูกต้องตามกฎหมาย)"}, "wrong_en": {"0": "That is the question for Strategic Pricing.", "1": "That is a cost-accounting question.", "2": "That is the question for Profitability.", "4": "That is the question for Legal Pricing."}}, {"q_th": "ความแตกต่างสำคัญระหว่างคำว่า 'Disclosure' (การเปิดเผยข้อมูลตามเทคนิค) และ 'Transparency' (ความโปร่งใสที่แท้จริง) คือข้อใด?", "q_en": "What is the key difference between 'Disclosure' and 'Transparency' in Ethical Pricing?", "opts": [{"th": "Disclosure ผิดกฎหมายอาญาทุกกรณี ส่วน Transparency ไม่ต้องแจ้งราคาให้ลูกค้าทราบเลย", "en": "Disclosure is always a felony, whereas Transparency hides all prices"}, {"th": "Disclosure คือการซ่อนข้อมูลไว้ในเงื่อนไขตัวเล็ก ๆ ที่ลูกค้าต้องไปค้นหาเอง ('เราบอกคุณแล้ว') ส่วน Transparency คือการแสดงราคาและเงื่อนไขชัดเจนเข้าใจง่าย ณ จุดตัดสินใจซื้อ", "en": "Disclosure buries technical details in fine-print terms ('We told you'), whereas Transparency presents clear, understandable pricing upfront at the point of purchase"}, {"th": "Transparency ใช้ภาษาที่ซับซ้อนที่สุดเพื่อให้ลูกค้าอ่านไม่ออก", "en": "Transparency uses overly complex legal jargon"}, {"th": "Disclosure ใช้เฉพาะในร้านอาหาร ส่วน Transparency ใช้เฉพาะในธนาคาร", "en": "Disclosure applies only to restaurants; Transparency only to banks"}, {"th": "ทั้งสองคำมีความหมายเหมือนกันทุกประการ 100%", "en": "Both terms mean the exact same thing"}], "ans": 1, "short_th": "Disclosure = หมกเม็ดในตัวหนังสือเล็ก ๆ ('เราบอกคุณแล้ว') | Transparency = แสดงชัดเจนเข้าใจง่าย ณ จุดซื้อ", "short_en": "Disclosure = fine-print technicality ('We told you'); Transparency = clear upfront info at purchase.", "why_th": "Disclosure ≠ Transparency: การอ้างว่าเขียนบอกไว้ใน Terms & Conditions ตัวเล็ก ๆ ไม่ถือว่าโปร่งใส ธุรกิจที่มีจริยธรรมต้องสื่อสารให้ลูกค้าเข้าใจง่าย ณ จุดตัดสินใจซื้อ", "why_en": "Disclosure ≠ Transparency: hiding fees in fine print is not ethical transparency; buyers must reasonably understand what they are paying at checkout.", "wrong_th": {"0": "Disclosure มักไม่ผิดกฎหมายเพราะมีเขียนไว้ในสัญญา แต่ขาดความโปร่งใสทางจริยธรรม", "2": "การใช้ภาษาซับซ้อนเป็นลักษณะของ Disclosure ที่ไม่โปร่งใส", "3": "หลักการนี้ใช้ประเมินจริยธรรมการสื่อสารราคาในทุกธุรกิจ", "4": "สไลด์ระบุชัดเจนว่า Disclosure ≠ Transparency"}, "wrong_en": {"0": "Disclosure is often technically legal via fine print, yet ethically non-transparent.", "2": "Complex jargon characterizes mere Disclosure, not Transparency.", "3": "Applies across all industries.", "4": "The lecture explicitly stresses Disclosure ≠ Transparency."}}, {"q_th": "ตัวอักษรทั้ง 4 ตัวในแบบทดสอบจริยธรรม 'FAIR Ethical Test' ย่อมาจากคำว่าอะไรตามลำดับ?", "q_en": "What do the four letters in the 'FAIR Ethical Test' stand for?", "opts": [{"th": "Fast, Aggressive, Immediate, Profitable", "en": "Fast, Aggressive, Immediate, Profitable"}, {"th": "Fixed cost, Average cost, Indirect cost, Return", "en": "Fixed cost, Average cost, Indirect cost, Return"}, {"th": "Finance, Accounting, Investment, Revenue", "en": "Finance, Accounting, Investment, Revenue"}, {"th": "Floor price, Ceiling price, Indifference, Range", "en": "Floor price, Ceiling price, Indifference, Range"}, {"th": "Fairness (ความเป็นธรรม), Accountability (ความรับผิดชอบที่ชี้แจงได้), Information (ความโปร่งใสของข้อมูล), Respect (ความเคารพไม่เอาเปรียบ)", "en": "Fairness, Accountability, Information, and Respect"}], "ans": 4, "short_th": "Fairness, Accountability, Information, Respect", "short_en": "Fairness, Accountability, Information, Respect", "why_th": "FAIR Ethical Test ประกอบด้วย 4 หลักการ: Fairness, Accountability (ปกป้องคำตัดสินใจต่อสาธารณะได้), Information (โปร่งใส), และ Respect (ไม่ฉวยโอกาสเอาเปรียบความเปราะบาง)", "why_en": "The FAIR test evaluates Fairness, Accountability (publicly defensible), Information transparency, and Respect (not exploiting vulnerability).", "wrong_th": {"0": "ไม่ถูกต้อง", "1": "เป็นศัพท์ต้นทุน ไม่ใช่แบบทดสอบ FAIR", "2": "เป็นศัพท์การเงิน ไม่ใช่แบบทดสอบจริยธรรม FAIR", "3": "เป็นคำศัพท์ของ Van Westendorp Model"}, "wrong_en": {"0": "Incorrect.", "1": "Those are cost terms.", "2": "Those are general finance terms.", "3": "Those are Van Westendorp terms."}}, {"q_th": "รูปแบบการตั้งราคาที่โฆษณาราคาเริ่มต้นต่ำ ๆ เพื่อดึงดูดลูกค้า แล้วค่อยทยอยบวกค่าธรรมเนียมบังคับเพิ่มเติมทีละขั้นจนถึงหน้าชำระเงิน เรียกว่าอะไร?", "q_en": "What unethical pricing practice advertises a low headline price and incrementally adds mandatory hidden fees during the checkout process?", "opts": [{"th": "Drip Pricing / Hidden Charges", "en": "Drip Pricing / Hidden Charges"}, {"th": "Captive Product Pricing", "en": "Captive Product Pricing"}, {"th": "Markup on Cost Pricing", "en": "Markup on Cost Pricing"}, {"th": "Penetration Pricing", "en": "Penetration Pricing"}, {"th": "Activity-Based Pricing", "en": "Activity-Based Pricing"}], "ans": 0, "short_th": "Drip Pricing / Hidden Charges (การทยอยบวกค่าธรรมเนียมแอบแฝงตอนจ่ายเงิน)", "short_en": "Drip Pricing / Hidden Charges.", "why_th": "Drip Pricing คือการล่อด้วยราคาหน้าป้ายที่ดูถูก แล้วค่อย 'หยด' ค่าบริการ ค่าจัดการ หรือค่าธรรมเนียมบังคับเพิ่มทีละขั้นจนราคาสุทธิสูงกว่าที่โฆษณาไว้มาก", "why_en": "Drip pricing lures buyers with a low base price and gradually reveals mandatory add-on fees at checkout.", "wrong_th": {"1": "Captive Product Pricing คือการขายสินค้าหลักถูกและทำกำไรจากสินค้าใช้คู่กัน (เช่น เครื่องพิมพ์กับหมึก)", "2": "เป็นวิธีคำนวณราคาขายจากฐานต้นทุน", "3": "Penetration Pricing คือการตั้งราคาเริ่มต้นต่ำเพื่อเจาะตลาดอย่างโปร่งใส ไม่ได้หมกเม็ดค่าธรรมเนียม", "4": "เป็นการตั้งราคาตามต้นทุนกิจกรรมจริง"}, "wrong_en": {"1": "Captive pricing pairs a low-priced main product with high-margin consumables.", "2": "A cost-based pricing calculation.", "3": "Penetration pricing sets a genuinely low entry price without hidden checkout fees.", "4": "Pricing based on activity costs."}}, {"q_th": "ในกรณีศึกษาน้ำดื่มปกติราคาไม่เกิน 20 บาท แต่ผู้ขายตั้งราคาขวดละ 100 บาทในงานอีเวนต์ใหญ่ที่ผู้เข้าร่วมไม่มีทางเลือกอื่น เหตุใดการกระทำนี้จึงถูกวิจารณ์ในมุมมองของผู้บริโภคและสังคม?", "q_en": "In the case where a 20 Baht water bottle is sold for 100 Baht at a major event with few alternatives, why is this criticized from consumer and societal perspectives?", "opts": [{"th": "เพราะผู้ขายตั้งราคาต่ำกว่าต้นทุนการผลิตเพื่อฆ่าคู่แข่ง", "en": "Because the seller priced below cost to bankrupt rivals"}, {"th": "เพราะน้ำดื่มเป็นสินค้าฟุ่มเฟือยที่มนุษย์ไม่จำเป็นต้องดื่ม", "en": "Because water is a luxury good humans do not need"}, {"th": "เป็นการฉวยโอกาสเอาเปรียบความเปราะบางและภาวะไร้ทางเลือกของผู้บริโภค (Consumer Vulnerability) ในสินค้าจำเป็น", "en": "It exploits consumer vulnerability and lack of alternatives for an essential good"}, {"th": "เพราะผู้บริโภคทุกคนในงานอีเวนต์มีบ่อน้ำบาดาลส่วนตัว", "en": "Because every event attendee has a private water well"}, {"th": "เพราะกฎหมายห้ามขายน้ำดื่มในงานอีเวนต์ทุกชนิด", "en": "Because laws ban selling water at all events"}], "ans": 2, "short_th": "ฉวยโอกาสเอาเปรียบความเปราะบาง (Consumer Vulnerability) และภาวะไร้ทางเลือกในสินค้าจำเป็น", "short_en": "Exploits consumer vulnerability and lack of alternatives for an essential good.", "why_th": "ในมุมมองผู้บริโภคและสังคม การขึ้นราคาสินค้าจำเป็น 5 เท่าในสถานการณ์ที่ผู้ซื้อไม่มีทางเลือกอื่น เป็นการละเมิดหลัก Respect และ Fairness ในแบบทดสอบ FAIR", "why_en": "From consumer and societal perspectives, charging 5× for an essential good when buyers lack alternatives violates Respect and Fairness.", "wrong_th": {"0": "เป็นการโก่งราคาสูงเกินจริง (Price Gouging / Excessive Pricing) ไม่ใช่ Predatory Pricing", "1": "น้ำดื่มเป็นสินค้าจำเป็นพื้นฐาน (Essential good)", "3": "ผู้เข้าร่วมงานไม่มีทางเลือกอื่นในการซื้อน้ำดื่ม", "4": "ไม่ได้ห้ามขาย แต่ควรตั้งราคาที่เป็นธรรมและเข้าถึงได้"}, "wrong_en": {"0": "Charging 100 Baht for a 20 Baht bottle is excessive pricing, not below-cost predatory pricing.", "1": "Water is a basic essential good.", "3": "Attendees had very few alternatives.", "4": "Selling water is allowed; prices should remain fair and accessible."}}, {"q_th": "การตั้งราคาต่ำกว่าต้นทุนอย่างจงใจเพื่อบีบให้คู่แข่งรายย่อยล้มละลายออกจากตลาด แล้วจึงใช้อำนาจผูกขาดขึ้นราคาเอาเปรียบผู้บริโภคในภายหลัง เรียกว่าอะไร?", "q_en": "What pricing practice deliberately sets prices below cost to drive competitors out of business and later raise prices monopolistically?", "opts": [{"th": "Target Return Pricing", "en": "Target Return Pricing"}, {"th": "Predatory Pricing (การตั้งราคาทำลายล้างคู่แข่ง)", "en": "Predatory Pricing"}, {"th": "Drip Pricing", "en": "Drip Pricing"}, {"th": "Optional Product Pricing", "en": "Optional Product Pricing"}, {"th": "Price Gouging", "en": "Price Gouging"}], "ans": 1, "short_th": "Predatory Pricing (ขายต่ำกว่าทุนเพื่อกำจัดคู่แข่งแล้วผูกขาดขึ้นราคาภายหลัง)", "short_en": "Predatory Pricing.", "why_th": "Predatory Pricing เป็นกลยุทธ์ที่ผิดทั้งกฎหมายการแข่งขันทางการค้าและจริยธรรม โดยยอมขาดทุนระยะสั้นเพื่อฆ่าคู่แข่งให้ตายแล้วผูกขาดตลาด", "why_en": "Predatory pricing uses below-cost pricing to eliminate rivals and subsequently exploit monopoly power.", "wrong_th": {"0": "เป็นวิธีตั้งราคาฐานต้นทุนเพื่อหาจุดผลตอบแทนเป้าหมาย", "2": "Drip Pricing คือการหมกเม็ดค่าธรรมเนียมแอบแฝงตอนชำระเงิน", "3": "เป็นการขายสินค้าหรือบริการเสริมเพิ่มเติม", "4": "Price Gouging คือการโก่งราคาสูงเกินควรช่วงวิกฤตหรือขาดแคลน"}, "wrong_en": {"0": "A standard cost-based pricing method.", "2": "Drip pricing hides extra fees until checkout.", "3": "Pricing optional add-on items.", "4": "Price gouging is charging excessively high prices during crises."}}, {"q_th": "ผลกระทบระยะยาว (Long-term Consequences) ที่ธุรกิจมักได้รับหากใช้กลยุทธ์ตั้งราคาที่ไร้จริยธรรมคือข้อใด?", "q_en": "What long-term consequences is a business likely to suffer if it adopts unethical pricing strategies?", "opts": [{"th": "หน่วยงานรัฐจะมอบรางวัลธุรกิจดีเด่นให้ทุกปี", "en": "Government regulators award annual excellence prizes"}, {"th": "สูญเสียความไว้วางใจ เกิดกระแสต่อต้านเชิงลบ ภาพลักษณ์แบรนด์เสียหาย ถูกภาครัฐแทรกแซง และกำไรระยะยาวลดลง", "en": "Loss of customer trust, negative word-of-mouth, brand damage, regulatory intervention, customer switching, and long-term profitability decline"}, {"th": "ลูกค้าจะรักและภักดีต่อแบรนด์มากขึ้นตลอดกาล", "en": "Customers become permanently more loyal and grateful"}, {"th": "คู่แข่งทุกรายจะปิดกิจการและยกส่วนแบ่งตลาดให้ฟรี ๆ", "en": "All rivals shut down and hand over market share"}, {"th": "ต้นทุนการผลิตจะลดลงเหลือศูนย์โดยอัตโนมัติ", "en": "Production costs automatically drop to zero"}], "ans": 1, "short_th": "เสียความเชื่อมั่น แบรนด์พัง ลูกค้าย้ายหนี รัฐแทรกแซง และกำไรระยะยาวเสียหาย", "short_en": "Loss of trust, brand damage, customer switching, regulatory intervention, and hurt long-term profits.", "why_th": "สไลด์ระบุชัดเจนว่าแม้การตั้งราคาไร้จริยธรรมอาจทำกำไรได้ในระยะสั้น แต่จะทำลายความเชื่อมั่น สร้างความเสียหายต่อแบรนด์ และบั่นทอนผลกำไรระยะยาว", "why_en": "Unethical pricing may yield short-term gains but destroys trust, damages brand equity, triggers regulation, and erodes long-term profitability.", "wrong_th": {"0": "หน่วยงานกำกับดูแลจะเข้ามาตรวจสอบและลงโทษ", "2": "ตรงกันข้าม ลูกค้าจะย้ายหนีไปหาคู่แข่ง (Customer switching)", "3": "คู่แข่งจะใช้ความโปร่งใสและความเป็นธรรมมาดึงลูกค้าไปแทน", "4": "ไม่เป็นความจริง"}, "wrong_en": {"0": "Regulators intervene with penalties or price caps.", "2": "On the contrary, customers switch to competitors.", "3": "Competitors capitalize on brand damage to win switching customers.", "4": "Incorrect."}}, {"q_th": "รูปแบบใดต่อไปนี้จัดเป็น 'Deceptive Pricing' (การตั้งราคาหลอกลวง)?", "q_en": "Which of the following is an example of 'Deceptive Pricing'?", "opts": [{"th": "การขายน้ำดื่มขวดละ 10 บาทเท่ากับร้านค้าทั่วไป", "en": "Selling water at 10 Baht matching standard retail prices"}, {"th": "การปั่นป้ายราคาอ้างอิงหลอกลวง (Manipulative Reference Pricing) เช่น ปรับราคาปกติขึ้นก่อนแล้วติดป้ายลด 50% ทั้งที่ขายราคาเดิม", "en": "Manipulative reference pricing, such as inflating the regular sticker price right before advertising a fake 50% discount"}, {"th": "การติดป้ายแสดงราคาสุทธิรวมภาษีและค่าบริการครบถ้วนชัดเจน", "en": "Clearly displaying the all-inclusive net price with taxes and fees"}, {"th": "การตั้งราคาสินค้าตามต้นทุนบวกกำไรมาตรฐาน 15%", "en": "Pricing at cost plus a standard 15% markup"}, {"th": "การให้ส่วนลดเงินสด 5% เมื่อลูกค้าชำระเงินทันทีอย่างเปิดเผย", "en": "Offering a transparent 5% cash discount for immediate payment"}], "ans": 1, "short_th": "Manipulative Reference Pricing (การสร้างป้ายราคาลวงให้ดูเหมือนลดราคาเยอะทั้งที่ไม่ได้ลดจริง)", "short_en": "Manipulative reference pricing (fake discounts / inflated reference prices).", "why_th": "Deceptive Pricing คือการทำให้ผู้บริโภคเข้าใจผิดเกี่ยวกับความคุ้มค่าหรือส่วนลดที่ได้รับ เช่น การตั้งราคาอ้างอิงปลอม", "why_en": "Deceptive pricing misleads consumers about value or savings, such as manipulative reference pricing.", "wrong_th": {"0": "เป็นราคาปกติและเป็นธรรม", "2": "นั่นคือ Transparency (ความโปร่งใสที่มีจริยธรรม)", "3": "เป็นการตั้งราคาตามปกติ", "4": "เป็นส่วนลดที่โปร่งใสและยุติธรรม"}, "wrong_en": {"0": "Fair market pricing.", "2": "That is ethical transparency.", "3": "Standard cost-plus pricing.", "4": "A transparent, fair cash discount."}}, {"q_th": "ข้อใดอธิบายความหมายของตัวอักษร 'A — Accountability' ในแบบทดสอบ FAIR Ethical Test ได้ถูกต้อง?", "q_en": "What does 'A — Accountability' mean in the FAIR Ethical Test?", "opts": [{"th": "ธุรกิจต้องจ้างผู้ตรวจสอบบัญชีภายนอก 100 คนทุกวัน", "en": "The firm must hire 100 external auditors daily"}, {"th": "ธุรกิจสามารถชี้แจงเหตุผลและปกป้องการตัดสินใจตั้งราคานี้ต่อสาธารณชนและผู้มีส่วนได้ส่วนเสียได้อย่างเปิดเผยและสง่างาม", "en": "The business can openly explain and publicly justify its pricing decision to customers, regulators, and the public"}, {"th": "ธุรกิจต้องปกปิดวิธีคิดราคาเป็นความลับสุดยอดห้ามใครรู้เด็ดขาด", "en": "The business must keep pricing logic a strict secret from everyone"}, {"th": "ธุรกิจไม่ต้องรับผิดชอบใด ๆ หากลูกค้าเข้าใจผิดเรื่องราคา", "en": "The firm bears zero responsibility if customers are misled"}, {"th": "ธุรกิจสามารถเปลี่ยนราคาทุกวินาทีโดยไม่ต้องอธิบายเหตุผล", "en": "The firm can change prices every second without explanation"}], "ans": 1, "short_th": "สามารถชี้แจงและปกป้องเหตุผลการตั้งราคานั้นต่อสาธารณะได้อย่างเปิดเผย", "short_en": "Ability to openly explain and justify the pricing decision to the public.", "why_th": "Accountability คือการตั้งคำถามว่า 'หากต้องอธิบายเหตุผลการตั้งราคานี้ต่อหน้าสาธารณชน เราสามารถชี้แจงได้อย่างสมเหตุสมผลหรือไม่?'", "why_en": "Accountability asks whether management can openly defend and justify its pricing rationale to the public.", "wrong_th": {"0": "ไม่เกี่ยวข้อง", "2": "การปกปิดขัดกับหลักความโปร่งใสและความรับผิดชอบ", "3": "ขัดกับหลักความรับผิดชอบต่อผู้บริโภค", "4": "การขึ้นราคาไร้เหตุผลไม่สามารถชี้แจงต่อสาธารณะได้"}, "wrong_en": {"0": "Irrelevant.", "2": "Secrecy contradicts accountability and transparency.", "3": "Contradicts consumer accountability.", "4": "Arbitrary price hikes fail public accountability."}}, {"q_th": "ตามขั้นตอน 6 ขั้นในการตัดสินใจตั้งราคาอย่างมีจริยธรรม (Approach to Ethically Defensible Pricing Strategy) ขั้นตอนที่ 3 'Ethical Dilemma' หมายถึงสภาวะใด?", "q_en": "In the 6-step Approach to Ethically Defensible Pricing Strategy, what does Step 3 ('Ethical Dilemma') refer to?", "opts": [{"th": "สภาวะที่ผลประโยชน์หรือคุณค่าอันชอบธรรมสองฝ่ายขัดแย้งกัน เช่น ผลประโยชน์ทางธุรกิจของผู้ขาย vs ผลประโยชน์และความเป็นธรรมของผู้บริโภค", "en": "A situation where two legitimate interests or values conflict, such as business profit interests vs. consumer fairness and welfare"}, {"th": "สภาวะที่กฎหมายยกเลิกภาษีมูลค่าเพิ่มทั้งหมด", "en": "A situation where laws abolish VAT"}, {"th": "สภาวะที่โปรแกรม Excel คำนวณตัวเลขผิดพลาด", "en": "A situation where Excel produces a formula error"}, {"th": "สภาวะที่คู่แข่งทุกรายแจกสินค้าฟรี", "en": "A situation where all rivals give products away free"}, {"th": "สภาวะที่บริษัทไม่มีสินค้าเหลือในคลังเลยแม้แต่ชิ้นเดียว", "en": "A situation where the warehouse has zero inventory left"}], "ans": 0, "short_th": "ความขัดแย้งระหว่างผลประโยชน์ทางธุรกิจ (Business Interest) กับผลประโยชน์ของผู้บริโภค (Consumer Interest)", "short_en": "Conflict between legitimate business interests and consumer welfare/fairness.", "why_th": "Ethical Dilemma เกิดขึ้นเมื่อเป้าหมายทางธุรกิจ (เช่น การทำกำไรจากดีมานด์สูง) ขัดแย้งกับสิทธิและความเป็นธรรมของผู้บริโภคในภาวะเปราะบาง", "why_en": "An ethical dilemma arises when legitimate business profit goals clash with consumer fairness and protection.", "wrong_th": {"1": "ไม่เกี่ยวข้อง", "2": "เป็นปัญหาทางเทคนิค ไม่ใช่ประเด็นขัดแย้งทางจริยธรรม", "3": "ไม่ใช่นิยามของ Ethical Dilemma", "4": "นั่นคือปัญหาสินค้าขาดสต็อก (Stockout)"}, "wrong_en": {"1": "Irrelevant.", "2": "A technical software error, not an ethical dilemma.", "3": "Not the definition of an ethical dilemma.", "4": "That is an inventory stockout."}}, {"q_th": "ผู้มีส่วนได้ส่วนเสีย (Stakeholders) ที่ได้รับผลกระทบจากการตัดสินใจตั้งราคาของธุรกิจตามสไลด์ Ethical Pricing ครอบคลุมกลุ่มใดบ้าง?", "q_en": "Which stakeholder groups are affected by a firm's pricing decisions according to the Ethical Pricing lecture?", "opts": [{"th": "เฉพาะซัพพลายเออร์ต่างประเทศ", "en": "Foreign suppliers only"}, {"th": "เฉพาะผู้ถือหุ้นรายใหญ่เพียงกลุ่มเดียวเท่านั้น", "en": "Major shareholders exclusively"}, {"th": "เฉพาะลูกค้าที่ซื้อสินค้าเกิน 10,000 บาท", "en": "Only customers spending >10,000 Baht"}, {"th": "เฉพาะพนักงานฝ่ายบัญชีเท่านั้น", "en": "Accounting staff only"}, {"th": "ลูกค้า บริษัท/ผู้ถือหุ้น พนักงาน คู่แข่ง ซัพพลายเออร์ รัฐบาล/หน่วยงานกำกับดูแล และสังคมทั้งหมด", "en": "Customers, company/shareholders, employees, competitors, suppliers, government/regulators, and society as a whole"}], "ans": 4, "short_th": "การตัดสินใจด้านราคาส่งผลกระทบต่อ Stakeholders ทุกภาคส่วนในสังคม", "short_en": "Pricing decisions affect all internal and external stakeholders.", "why_th": "การตัดสินใจด้านราคาส่งผลกระทบต่อ Stakeholders ทุกภาคส่วนในสังคม", "why_en": "Pricing decisions affect all internal and external stakeholders.", "wrong_th": {"0": "ตัวเลือก เฉพาะซัพพลายเออร์ต่างประเทศ ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก เฉพาะผู้ถือหุ้นรายใหญ่เพียงกลุ่มเดียวเท่านั้น ไม่ตรงกับหลักการของ Ethical Pricing", "2": "ตัวเลือก เฉพาะลูกค้าที่ซื้อสินค้าเกิน 10,000 บาท ไม่ถูกต้องตามเนื้อหาในบทเรียน", "3": "ตัวเลือก เฉพาะพนักงานฝ่ายบัญชีเท่านั้น คลาดเคลื่อนจากแบบทดสอบ FAIR"}, "wrong_en": {"0": "Foreign suppliers only is incorrect.", "1": "Major shareholders exclusively does not match Ethical Pricing principles.", "2": "Only customers spending >10,000 Baht is inconsistent with the lecture.", "3": "Accounting staff only deviates from the FAIR framework."}}, {"q_th": "ตัวอักษร 'R — Respect' ในแบบทดสอบ FAIR Ethical Test ตรวจสอบประเด็นใดเป็นหลัก?", "q_en": "What does 'R — Respect' primarily examine in the FAIR Ethical Test?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ตรวจสอบว่าลูกค้าเคารพพนักงานขายหรือไม่", "en": "Whether customers respect sales staff"}, {"th": "ตรวจสอบว่าคู่แข่งเคารพป้ายราคาของเราหรือไม่", "en": "Whether rivals respect our price tags"}, {"th": "ตรวจสอบอัตราผลตอบแทนจากการลงทุน (ROI)", "en": "Return on Investment (ROI)"}, {"th": "ตรวจสอบว่าธุรกิจกำลังฉวยโอกาสเอาเปรียบความเปราะบาง (Vulnerability) การขาดข้อมูล หรือภาวะไร้ทางเลือกของผู้บริโภคหรือไม่", "en": "Whether the firm is exploiting consumer vulnerability, lack of information, or lack of alternatives"}], "ans": 4, "short_th": "Respect คือการให้เกียรติและไม่เอาเปรียบผู้บริโภคที่ตกอยู่ในภาวะเปราะบางหรือไม่มีทางเลือก", "short_en": "Respect ensures businesses do not exploit vulnerable or captive consumers.", "why_th": "Respect คือการให้เกียรติและไม่เอาเปรียบผู้บริโภคที่ตกอยู่ในภาวะเปราะบางหรือไม่มีทางเลือก", "why_en": "Respect ensures businesses do not exploit vulnerable or captive consumers.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก ตรวจสอบว่าลูกค้าเคารพพนักงานขายหรือไม่ ไม่ตรงกับหลักการของ Ethical Pricing", "2": "ตัวเลือก ตรวจสอบว่าคู่แข่งเคารพป้ายราคาของเราหรือไม่ คลาดเคลื่อนจากแบบทดสอบ FAIR", "3": "ตัวเลือก ตรวจสอบอัตราผลตอบแทนจากการลงทุน (ROI) ไม่ถูกต้องตามเนื้อหาในบทเรียน"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Whether customers respect sales staff does not match Ethical Pricing principles.", "2": "Whether rivals respect our price tags deviates from the FAIR framework.", "3": "Return on Investment (ROI) is inconsistent with the lecture."}}, {"q_th": "ตัวอักษร 'I — Information' ในแบบทดสอบ FAIR Ethical Test ตรวจสอบประเด็นใด?", "q_en": "What does 'I — Information' examine in the FAIR Ethical Test?", "opts": [{"th": "ปริมาณกระดาษที่ใช้พิมพ์ใบเสร็จ", "en": "Paper volume used for receipts"}, {"th": "จำนวนคอมพิวเตอร์ในฝ่ายไอทีของบริษัท", "en": "Number of IT computers in the office"}, {"th": "ความเร็วอินเทอร์เน็ตของลูกค้า", "en": "Customer internet speed"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ราคาและกลไกการคิดราคาทั้งหมดมีความโปร่งใส ชัดเจน ไม่ซ่อนเร้นหรือทำให้เข้าใจผิดหรือไม่", "en": "Whether the price and pricing mechanism are transparent, clear, and non-misleading"}], "ans": 4, "short_th": "Information ตรวจสอบความโปร่งใสในการสื่อสารข้อมูลราคาแก่ผู้ซื้อ", "short_en": "Information checks whether pricing terms and mechanisms are transparent.", "why_th": "Information ตรวจสอบความโปร่งใสในการสื่อสารข้อมูลราคาแก่ผู้ซื้อ", "why_en": "Information checks whether pricing terms and mechanisms are transparent.", "wrong_th": {"0": "ตัวเลือก ปริมาณกระดาษที่ใช้พิมพ์ใบเสร็จ ไม่ถูกต้องตามเนื้อหาในบทเรียน", "1": "ตัวเลือก จำนวนคอมพิวเตอร์ในฝ่ายไอทีของบริษัท ไม่ตรงกับหลักการของ Ethical Pricing", "2": "ตัวเลือก ความเร็วอินเทอร์เน็ตของลูกค้า คลาดเคลื่อนจากแบบทดสอบ FAIR", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Paper volume used for receipts is inconsistent with the lecture.", "1": "Number of IT computers in the office does not match Ethical Pricing principles.", "2": "Customer internet speed deviates from the FAIR framework.", "3": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ตัวอักษร 'F — Fairness' ในแบบทดสอบ FAIR Ethical Test ตรวจสอบประเด็นใด?", "q_en": "What does 'F — Fairness' examine in the FAIR Ethical Test?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ความเร็วในการจัดส่งสินค้า", "en": "Delivery speed"}, {"th": "จำนวนสาขาของร้านค้า", "en": "Number of store branches"}, {"th": "สีสันของบรรจุภัณฑ์", "en": "Packaging colors"}, {"th": "ระดับราคาที่ตั้งมีความยุติธรรมและสมเหตุสมผลต่อลูกค้าและผู้มีส่วนได้ส่วนเสียทุกฝ่ายหรือไม่", "en": "Whether the price is fair and justifiable to customers and all stakeholders"}], "ans": 4, "short_th": "Fairness ประเมินความยุติธรรมของราคาเมื่อเทียบกับคุณค่าและต้นทุนที่แท้จริง", "short_en": "Fairness evaluates whether the price is equitable for buyers and stakeholders.", "why_th": "Fairness ประเมินความยุติธรรมของราคาเมื่อเทียบกับคุณค่าและต้นทุนที่แท้จริง", "why_en": "Fairness evaluates whether the price is equitable for buyers and stakeholders.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก ความเร็วในการจัดส่งสินค้า ไม่ตรงกับหลักการของ Ethical Pricing", "2": "ตัวเลือก จำนวนสาขาของร้านค้า ไม่ถูกต้องตามเนื้อหาในบทเรียน", "3": "ตัวเลือก สีสันของบรรจุภัณฑ์ คลาดเคลื่อนจากแบบทดสอบ FAIR"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Delivery speed does not match Ethical Pricing principles.", "2": "Number of store branches is inconsistent with the lecture.", "3": "Packaging colors deviates from the FAIR framework."}}, {"q_th": "เหตุใด 'Long-term Impact Test' จึงถูกนำมาใช้ควบคู่กับแบบทดสอบ FAIR?", "q_en": "Why is the 'Long-term Impact Test' paired with the FAIR test?", "opts": [{"th": "เพื่อคำนวณค่าเสื่อมราคาเครื่องจักร", "en": "To calculate machine depreciation"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพื่อคำนวณอัตราดอกเบี้ยทบต้น 100 ปี", "en": "To compute 100-year compound interest"}, {"th": "เพื่อคาดการณ์สภาพอากาศในอนาคต", "en": "To forecast future weather"}, {"th": "เพื่อประเมินผลกระทบที่จะเกิดขึ้นต่อชื่อเสียง ความไว้วางใจ กฎหมาย และกำไรระยะยาว หากสาธารณชนและหน่วยงานกำกับดูแลรับรู้กลยุทธ์ราคานี้", "en": "To assess consequences on trust, reputation, regulation, and long-term profitability if customers, regulators, and the public learn about the pricing strategy"}], "ans": 4, "short_th": "ทดสอบว่ากลยุทธ์ราคาจะทนทานต่อการรับรู้ของสังคมและสร้างความยั่งยืนระยะยาวได้หรือไม่", "short_en": "Tests how the strategy holds up under public scrutiny and long-term business sustainability.", "why_th": "ทดสอบว่ากลยุทธ์ราคาจะทนทานต่อการรับรู้ของสังคมและสร้างความยั่งยืนระยะยาวได้หรือไม่", "why_en": "Tests how the strategy holds up under public scrutiny and long-term business sustainability.", "wrong_th": {"0": "ตัวเลือก เพื่อคำนวณค่าเสื่อมราคาเครื่องจักร ไม่ถูกต้องตามเนื้อหาในบทเรียน", "1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก เพื่อคำนวณอัตราดอกเบี้ยทบต้น 100 ปี ไม่ตรงกับหลักการของ Ethical Pricing", "3": "ตัวเลือก เพื่อคาดการณ์สภาพอากาศในอนาคต คลาดเคลื่อนจากแบบทดสอบ FAIR"}, "wrong_en": {"0": "To calculate machine depreciation is inconsistent with the lecture.", "1": "Exclude all data and price randomly is incorrect.", "2": "To compute 100-year compound interest does not match Ethical Pricing principles.", "3": "To forecast future weather deviates from the FAIR framework."}}, {"q_th": "สถานการณ์ใดต่อไปนี้จัดเป็น 'Price Gouging / Excessive Pricing' ที่ขัดต่อจริยธรรม?", "q_en": "Which scenario exemplifies unethical 'Price Gouging / Excessive Pricing'?", "opts": [{"th": "การแจกน้ำดื่มฟรีแก่ผู้ประสบภัย", "en": "Distributing free water to flood victims"}, {"th": "การลดราคาสินค้าล้างสต็อกปลายปี 30%", "en": "Year-end clearance discounts of 30%"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "การตั้งราคาขายปลีกตามต้นทุนบวกกำไรปกติ 10%", "en": "Pricing at cost plus a normal 10% margin"}, {"th": "การขึ้นราคาหน้ากากอนามัยหรือน้ำดื่มขึ้น 5–10 เท่าในช่วงเกิดโรคระบาดหรือน้ำท่วมใหญ่ที่ประชาชนขาดแคลน", "en": "Raising prices of face masks or drinking water 5–10× during a pandemic or severe flood when people face acute shortages"}], "ans": 4, "short_th": "การโก่งราคาสินค้าจำเป็นช่วงวิกฤตเป็นการเอาเปรียบความเดือดร้อนของประชาชน", "short_en": "Exploiting emergencies to inflate prices of necessities is price gouging.", "why_th": "การโก่งราคาสินค้าจำเป็นช่วงวิกฤตเป็นการเอาเปรียบความเดือดร้อนของประชาชน", "why_en": "Exploiting emergencies to inflate prices of necessities is price gouging.", "wrong_th": {"0": "ตัวเลือก การแจกน้ำดื่มฟรีแก่ผู้ประสบภัย ไม่ถูกต้องตามเนื้อหาในบทเรียน", "1": "ตัวเลือก การลดราคาสินค้าล้างสต็อกปลายปี 30% ไม่ตรงกับหลักการของ Ethical Pricing", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก การตั้งราคาขายปลีกตามต้นทุนบวกกำไรปกติ 10% คลาดเคลื่อนจากแบบทดสอบ FAIR"}, "wrong_en": {"0": "Distributing free water to flood victims is inconsistent with the lecture.", "1": "Year-end clearance discounts of 30% does not match Ethical Pricing principles.", "2": "Exclude all data and price randomly is incorrect.", "3": "Pricing at cost plus a normal 10% margin deviates from the FAIR framework."}}, {"q_th": "การใช้ AI Algorithm ปรับราคาแบบเฉพาะบุคคลอย่างก้าวร้าว (Aggressive Personalized Pricing) โดยคิดราคาแพงขึ้นกับลูกค้าที่แบตเตอรี่มือถือใกล้หมดหรือไม่มีทางเลือก จัดเป็นปัญหาจริยธรรมในข้อใด?", "q_en": "Using AI algorithms for aggressive personalized pricing—charging higher prices to buyers with low phone battery or urgent need—raises ethical concerns under which practice?", "opts": [{"th": "By-product Pricing", "en": "By-product Pricing"}, {"th": "Activity-Based Costing", "en": "Activity-Based Costing"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Price Discrimination (การเลือกปฏิบัติทางราคาอย่างไม่เป็นธรรม)", "en": "Unfair Price Discrimination"}, {"th": "Markup on Cost", "en": "Markup on Cost"}], "ans": 3, "short_th": "การใช้ข้อมูลส่วนบุคคลหรือความเร่งด่วนมาตั้งราคาเอาเปรียบเฉพาะรายคือ Price Discrimination ที่ขาดจริยธรรม", "short_en": "Exploiting personal vulnerability via algorithmic pricing is unethical price discrimination.", "why_th": "การใช้ข้อมูลส่วนบุคคลหรือความเร่งด่วนมาตั้งราคาเอาเปรียบเฉพาะรายคือ Price Discrimination ที่ขาดจริยธรรม", "why_en": "Exploiting personal vulnerability via algorithmic pricing is unethical price discrimination.", "wrong_th": {"0": "ตัวเลือก By-product Pricing ไม่ถูกต้องตามเนื้อหาในบทเรียน", "1": "ตัวเลือก Activity-Based Costing คลาดเคลื่อนจากแบบทดสอบ FAIR", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก Markup on Cost ไม่ตรงกับหลักการของ Ethical Pricing"}, "wrong_en": {"0": "By-product Pricing is inconsistent with the lecture.", "1": "Activity-Based Costing deviates from the FAIR framework.", "2": "Exclude all data and price randomly is incorrect.", "4": "Markup on Cost does not match Ethical Pricing principles."}}, {"q_th": "การที่แอปพลิเคชันเรียกรถหรือแพลตฟอร์มขายตั๋วใช้ระบบ 'Dynamic Pricing' ปรับราคาพุ่งสูงเกินเหตุในช่วงพายุเข้าหรือคอนเสิร์ตใหญ่ จนสังคมออกมาประณามและบีบให้บริษัทต้องกำหนดเพดานราคา สะท้อนอิทธิพลของปัจจัยใด?", "q_en": "When ride-hailing apps or ticket platforms surge prices excessively during storms or major events, triggering public backlash that forces price caps, what factor is demonstrated?", "opts": [{"th": "Dummy Coding ในโปรแกรม SPSS", "en": "Dummy coding in SPSS"}, {"th": "ปฏิกิริยาของสังคม (Response of Society) และแรงกดดันด้านจริยธรรมที่ส่งผลต่อการตั้งราคา", "en": "Response of society and ethical reputation pressure constraining pricing algorithms"}, {"th": "การคำนวณจุดคุ้มทุนของร้านเบเกอรี่", "en": "Bakery break-even calculations"}, {"th": "ต้นทุนค่าเสื่อมราคาเครื่องจักรโรงงาน", "en": "Factory machinery depreciation"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 1, "short_th": "กระแสต่อต้านจากสังคม (Public outcry) บีบให้ธุรกิจต้องควบคุม Dynamic Pricing เพื่อรักษาชื่อเสียง", "short_en": "Public outcry over perceived price gouging forces firms to cap dynamic pricing.", "why_th": "กระแสต่อต้านจากสังคม (Public outcry) บีบให้ธุรกิจต้องควบคุม Dynamic Pricing เพื่อรักษาชื่อเสียง", "why_en": "Public outcry over perceived price gouging forces firms to cap dynamic pricing.", "wrong_th": {"0": "ตัวเลือก Dummy Coding ในโปรแกรม SPSS ไม่ถูกต้องตามเนื้อหาในบทเรียน", "2": "ตัวเลือก การคำนวณจุดคุ้มทุนของร้านเบเกอรี่ คลาดเคลื่อนจากแบบทดสอบ FAIR", "3": "ตัวเลือก ต้นทุนค่าเสื่อมราคาเครื่องจักรโรงงาน ไม่ตรงกับหลักการของ Ethical Pricing", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Dummy coding in SPSS is inconsistent with the lecture.", "2": "Bakery break-even calculations deviates from the FAIR framework.", "3": "Factory machinery depreciation does not match Ethical Pricing principles.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "หากผู้ขายน้ำดื่มในงานอีเวนต์ตั้งราคาสูงขึ้นเล็กน้อย (เช่น จาก 10 บาท เป็น 20 บาท) เนื่องจากต้นทุนค่าเช่าพื้นที่และค่าขนส่งเข้างานอีเวนต์สูงขึ้นจริง การขึ้นราคานี้สามารถปกป้องทางจริยธรรมได้หรือไม่?", "q_en": "If an event vendor raises water from 10 to 20 Baht due to genuinely higher booth rent and event logistics costs, can this price be ethically defended?", "opts": [{"th": "ได้ เพราะราคาที่เพิ่มขึ้นมีเหตุผลด้านต้นทุนจริงรองรับ ยังอยู่ในระดับที่เข้าถึงได้และเป็นธรรม (Pass FAIR Test)", "en": "Yes, because the modest increase is justified by real incremental costs while remaining fair and accessible"}, {"th": "ไม่ได้ ต้องขึ้นเป็น 500 บาทจึงจะมีจริยธรรม", "en": "No, must charge 500 Baht to be ethical"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ไม่ได้ ต้องขายขาดทุนที่ 1 บาทเท่านั้น", "en": "No, must sell at a loss at 1 Baht"}, {"th": "ไม่ได้ ทุกธุรกิจห้ามคิดค่าขนส่งรวมในราคาขาย", "en": "No, logistics costs can never be included"}], "ans": 0, "short_th": "ราคาที่สูงขึ้นไม่ได้ไร้จริยธรรมเสมอไป หากสะท้อนต้นทุนจริงอย่างสมเหตุสมผลและไม่เอาเปรียบ", "short_en": "A higher price is not automatically unethical if justified by real costs and remains reasonable.", "why_th": "ราคาที่สูงขึ้นไม่ได้ไร้จริยธรรมเสมอไป หากสะท้อนต้นทุนจริงอย่างสมเหตุสมผลและไม่เอาเปรียบ", "why_en": "A higher price is not automatically unethical if justified by real costs and remains reasonable.", "wrong_th": {"1": "ตัวเลือก ไม่ได้ ต้องขึ้นเป็น 500 บาทจึงจะมีจริยธรรม ไม่ถูกต้องตามเนื้อหาในบทเรียน", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก ไม่ได้ ต้องขายขาดทุนที่ 1 บาทเท่านั้น ไม่ตรงกับหลักการของ Ethical Pricing", "4": "ตัวเลือก ไม่ได้ ทุกธุรกิจห้ามคิดค่าขนส่งรวมในราคาขาย คลาดเคลื่อนจากแบบทดสอบ FAIR"}, "wrong_en": {"1": "No, must charge 500 Baht to be ethical is inconsistent with the lecture.", "2": "Exclude all data and price randomly is incorrect.", "3": "No, must sell at a loss at 1 Baht does not match Ethical Pricing principles.", "4": "No, logistics costs can never be included deviates from the FAIR framework."}}, {"q_th": "ตามขั้นตอนที่ 6 ('DEFENSE') ของแนวทางตัดสินใจตั้งราคาอย่างมีจริยธรรม ผู้จัดการฝ่ายตั้งราคาควรตอบคำถามตรวจสอบตนเองข้อใดได้?", "q_en": "In Step 6 ('DEFENSE') of the ethically defensible pricing approach, which self-check question must a pricing manager be able to answer?", "opts": [{"th": "จะทำอย่างไรให้คู่แข่งล้มละลายเร็วที่สุด?", "en": "How can we bankrupt rivals fastest?"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ทำไมจึงเลือกราคานี้? เหตุใดจึงยุติธรรม? ได้คำนึงถึงลูกค้าและบริษัทอย่างไร? และเปิดเผยข้อมูลครบถ้วนหรือไม่?", "en": "Why did you choose this price? Why is it fair? How did you balance customer and company interests? What information did you disclose?"}, {"th": "จะหลีกเลี่ยงการจ่ายภาษีมูลค่าเพิ่มอย่างไร?", "en": "How can we evade VAT?"}, {"th": "จะซ่อนค่าธรรมเนียมอย่างไรไม่ให้ลูกค้าเห็น?", "en": "How can we hide fees from customers?"}], "ans": 2, "short_th": "Step 6 ตรวจสอบว่าผู้จัดการสามารถอธิบายเหตุผล ความยุติธรรม และการเปิดเผยข้อมูลได้ครบถ้วนหรือไม่", "short_en": "Step 6 verifies whether the manager can ethically defend fairness, stakeholder balance, and disclosure.", "why_th": "Step 6 ตรวจสอบว่าผู้จัดการสามารถอธิบายเหตุผล ความยุติธรรม และการเปิดเผยข้อมูลได้ครบถ้วนหรือไม่", "why_en": "Step 6 verifies whether the manager can ethically defend fairness, stakeholder balance, and disclosure.", "wrong_th": {"0": "ตัวเลือก จะทำอย่างไรให้คู่แข่งล้มละลายเร็วที่สุด? คลาดเคลื่อนจากแบบทดสอบ FAIR", "1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก จะหลีกเลี่ยงการจ่ายภาษีมูลค่าเพิ่มอย่างไร? ไม่ถูกต้องตามเนื้อหาในบทเรียน", "4": "ตัวเลือก จะซ่อนค่าธรรมเนียมอย่างไรไม่ให้ลูกค้าเห็น? ไม่ตรงกับหลักการของ Ethical Pricing"}, "wrong_en": {"0": "How can we bankrupt rivals fastest? deviates from the FAIR framework.", "1": "Exclude all data and price randomly is incorrect.", "3": "How can we evade VAT? is inconsistent with the lecture.", "4": "How can we hide fees from customers? does not match Ethical Pricing principles."}}, {"q_th": "ลักษณะใดต่อไปนี้เป็นคุณสมบัติของ 'Transparency' (ความโปร่งใส) ที่ดีในการสื่อสารราคา?", "q_en": "Which characteristic defines true 'Transparency' in price communication?", "opts": [{"th": "แสดงข้อมูลราคาและค่าใช้จ่ายทั้งหมดอย่างชัดเจน เข้าใจง่าย ตรงไปตรงมา ณ จุดที่ลูกค้าตัดสินใจซื้อ", "en": "Information is clear, easy to understand, and shown directly at the relevant point of purchase"}, {"th": "แจ้งราคาจริงหลังจากตัดบัตรเครดิตลูกค้าไปแล้ว", "en": "Revealing the true price only after charging the customer's card"}, {"th": "ซ่อนค่าบริการไว้ในหน้าสุดท้ายของเงื่อนไข 50 หน้า", "en": "Hiding fees on the last page of a 50-page terms document"}, {"th": "ใช้ศัพท์กฎหมายภาษาละตินที่คนทั่วไปอ่านไม่เข้าใจ", "en": "Using obscure legal jargon"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 0, "short_th": "Transparency คือ 'You could reasonably understand what you were paying' ณ จุดซื้อ", "short_en": "Transparency ensures buyers clearly understand what they are paying at the point of purchase.", "why_th": "Transparency คือ 'You could reasonably understand what you were paying' ณ จุดซื้อ", "why_en": "Transparency ensures buyers clearly understand what they are paying at the point of purchase.", "wrong_th": {"1": "ตัวเลือก แจ้งราคาจริงหลังจากตัดบัตรเครดิตลูกค้าไปแล้ว ไม่ถูกต้องตามเนื้อหาในบทเรียน", "2": "ตัวเลือก ซ่อนค่าบริการไว้ในหน้าสุดท้ายของเงื่อนไข 50 หน้า ไม่ตรงกับหลักการของ Ethical Pricing", "3": "ตัวเลือก ใช้ศัพท์กฎหมายภาษาละตินที่คนทั่วไปอ่านไม่เข้าใจ คลาดเคลื่อนจากแบบทดสอบ FAIR", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"1": "Revealing the true price only after charging the customer's card is inconsistent with the lecture.", "2": "Hiding fees on the last page of a 50-page terms document does not match Ethical Pricing principles.", "3": "Using obscure legal jargon deviates from the FAIR framework.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ลักษณะใดต่อไปนี้สะท้อนแนวคิดแบบ 'Disclosure' ที่ขาดความโปร่งใสทางจริยธรรม?", "q_en": "Which attitude reflects mere technical 'Disclosure' rather than genuine ethical transparency?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "'เราแสดงราคารวมภาษีและค่าจัดส่งชัดเจนก่อนกดยืนยันสั่งซื้อ'", "en": "'We show total price including tax and shipping upfront before checkout'"}, {"th": "'เราคืนเงินเต็มจำนวนหากเกิดข้อผิดพลาดในการคิดราคา'", "en": "'We refund overcharges immediately'"}, {"th": "'เราเขียนบอกไว้ในเงื่อนไขตัวเล็ก ๆ แล้ว ลูกค้าไม่อ่านเอง' (We told you)", "en": "'We technically put it in the fine-print terms & conditions—it's the buyer's fault for not reading it' ('We told you')"}, {"th": "'เราอธิบายโครงสร้างค่าบริการด้วยภาษาง่าย ๆ ให้ลูกค้าทราบก่อนตัดสินใจ'", "en": "'We explain fee structures in plain language before purchase'"}], "ans": 3, "short_th": "Disclosure เน้นการปกป้องตนเองทางเทคนิค ('We told you') แทนการทำให้ลูกค้าเข้าใจจริง", "short_en": "Disclosure relies on technical fine-print defense rather than genuine buyer comprehension.", "why_th": "Disclosure เน้นการปกป้องตนเองทางเทคนิค ('We told you') แทนการทำให้ลูกค้าเข้าใจจริง", "why_en": "Disclosure relies on technical fine-print defense rather than genuine buyer comprehension.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 'เราแสดงราคารวมภาษีและค่าจัดส่งชัดเจนก่อนกดยืนยันสั่งซื้อ' ไม่ตรงกับหลักการของ Ethical Pricing", "2": "ตัวเลือก 'เราคืนเงินเต็มจำนวนหากเกิดข้อผิดพลาดในการคิดราคา' ไม่ถูกต้องตามเนื้อหาในบทเรียน", "4": "ตัวเลือก 'เราอธิบายโครงสร้างค่าบริการด้วยภาษาง่าย ๆ ให้ลูกค้าทราบก่อนตัดสินใจ' คลาดเคลื่อนจากแบบทดสอบ FAIR"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "'We show total price including tax and shipping upfront before checkout' does not match Ethical Pricing principles.", "2": "'We refund overcharges immediately' is inconsistent with the lecture.", "4": "'We explain fee structures in plain language before purchase' deviates from the FAIR framework."}}, {"q_th": "ในขั้นตอนที่ 1 ('PRICE') และขั้นตอนที่ 2 ('FAIRNESS') ของการวิเคราะห์จริยธรรมการตั้งราคา สิ่งแรกที่ต้องประเมินคืออะไร?", "q_en": "In Steps 1 ('PRICE') and 2 ('FAIRNESS') of ethical pricing analysis, what must be evaluated?", "opts": [{"th": "วาดกราฟ Box-and-Whisker Plot", "en": "Draw a Box-and-Whisker plot"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ระบุระดับราคาและกลยุทธ์ที่ใช้อยู่ จากนั้นประเมินว่าราคานั้นสมเหตุสมผลหรือไม่ และลูกค้ามีทางเลือกอื่นเพียงพอหรือไม่", "en": "Identify the current price and strategy, then evaluate whether the price is justifiable and whether customers have alternatives"}, {"th": "ปันส่วนเงินเดือนผู้จัดการตามชั่วโมงผลิต", "en": "Allocate manager salary by production hours"}, {"th": "คำนวณสมการถดถอย LINEST ใน Excel", "en": "Calculate Excel LINEST regression"}], "ans": 2, "short_th": "เริ่มจากระบุราคา/กลยุทธ์ และประเมินความเป็นธรรมกับทางเลือกของลูกค้า", "short_en": "Identify the price/strategy and assess fairness and buyer alternatives.", "why_th": "เริ่มจากระบุราคา/กลยุทธ์ และประเมินความเป็นธรรมกับทางเลือกของลูกค้า", "why_en": "Identify the price/strategy and assess fairness and buyer alternatives.", "wrong_th": {"0": "ตัวเลือก วาดกราฟ Box-and-Whisker Plot คลาดเคลื่อนจากแบบทดสอบ FAIR", "1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก ปันส่วนเงินเดือนผู้จัดการตามชั่วโมงผลิต ไม่ถูกต้องตามเนื้อหาในบทเรียน", "4": "ตัวเลือก คำนวณสมการถดถอย LINEST ใน Excel ไม่ตรงกับหลักการของ Ethical Pricing"}, "wrong_en": {"0": "Draw a Box-and-Whisker plot deviates from the FAIR framework.", "1": "Exclude all data and price randomly is incorrect.", "3": "Allocate manager salary by production hours is inconsistent with the lecture.", "4": "Calculate Excel LINEST regression does not match Ethical Pricing principles."}}, {"q_th": "เหตุใดธุรกิจที่มีจริยธรรมในการตั้งราคาจึงมักประสบความสำเร็จและมีกำไรยั่งยืนในระยะยาวมากกว่าธุรกิจที่เอาเปรียบลูกค้า?", "q_en": "Why do businesses practicing ethical pricing tend to achieve stronger long-term profitability than exploitative firms?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะพนักงานทำงานฟรีโดยไม่รับเงินเดือน", "en": "Because employees work without salaries"}, {"th": "เพราะสร้างความไว้วางใจ (Trust) ความภักดีต่อแบรนด์ (Brand Loyalty) การบอกต่อเชิงบวก และลดความเสี่ยงจากการถูกแทรกแซงทางกฎหมาย", "en": "Because ethical pricing builds customer trust, brand loyalty, positive word-of-mouth, and reduces regulatory and reputational risks"}, {"th": "เพราะไม่ต้องเสียภาษีเงินได้นิติบุคคล", "en": "Because they pay zero corporate income tax"}, {"th": "เพราะลูกค้าไม่เคยเปรียบเทียบราคากับคู่แข่ง", "en": "Because customers never compare prices"}], "ans": 2, "short_th": "ความไว้วางใจและชื่อเสียงแบรนด์เป็นสินทรัพย์ระยะยาวที่สร้างการซื้อซ้ำอย่างยั่งยืน", "short_en": "Trust and brand equity drive repeat business and sustainable long-term profit.", "why_th": "ความไว้วางใจและชื่อเสียงแบรนด์เป็นสินทรัพย์ระยะยาวที่สร้างการซื้อซ้ำอย่างยั่งยืน", "why_en": "Trust and brand equity drive repeat business and sustainable long-term profit.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก เพราะพนักงานทำงานฟรีโดยไม่รับเงินเดือน คลาดเคลื่อนจากแบบทดสอบ FAIR", "3": "ตัวเลือก เพราะไม่ต้องเสียภาษีเงินได้นิติบุคคล ไม่ตรงกับหลักการของ Ethical Pricing", "4": "ตัวเลือก เพราะลูกค้าไม่เคยเปรียบเทียบราคากับคู่แข่ง ไม่ถูกต้องตามเนื้อหาในบทเรียน"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Because employees work without salaries deviates from the FAIR framework.", "3": "Because they pay zero corporate income tax does not match Ethical Pricing principles.", "4": "Because customers never compare prices is inconsistent with the lecture."}}, {"q_th": "หากสายการบินราคาประหยัดโฆษณาตั๋วเครื่องบินราคา 299 บาท แต่เมื่อกดจองจริงกลับบังคับบวกค่าธรรมเนียมระบบ ค่าเลือกที่นั่งบังคับ และค่าออกตั๋วจนยอดจ่ายจริงพุ่งเป็น 1,899 บาท พฤติกรรมนี้ตรงกับข้อใด?", "q_en": "If a budget airline advertises a 299 Baht fare, but mandatory booking, system, and issuance fees push checkout to 1,899 Baht, which practice is this?", "opts": [{"th": "Target Return Pricing", "en": "Target Return Pricing"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Captive Product Pricing", "en": "Captive Product Pricing"}, {"th": "Drip Pricing / Hidden Charges", "en": "Drip Pricing / Hidden Charges"}, {"th": "Penetration Pricing", "en": "Penetration Pricing"}], "ans": 3, "short_th": "การล่อด้วยราคาต่ำแล้วทยอยบวกค่าธรรมเนียมบังคับทีละขั้นคือ Drip Pricing", "short_en": "Luring with a low headline fare and adding mandatory fees at checkout is Drip Pricing.", "why_th": "การล่อด้วยราคาต่ำแล้วทยอยบวกค่าธรรมเนียมบังคับทีละขั้นคือ Drip Pricing", "why_en": "Luring with a low headline fare and adding mandatory fees at checkout is Drip Pricing.", "wrong_th": {"0": "ตัวเลือก Target Return Pricing ไม่ถูกต้องตามเนื้อหาในบทเรียน", "1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก Captive Product Pricing ไม่ตรงกับหลักการของ Ethical Pricing", "4": "ตัวเลือก Penetration Pricing คลาดเคลื่อนจากแบบทดสอบ FAIR"}, "wrong_en": {"0": "Target Return Pricing is inconsistent with the lecture.", "1": "Exclude all data and price randomly is incorrect.", "2": "Captive Product Pricing does not match Ethical Pricing principles.", "4": "Penetration Pricing deviates from the FAIR framework."}}, {"q_th": "หากห้างสรรพสินค้าติดป้ายราคาเสื้อเชิ้ต 2,000 บาท ขีดฆ่าเหลือ 1,000 บาท (ลด 50%) ทั้งที่เมื่อวานเพิ่งขายราคาปกติ 1,000 บาทมาตลอดทั้งปี พฤติกรรมนี้ตรงกับข้อใด?", "q_en": "If a store tags a shirt at 2,000 Baht crossed out to 1,000 Baht ('50% OFF') when its normal everyday price was always 1,000 Baht, which practice is this?", "opts": [{"th": "By-product Pricing", "en": "By-product Pricing"}, {"th": "Two-Dimensional Gabor-Granger", "en": "Two-Dimensional Gabor-Granger"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Predatory Pricing", "en": "Predatory Pricing"}, {"th": "Deceptive Pricing (Manipulative Reference Pricing)", "en": "Deceptive Pricing (Manipulative Reference Pricing)"}], "ans": 4, "short_th": "การสร้างราคาอ้างอิงปลอมเพื่อให้ดูเหมือนลดราคาเยอะคือ Deceptive Pricing", "short_en": "Fabricating an inflated reference price to fake a discount is Deceptive Pricing.", "why_th": "การสร้างราคาอ้างอิงปลอมเพื่อให้ดูเหมือนลดราคาเยอะคือ Deceptive Pricing", "why_en": "Fabricating an inflated reference price to fake a discount is Deceptive Pricing.", "wrong_th": {"0": "ตัวเลือก By-product Pricing คลาดเคลื่อนจากแบบทดสอบ FAIR", "1": "ตัวเลือก Two-Dimensional Gabor-Granger ไม่ถูกต้องตามเนื้อหาในบทเรียน", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก Predatory Pricing ไม่ตรงกับหลักการของ Ethical Pricing"}, "wrong_en": {"0": "By-product Pricing deviates from the FAIR framework.", "1": "Two-Dimensional Gabor-Granger is inconsistent with the lecture.", "2": "Exclude all data and price randomly is incorrect.", "3": "Predatory Pricing does not match Ethical Pricing principles."}}, {"q_th": "บริษัทยักษ์ใหญ่ที่มีเงินทุนมหาศาลจงใจลดราคาขายต่ำกว่าต้นทุนการผลิตเป็นเวลา 2 ปีเต็มเพื่อบีบให้ร้านค้าท้องถิ่นรายย่อยปิดตัวทั้งหมด แล้วจึงขึ้นราคาผูกขาดสูงลิ่ว พฤติกรรมนี้คืออะไร?", "q_en": "A cash-rich giant intentionally sells below production cost for 2 years to bankrupt all small local shops, then hikes prices monopolistically. What is this called?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Bundled Pricing", "en": "Bundled Pricing"}, {"th": "Price Gouging", "en": "Price Gouging"}, {"th": "Predatory Pricing", "en": "Predatory Pricing"}, {"th": "Drip Pricing", "en": "Drip Pricing"}], "ans": 3, "short_th": "การยอมขาดทุนต่ำกว่าทุนเพื่อกำจัดคู่แข่งแล้วผูกขาดตลาดคือ Predatory Pricing", "short_en": "Sustained below-cost pricing to eliminate competitors and monopolize the market is Predatory Pricing.", "why_th": "การยอมขาดทุนต่ำกว่าทุนเพื่อกำจัดคู่แข่งแล้วผูกขาดตลาดคือ Predatory Pricing", "why_en": "Sustained below-cost pricing to eliminate competitors and monopolize the market is Predatory Pricing.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก Bundled Pricing ไม่ถูกต้องตามเนื้อหาในบทเรียน", "2": "ตัวเลือก Price Gouging ไม่ตรงกับหลักการของ Ethical Pricing", "4": "ตัวเลือก Drip Pricing คลาดเคลื่อนจากแบบทดสอบ FAIR"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Bundled Pricing is inconsistent with the lecture.", "2": "Price Gouging does not match Ethical Pricing principles.", "4": "Drip Pricing deviates from the FAIR framework."}}, {"q_th": "ข้อใดคือบทเรียนสำคัญที่สุดของหัวข้อ Ethical Pricing สำหรับผู้บริหารการตลาดและการตั้งราคา?", "q_en": "What is the ultimate lesson of Ethical Pricing for marketing and pricing managers?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "การตั้งราคาที่ดีต้องไม่หยุดอยู่แค่คำถามว่า 'ทำกำไรได้ไหม' หรือ 'ถูกกฎหมายไหม' แต่ต้องผ่านด่าน 'มีจริยธรรมและเป็นธรรมต่อทุกฝ่ายหรือไม่' เสมอ", "en": "Effective pricing must go beyond 'Is it profitable?' and 'Is it legal?' to always pass 'Is it ethical, transparent, and fair to all stakeholders?'"}, {"th": "ควรซ่อนเงื่อนไขราคาให้ลึกที่สุดเท่าที่จะทำได้", "en": "Hide pricing terms as deeply as possible"}, {"th": "ขอแค่ไม่ผิดกฎหมายก็สามารถเอาเปรียบลูกค้าได้เต็มที่", "en": "As long as it is legal, exploiting customers is encouraged"}, {"th": "ไม่ต้องสนใจมุมมองของลูกค้าและสังคมเลย", "en": "Ignore customer and societal perspectives completely"}], "ans": 1, "short_th": "Ethical Pricing ผสานความสามารถในการทำกำไร ความถูกต้องตามกฎหมาย และความรับผิดชอบต่อสังคมเข้าด้วยกัน", "short_en": "Ethical pricing integrates profitability, legality, and stakeholder responsibility.", "why_th": "Ethical Pricing ผสานความสามารถในการทำกำไร ความถูกต้องตามกฎหมาย และความรับผิดชอบต่อสังคมเข้าด้วยกัน", "why_en": "Ethical pricing integrates profitability, legality, and stakeholder responsibility.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก ควรซ่อนเงื่อนไขราคาให้ลึกที่สุดเท่าที่จะทำได้ คลาดเคลื่อนจากแบบทดสอบ FAIR", "3": "ตัวเลือก ขอแค่ไม่ผิดกฎหมายก็สามารถเอาเปรียบลูกค้าได้เต็มที่ ไม่ตรงกับหลักการของ Ethical Pricing", "4": "ตัวเลือก ไม่ต้องสนใจมุมมองของลูกค้าและสังคมเลย ไม่ถูกต้องตามเนื้อหาในบทเรียน"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "2": "Hide pricing terms as deeply as possible deviates from the FAIR framework.", "3": "As long as it is legal, exploiting customers is encouraged does not match Ethical Pricing principles.", "4": "Ignore customer and societal perspectives completely is inconsistent with the lecture."}}, {"q_th": "ในกรณีศึกษาน้ำดื่มในงานอีเวนต์ (ปกติ 20 บาท ขาย 100 บาท) คำถามแรกในชุดคำถามชวนคิดของอาจารย์ ('Who decides whether a price is fair?') สะท้อนประเด็นใด?", "q_en": "In the event water case (normally 20 Baht, sold at 100 Baht), what issue does the question 'Who decides whether a price is fair?' highlight?", "opts": [{"th": "โปรแกรมเครื่องคิดเลขเป็นตัวตัดสินจริยธรรมทั้งหมด", "en": "A calculator alone determines ethics"}, {"th": "ไม่มีใครสามารถตั้งคำถามเรื่องความเป็นธรรมของราคาได้", "en": "Nobody is allowed to question price fairness"}, {"th": "กฎหมายภาษีมูลค่าเพิ่มเป็นตัวกำหนดราคาของทุกงานอีเวนต์", "en": "VAT law dictates all event prices"}, {"th": "ความยุติธรรมของราคาขึ้นอยู่กับมุมมองที่แตกต่างกันระหว่างผู้ขาย ผู้บริโภค และสังคม ไม่ได้ตัดสินจากตัวเลขกำไรของผู้ขายเพียงฝ่ายเดียว", "en": "Price fairness depends on differing stakeholder perspectives (seller, consumer, society) rather than seller profit math alone"}, {"th": "มีเพียงผู้ขายคนเดียวเท่านั้นที่มีสิทธิ์ตัดสินว่ายุติธรรมหรือไม่", "en": "Only the seller has the right to decide fairness"}], "ans": 3, "short_th": "ความยุติธรรมขึ้นกับมุมมองของผู้ขาย ผู้บริโภค และสังคมร่วมกัน", "short_en": "Fairness involves seller, consumer, and societal perspectives together.", "why_th": "สไลด์หน้า 3–4 ชี้ให้เห็นว่าคำว่า 'ยุติธรรม' มองต่างกันใน 3 มุมมอง (ผู้ขายมองดีมานด์ ผู้บริโภคมองความจำเป็นและทางเลือก สังคมมองการเข้าถึงสินค้าจำเป็น)", "why_en": "Slides 3–4 show fairness differs across Seller, Consumer, and Societal perspectives.", "wrong_th": {"0": "สไลด์ระบุว่า Ethical pricing ไม่ใช่แค่การคำนวณคณิตศาสตร์", "1": "ไม่เป็นความจริง", "2": "ไม่เกี่ยวข้อง", "4": "ต้องพิจารณามุมมองของผู้บริโภคและสังคมด้วย"}, "wrong_en": {"0": "Ethical pricing goes beyond mathematical markup calculation.", "1": "Incorrect.", "2": "Irrelevant.", "4": "Consumer and societal perspectives must also be evaluated."}}, {"q_th": "จากแบบฝึกหัดกลุ่มท้ายบทเรียน Ethical Pricing (Group Classwork) นักศึกษาต้องนำเทคนิคการตั้งราคาทั้ง 6 รูปแบบไปประเมินด้วยเครื่องมือใด?", "q_en": "In the Ethical Pricing Group Classwork assignment, which framework must students apply to evaluate the 6 pricing practices?", "opts": [{"th": "Activity-Based Costing (ABC)", "en": "Activity-Based Costing (ABC)"}, {"th": "Van Westendorp Countif Table", "en": "Van Westendorp Countif Table"}, {"th": "Gabor-Granger 5-Point Scale", "en": "Gabor-Granger 5-Point Scale"}, {"th": "Excel LINEST Regression", "en": "Excel LINEST Regression"}, {"th": "FAIR + Long-term Impact Ethical Test", "en": "FAIR + Long-term Impact Ethical Test"}], "ans": 4, "short_th": "ประเมินด้วย FAIR + Long-term Impact Ethical Test", "short_en": "Evaluate using the FAIR + Long-term Impact Ethical Test.", "why_th": "สไลด์หน้า 11 ระบุให้วิเคราะห์ Price gouging, Deceptive, Predatory, Dynamic, Price discrimination และ Drip pricing ด้วย FAIR + Long-term Impact Ethical Test", "why_en": "Slide 11 assigns students to evaluate all 6 pricing practices using the FAIR + Long-term Impact Ethical Test.", "wrong_th": {"0": "ABC เป็นเครื่องมือปันส่วนต้นทุนในบทที่ 3", "1": "เป็นเครื่องมือ PSM ในบทที่ 8", "2": "เป็นเครื่องมือสำรวจ WTP ในบทที่ 7", "3": "LINEST ใช้ใน Conjoint Analysis บทที่ 9"}, "wrong_en": {"0": "ABC is a cost allocation tool from Ch.3.", "1": "Used for PSM in Ch.8.", "2": "Used for WTP surveys in Ch.7.", "3": "LINEST is used in Ch.9 Conjoint Analysis."}}];</script>
     
@@ -207,9 +1886,254 @@
     <div class="quick-dock">
       <a class="dock-btn" href="#top">⬆️ บนสุด</a>
       <a class="dock-btn" href="#vocab-section">📚 คำศัพท์</a>
-      <a class="dock-btn" href="#quiz-section">📝 แบบฝึกหัด (50 ข้อ)</a>
+      <a class="dock-btn" href="#quiz-section">📝 แบบฝึกหัด (30 ข้อ)</a>
     </div>
     
-  <script src="../app.js"></script>
+  <script>/* Interactive Bilingual Pricing Study & Quiz Engine */
+(function() {
+  function initApp() {
+    const chapterId = (document.body && document.body.dataset.chapter) || 'hub';
+    const STORAGE_THEME = 'pricing_guide_theme';
+    const STORAGE_LANG = 'pricing_guide_lang';
+    const STORAGE_MODE = 'pricing_guide_exp_mode';
+    const STORAGE_ANS = 'pricing_guide_answers_' + chapterId;
+
+    // Safe Storage Wrapper (works even in strict file:// or private browsing modes)
+    const memStore = {};
+    function getStore(key) {
+      try { return localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
+    }
+    function setStore(key, val) {
+      memStore[key] = val;
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+    function delStore(key) {
+      delete memStore[key];
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
+
+    // Theme Initialization
+    const savedTheme = getStore(STORAGE_THEME) || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeBtn(savedTheme);
+
+    window.toggleTheme = function() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      setStore(STORAGE_THEME, next);
+      updateThemeBtn(next);
+    };
+
+    function updateThemeBtn(theme) {
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+
+    // Language Toggle (Both / TH / EN)
+    window.setLang = function(mode, save = true) {
+      document.body.classList.remove('lang-th', 'lang-en');
+      if (mode === 'th') document.body.classList.add('lang-th');
+      if (mode === 'en') document.body.classList.add('lang-en');
+      if (save) setStore(STORAGE_LANG, mode);
+      document.querySelectorAll('[data-lang-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.langBtn === mode);
+      });
+    };
+    const savedLang = getStore(STORAGE_LANG) || 'both';
+    window.setLang(savedLang, false);
+
+    // Explanation Mode Toggle (Simple Key vs Detailed Breakdown)
+    let expMode = getStore(STORAGE_MODE) || 'detailed';
+    window.setExpMode = function(mode) {
+      expMode = mode;
+      setStore(STORAGE_MODE, mode);
+      document.querySelectorAll('[data-exp-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.expBtn === mode);
+      });
+      if (window.QUIZ_DATA) {
+        const saved = getSavedAnswers();
+        Object.keys(saved).forEach(idx => {
+          renderFeedback(parseInt(idx, 10), saved[idx]);
+        });
+      }
+    };
+
+    function getSavedAnswers() {
+      try {
+        return JSON.parse(getStore(STORAGE_ANS) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAnswer(qIdx, optIdx) {
+      const saved = getSavedAnswers();
+      saved[qIdx] = optIdx;
+      setStore(STORAGE_ANS, JSON.stringify(saved));
+      updateScoreBoard();
+    }
+
+    window.resetQuiz = function() {
+      if (!confirm('ล้างคำตอบทั้งหมดของบทนี้ใช่ไหม? / Reset all answers for this chapter?')) return;
+      delStore(STORAGE_ANS);
+      window.renderQuiz();
+      updateScoreBoard();
+    };
+
+    function updateScoreBoard() {
+      if (!window.QUIZ_DATA) return;
+      const saved = getSavedAnswers();
+      const total = window.QUIZ_DATA.length;
+      let answered = 0;
+      let correct = 0;
+      Object.keys(saved).forEach(k => {
+        const idx = parseInt(k, 10);
+        if (window.QUIZ_DATA[idx]) {
+          answered++;
+          if (saved[k] === window.QUIZ_DATA[idx].ans) correct++;
+        }
+      });
+      const el = document.getElementById('scoreDisplay');
+      if (el) {
+        el.innerHTML = `ทำแล้ว <strong>${answered}/${total}</strong> ข้อ &bull; ถูก <strong>${correct}</strong> ข้อ (${answered ? Math.round((correct/answered)*100) : 0}%)`;
+      }
+      try {
+        const hubProg = JSON.parse(getStore('pricing_hub_progress') || '{}');
+        hubProg[chapterId] = { answered, correct, total };
+        setStore('pricing_hub_progress', JSON.stringify(hubProg));
+      } catch(e) {}
+    }
+
+    window.selectOption = function(qIdx, optIdx) {
+      saveAnswer(qIdx, optIdx);
+      const q = window.QUIZ_DATA[qIdx];
+      const card = document.getElementById('q-card-' + qIdx);
+      if (!card) return;
+      const buttons = card.querySelectorAll('.opt-btn');
+      buttons.forEach((btn, i) => {
+        btn.classList.remove('correct', 'wrong');
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === optIdx && optIdx !== q.ans) btn.classList.add('wrong');
+      });
+      card.classList.remove('answered-correct', 'answered-wrong');
+      card.classList.add(optIdx === q.ans ? 'answered-correct' : 'answered-wrong');
+      renderFeedback(qIdx, optIdx);
+    };
+
+    function renderFeedback(qIdx, selectedIdx) {
+      const q = window.QUIZ_DATA[qIdx];
+      const fb = document.getElementById('fb-' + qIdx);
+      if (!fb || !q) return;
+      const isCorrect = selectedIdx === q.ans;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      let html = `<div class="fb-status ${isCorrect ? 'ok' : 'no'}">
+        ${isCorrect ? '✅ ถูกต้อง! / Correct!' : `❌ ยังไม่ถูก (คุณเลือก ${letters[selectedIdx]}) — คำตอบที่ถูกคือข้อ ${letters[q.ans]}`}
+      </div>`;
+
+      if (expMode === 'simple') {
+        html += `<div>
+          <div class="th-text"><strong>เฉลยสั้น:</strong> ข้อ <strong>${letters[q.ans]}</strong> — ${q.short_th}</div>
+          <div class="en-text"><strong>Quick Answer:</strong> Option <strong>${letters[q.ans]}</strong> — ${q.short_en}</div>
+        </div>`;
+      } else {
+        html += `<div>
+          <div class="th-text"><strong>💡 ทำไมข้อ ${letters[q.ans]} จึงถูก:</strong> ${q.why_th}</div>
+          <div class="en-text"><strong>💡 Why ${letters[q.ans]} is correct:</strong> ${q.why_en}</div>
+        </div>`;
+        html += `<div class="wrong-breakdown">
+          <div class="th-text"><strong>🔍 วิเคราะห์ตัวเลือกที่ผิด (ทำไมข้ออื่นถึงไม่ใช่):</strong></div>
+          <div class="en-text"><strong>🔍 Why the other options are incorrect:</strong></div>
+          <ul>`;
+        q.opts.forEach((opt, i) => {
+          if (i !== q.ans) {
+            const reasonTh = (q.wrong_th && q.wrong_th[i]) || 'ไม่ตรงกับหลักการหรือเงื่อนไขของโจทย์ข้อนี้';
+            const reasonEn = (q.wrong_en && q.wrong_en[i]) || 'Does not match the principle or condition in this question.';
+            html += `<li>
+              <strong>ข้อ ${letters[i]}:</strong>
+              <span class="th-text">${reasonTh}</span>
+              <span class="en-text">${reasonEn}</span>
+            </li>`;
+          }
+        });
+        html += `</ul></div>`;
+      }
+
+      fb.innerHTML = html;
+      fb.classList.add('show');
+    }
+
+    window.renderQuiz = function() {
+      const container = document.getElementById('quizContainer');
+      if (!container || !window.QUIZ_DATA) return;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const saved = getSavedAnswers();
+
+      document.querySelectorAll('[data-exp-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.expBtn === expMode);
+      });
+
+      container.innerHTML = window.QUIZ_DATA.map((q, idx) => {
+        const userAns = saved[idx];
+        const hasAns = userAns !== undefined;
+        const cardClass = hasAns ? (userAns === q.ans ? 'answered-correct' : 'answered-wrong') : '';
+        return `<div class="q-card ${cardClass}" id="q-card-${idx}">
+          <div class="q-title">
+            <span class="q-num">ข้อ ${idx + 1}</span>
+            <span class="th-text">${q.q_th}</span>
+            <div class="en-text">${q.q_en}</div>
+          </div>
+          <div class="options-list">
+            ${q.opts.map((o, oIdx) => {
+              let cls = 'opt-btn';
+              if (hasAns) {
+                if (oIdx === q.ans) cls += ' correct';
+                else if (oIdx === userAns) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" onclick="selectOption(${idx}, ${oIdx})">
+                <span class="opt-letter">${letters[oIdx]}</span>
+                <span>
+                  <span class="th-text">${o.th}</span>
+                  <div class="en-text">${o.en}</div>
+                </span>
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="feedback-box" id="fb-${idx}"></div>
+        </div>`;
+      }).join('');
+
+      Object.keys(saved).forEach(k => {
+        renderFeedback(parseInt(k, 10), saved[k]);
+      });
+      updateScoreBoard();
+    };
+
+    if (window.QUIZ_DATA) {
+      window.renderQuiz();
+    }
+
+    if (chapterId === 'hub') {
+      try {
+        const hubProg = JSON.parse(getStore('pricing_hub_progress') || '{}');
+        Object.keys(hubProg).forEach(ch => {
+          const el = document.getElementById('prog-' + ch);
+          if (el) {
+            const p = hubProg[ch];
+            el.textContent = `ทำแล้ว ${p.answered}/${p.total} ข้อ (ถูก ${p.correct})`;
+          }
+        });
+      } catch(e) {}
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
 </body>
 </html>

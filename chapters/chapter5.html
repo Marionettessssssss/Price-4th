@@ -7,6 +7,456 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css" />
+  <style>/* Modern Bilingual Pricing Study Portal CSS */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --accent: #0ea5e9;
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --warning: #f59e0b;
+  --warning-bg: #fffbeb;
+  --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.15);
+  --accent: #38bdf8;
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-family: 'Inter', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding-bottom: 100px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Top Header */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.brand-badge {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-hover); color: #fff; }
+.btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Sticky Floating Chapter Selector Bar */
+.floating-nav-wrap {
+  position: sticky;
+  top: 12px;
+  z-index: 999;
+  padding: 0 16px;
+  margin-top: 14px;
+}
+.floating-nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+[data-theme="dark"] .floating-nav {
+  background: rgba(30, 41, 59, 0.88);
+}
+.nav-pill {
+  padding: 7px 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.18s;
+  border: 1px solid transparent;
+}
+.nav-pill:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.nav-pill.current {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Main Container */
+.container {
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 0 18px;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 32px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+.hero h1 { font-size: 1.85rem; line-height: 1.3; margin-bottom: 8px; }
+.hero p { opacity: 0.92; font-size: 1rem; max-width: 820px; }
+
+/* Bilingual Display Modes */
+body.lang-th .en-text { display: none !important; }
+body.lang-en .th-text { display: none !important; }
+.en-text { color: var(--text-muted); font-size: 0.94em; margin-top: 4px; }
+body.lang-en .en-text { color: var(--text); font-size: 1em; margin-top: 0; }
+
+/* Cards & Sections */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--primary-soft);
+  padding-bottom: 10px;
+}
+.card h3 {
+  font-size: 1.12rem;
+  margin: 18px 0 8px;
+  color: var(--text);
+}
+.callout {
+  background: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+  padding: 14px 18px;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+.callout-warn {
+  background: var(--warning-bg);
+  border-left: 4px solid var(--warning);
+  padding: 14px 18px;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+.formula-box {
+  background: var(--surface-alt);
+  border: 1px dashed var(--primary);
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.93rem;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-alt); font-weight: 700; color: var(--text); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--primary-soft); }
+
+/* Glossary Grid */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.vocab-term { font-weight: 800; color: var(--primary); font-size: 1rem; margin-bottom: 4px; }
+.vocab-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  margin-bottom: 6px;
+}
+
+/* Quiz Engine */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: var(--surface-alt);
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+}
+.mode-btn {
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+.q-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+.q-card.answered-correct { border-color: var(--success); }
+.q-card.answered-wrong { border-color: var(--danger); }
+.q-title { font-weight: 700; font-size: 1.03rem; margin-bottom: 12px; }
+.q-num {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 7px;
+  margin-right: 8px;
+  font-size: 0.88rem;
+}
+.options-list { display: flex; flex-direction: column; gap: 9px; }
+.opt-btn {
+  text-align: left;
+  padding: 11px 15px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.94rem;
+  transition: all 0.15s;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.opt-letter {
+  font-weight: 800;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+}
+.opt-btn.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+.opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+.opt-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+.opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+.feedback-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: none;
+}
+.feedback-box.show { display: block; }
+.fb-status { font-weight: 800; margin-bottom: 6px; font-size: 0.96rem; }
+.fb-status.ok { color: var(--success); }
+.fb-status.no { color: var(--danger); }
+.wrong-breakdown {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.9rem;
+}
+.wrong-breakdown li { margin-left: 18px; margin-bottom: 5px; }
+
+/* Hub Cards */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hub-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
+.hub-ch-num { font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+.hub-card h3 { font-size: 1.15rem; margin: 6px 0 8px; }
+.hub-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--text-muted); }
+
+/* Quick Jump Dock */
+.quick-dock {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 998;
+  display: flex;
+  gap: 8px;
+}
+.dock-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dock-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+ul.clean-list { margin-left: 20px; margin-top: 6px; }
+ul.clean-list li { margin-bottom: 6px; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.4rem; }
+  .card { padding: 18px; }
+}
+</style>
 </head>
 <body data-chapter="ch5" id="top">
   <header class="topbar">
@@ -143,10 +593,10 @@
 
     
     <section class="card" id="quiz-section">
-      <h2>📝 แบบฝึกหัดทบทวน 50 ข้อ (5 ตัวเลือก) / 50-Question Multiple Choice Practice</h2>
+      <h2>📝 แบบฝึกหัดทบทวน 30 ข้อ (5 ตัวเลือก) / 30-Question Multiple Choice Practice</h2>
       <div class="quiz-header">
         <div>
-          <div id="scoreDisplay" style="font-size:0.95rem;">ทำแล้ว <strong>0/50</strong> ข้อ</div>
+          <div id="scoreDisplay" style="font-size:0.95rem;">ทำแล้ว <strong>0/30</strong> ข้อ</div>
           <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">เลือกโหมดการแสดงเฉลยได้ตลอดเวลา (ระบบบันทึกความคืบหน้าอัตโนมัติ)</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -157,9 +607,1238 @@
           <button type="button" class="btn" onclick="resetQuiz()">🔄 ล้างคำตอบ / Reset</button>
         </div>
       </div>
-      <div id="quizContainer"></div>
+      <div id="quizContainer"><div class="q-card" id="q-card-0">
+          <div class="q-title">
+            <span class="q-num">ข้อ 1</span>
+            <span class="th-text">หัวใจสำคัญของ Competition-Based Pricing ตามบทที่ 5 คือข้อใด?</span>
+            <div class="en-text">What is the core principle of Competition-Based Pricing in Chapter 5?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(0, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">การเปรียบเทียบระดับราคาควบคู่กับคุณประโยชน์ที่ลูกค้าได้รับจากแบรนด์เราเทียบกับคู่แข่ง</span>
+                <div class="en-text">Comparing price levels alongside the benefits delivered to customers relative to competitors</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">การคำนวณเฉพาะต้นทุนวัตถุดิบทางตรงของบริษัทตนเองเท่านั้น</span>
+                <div class="en-text">Calculating only one's own direct raw material costs</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">การผูกขาดตลาดโดยห้ามคู่แข่งรายใหม่เข้ามาจำหน่ายสินค้า</span>
+                <div class="en-text">Monopolizing the market by banning new entrants</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">การตั้งราคาให้ถูกกว่าคู่แข่งรายใหญ่ที่สุด 15% เสมอในทุกตลาด</span>
+                <div class="en-text">Always pricing 15% below the largest competitor in every market</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">การตั้งราคาให้เท่ากับคู่แข่งทุกบาททุกสตางค์โดยไม่ต้องสำรวจลูกค้า</span>
+                <div class="en-text">Setting prices identical to competitors without customer research</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-0"></div>
+        </div>
+<div class="q-card" id="q-card-1">
+          <div class="q-title">
+            <span class="q-num">ข้อ 2</span>
+            <span class="th-text">จากกรณีศึกษาผู้ผลิตเหล็กในสหรัฐฯ ที่เสียลูกค้าในแคนาดาให้คู่แข่งจากเอเชียซึ่งขายถูกกว่า 15% เหตุใดการลดราคาสู้จึงล้มเหลว และบริษัทแก้ไขอย่างไร?</span>
+            <div class="en-text">In the U.S. steel manufacturer case study (Asian rival 15% cheaper), why did price-matching fail and how did the U.S. firm recover?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(1, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">บริษัทลดราคาลงอีก 50% จนคู่แข่งเอเชียล้มละลาย</span>
+                <div class="en-text">The firm cut prices by another 50% until the Asian rival went bankrupt</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">บริษัทร้องเรียนรัฐบาลให้ห้ามนำเข้าเหล็กจากเอเชีย 100%</span>
+                <div class="en-text">The firm lobbied for a 100% import ban</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">บริษัทปิดโรงงานในสหรัฐฯ แล้วย้ายไปตั้งในแคนาดาทั้งหมด</span>
+                <div class="en-text">The firm closed all U.S. plants and moved to Canada</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">คู่แข่งต้นทุนต่ำกว่ามากจึงลดราคาสู้ไม่ไหว บริษัทจึงปรับขึ้นราคาและชูจุดแข็งเรื่องการสั่งซื้อล็อตเล็กได้กับบริการเทคนิคที่รวดเร็ว</span>
+                <div class="en-text">The rival had far lower production costs, so the U.S. firm raised prices back up and emphasized small-batch ordering and fast technical support</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">บริษัทเปลี่ยนไปขายน้ำแร่แทนการผลิตเหล็ก</span>
+                <div class="en-text">The firm switched to selling mineral water</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-1"></div>
+        </div>
+<div class="q-card" id="q-card-2">
+          <div class="q-title">
+            <span class="q-num">ข้อ 3</span>
+            <span class="th-text">ใครคือผู้เสนอแนวคิด 'Price/Benefit Analysis' ในปี 1970 ซึ่งเป็นรากฐานของ Value Mapping และ Value Equivalence Line?</span>
+            <div class="en-text">Who introduced 'Price/Benefit Analysis' in 1970, laying the foundation for Value Mapping and the Value Equivalence Line?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(2, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Clive Granger</span>
+                <div class="en-text">Clive Granger</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Andreas Hinterhuber</span>
+                <div class="en-text">Andreas Hinterhuber</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Aswath Damodaran</span>
+                <div class="en-text">Aswath Damodaran</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Dan Nimer</span>
+                <div class="en-text">Dan Nimer</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Peter van Westendorp</span>
+                <div class="en-text">Peter van Westendorp</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-2"></div>
+        </div>
+<div class="q-card" id="q-card-3">
+          <div class="q-title">
+            <span class="q-num">ข้อ 4</span>
+            <span class="th-text">จากตาราง 5.1 (เครื่องจักรบริษัท Coco) หาก Coco มีคะแนนรวม 44,200 คะแนน และ Competitor 1 มีคะแนนรวม 41,400 คะแนน โดย Competitor 1 ตั้งราคา 1,100,000 บาท ราคาสูงสุดที่ Coco ตั้งได้โดยลูกค้ายังรู้สึกคุ้มค่าเท่าเทียมคือเท่าใด?</span>
+            <div class="en-text">In Table 5.1, Coco scores 44,200 vs. Competitor 1's 41,400. If Competitor 1 prices its machine at 1,100,000 Baht, what is the maximum price Coco can charge for equivalent perceived value?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(3, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">1,177,000 บาท (สูงกว่าคู่แข่ง 7%)</span>
+                <div class="en-text">1,177,000 Baht (7% higher than Competitor 1)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">1,518,000 บาท (สูงกว่าคู่แข่ง 38%)</span>
+                <div class="en-text">1,518,000 Baht (38% higher than 1.1M)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">1,100,000 บาท (เท่ากับคู่แข่งพอดี)</span>
+                <div class="en-text">1,100,000 Baht (exact match)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">1,030,000 บาท (ต่ำกว่าคู่แข่ง 7%)</span>
+                <div class="en-text">1,030,000 Baht (7% lower)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">1,380,000 บาท (สูงกว่าคู่แข่ง 38%)</span>
+                <div class="en-text">1,380,000 Baht (38% higher)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-3"></div>
+        </div>
+<div class="q-card" id="q-card-4">
+          <div class="q-title">
+            <span class="q-num">ข้อ 5</span>
+            <span class="th-text">จากตาราง 5.1 หากบริษัท Coco ต้องการปรับปรุงจุดอ่อนของตนเองเพื่อเพิ่มคุณค่าในสายตาลูกค้า ควรเลือกพัฒนาปัจจัยใดก่อนระหว่าง Shipping และ Packaging เพราะเหตุใด?</span>
+            <div class="en-text">In Table 5.1, should Coco prioritize improving Shipping or Packaging first, and why?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(4, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ควรปรับปรุง Shipping ก่อน เพราะลูกค้าให้คะแนนความสำคัญ (Importance Weight) แก่ Shipping สูงถึง 80 คะแนน ขณะที่ Packaging ได้ 50 คะแนน</span>
+                <div class="en-text">Prioritize Shipping first because customers assign it a higher importance weight (80) than Packaging (50)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ควรลดคุณภาพเครื่องจักรลงเพื่อนำเงินมาทำกล่องบรรจุภัณฑ์</span>
+                <div class="en-text">Lower machine quality to fund better packaging</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่ต้องปรับปรุงทั้งคู่ เพราะ Coco ชนะคู่แข่งทุกด้านอยู่แล้ว</span>
+                <div class="en-text">Improve neither because Coco already leads in every single factor</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ควรปรับปรุง Packaging ก่อน เพราะ Coco ได้คะแนน Packaging ต่ำที่สุดที่ 80 คะแนน</span>
+                <div class="en-text">Prioritize Packaging first because Coco scored lowest on it (80)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ควรปรับปรุง Shipping และ Packaging พร้อมกันโดยไม่สนใจต้นทุน</span>
+                <div class="en-text">Improve both simultaneously regardless of cost</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-4"></div>
+        </div>
+<div class="q-card" id="q-card-5">
+          <div class="q-title">
+            <span class="q-num">ข้อ 6</span>
+            <span class="th-text">ในกรณีศึกษาน้ำแร่ Evian (Step 2) เหตุใดผู้เขียนจึงต้องแปลงราคาน้ำแร่ทุกยี่ห้อให้เป็นขนาด '750 มิลลิลิตร' ก่อนนำไปวิเคราะห์?</span>
+            <div class="en-text">In the Evian mineral water case (Step 2), why did the author convert all brand prices to a standardized '750 ml' volume?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(5, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพราะแต่ละยี่ห้อจำหน่ายในขนาดบรรจุที่ต่างกัน (เช่น 500 ml, 750 ml, 800 ml, 1,000 ml) จึงต้องปรับฐานปริมาณให้เท่ากันเพื่อเปรียบเทียบราคาต่อหน่วยอย่างยุติธรรม</span>
+                <div class="en-text">Because brands sell in different bottle sizes (500, 750, 800, 1,000 ml), requiring a uniform unit base for fair price comparison</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะโปรแกรมคำนวณไม่รองรับตัวเลขที่เกิน 100 บาท</span>
+                <div class="en-text">Because calculation software rejects numbers over 100 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพราะลูกค้าดื่มน้ำได้ครั้งละ 750 มิลลิลิตรพอดี</span>
+                <div class="en-text">Because consumers always drink exactly 750 ml</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพื่อทำให้ราคาน้ำแร่ Fiji ดูแพงกว่า Voss</span>
+                <div class="en-text">To make Fiji appear more expensive than Voss</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพราะกฎหมายบังคับให้น้ำแร่ทุกขวดในไทยมีขนาด 750 มิลลิลิตรเท่านั้น</span>
+                <div class="en-text">Because laws mandate 750 ml bottles for all mineral water</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-5"></div>
+        </div>
+<div class="q-card" id="q-card-6">
+          <div class="q-title">
+            <span class="q-num">ข้อ 7</span>
+            <span class="th-text">น้ำแร่ Fiji ขนาด 500 มิลลิลิตร ราคา 41 บาท เมื่อคำนวณปรับเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะมีราคาเท่ากับข้อใด?</span>
+            <div class="en-text">Fiji mineral water (500 ml) sells for 41 Baht. What is its standardized price per 750 ml?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(6, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">27.33 บาท</span>
+                <div class="en-text">27.33 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">61.50 บาท</span>
+                <div class="en-text">61.50 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">41.00 บาท</span>
+                <div class="en-text">41.00 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">82.00 บาท</span>
+                <div class="en-text">82.00 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">54.67 บาท</span>
+                <div class="en-text">54.67 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-6"></div>
+        </div>
+<div class="q-card" id="q-card-7">
+          <div class="q-title">
+            <span class="q-num">ข้อ 8</span>
+            <span class="th-text">จากตาราง 5.4 (ผลการวิเคราะห์ราคาน้ำแร่ Evian ที่ขาย 96 บาท/750 ml) ข้อใดสรุปผลการเปรียบเทียบกับคู่แข่งได้ถูกต้องที่สุด?</span>
+            <div class="en-text">Based on Table 5.4 (Evian priced at 96 Baht/750 ml), which conclusion about Evian's price-to-benefit positioning is correct?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(7, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Evian ควรขึ้นราคาเป็น 200 บาททันทีโดยไม่ต้องทำอะไรเพิ่ม</span>
+                <div class="en-text">Evian should immediately raise its price to 200 Baht without changes</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Evian ตั้งราคาถูกเกินไปเมื่อเทียบกับทุกแบรนด์ในตลาด รวมถึง Fiji และ San Pellegrino</span>
+                <div class="en-text">Evian is underpriced relative to all brands, including Fiji and San Pellegrino</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Voss มีราคาสูงสุดที่ Evian ควรตั้งไม่เกิน 96 บาทพอดี</span>
+                <div class="en-text">Voss implies Evian should charge no more than 96 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Evian และ Ogeu มีคะแนนคุณประโยชน์เท่ากันพอดีที่ 1.00 : 1</span>
+                <div class="en-text">Evian and Ogeu have an exact 1.00:1 benefit ratio</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Evian ตั้งราคา 96 บาท แพงเกินคุณค่าที่ลูกค้ารับรู้เมื่อเทียบกับคู่แข่งทุกแบรนด์ ยกเว้น Voss ที่ Evian ยังดูคุ้มค่ากว่า</span>
+                <div class="en-text">At 96 Baht, Evian is overpriced relative to perceived benefits against every rival except Voss, where Evian offers better value</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-7"></div>
+        </div>
+<div class="q-card" id="q-card-8">
+          <div class="q-title">
+            <span class="q-num">ข้อ 9</span>
+            <span class="th-text">หากผู้บริหารน้ำแร่ Evian ต้องการ 'รักษาภาพลักษณ์แบรนด์หรูหราและไม่ต้องการลดราคา' จาก 96 บาท ควรใช้แนวทางใดตามคำแนะนำในบทที่ 5?</span>
+            <div class="en-text">If Evian's managers want to 'maintain a luxury brand image without cutting the 96 Baht price', what strategy does Chapter 5 recommend?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(8, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ลดขนาดขวดจาก 750 ml เหลือ 300 ml แต่ขายราคา 96 บาทเท่าเดิมเงียบ ๆ</span>
+                <div class="en-text">Secretly shrink bottle size from 750 ml to 300 ml at 96 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เร่งสื่อสารสร้างการรับรู้ในจุดที่คะแนนยังต่ำ เช่น มาตรฐานการผลิต การรับรองจากองค์กร และเอกลักษณ์ของรสชาติ เพื่อให้ลูกค้าเห็นคุณค่าคุ้มราคา</span>
+                <div class="en-text">Increase consumer awareness of low-scoring areas—standardized production, reputable certifications, and taste uniqueness—to elevate perceived value</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">บังคับให้ซูเปอร์มาร์เก็ตถอดสินค้าคู่แข่งออกจากชั้นวาง</span>
+                <div class="en-text">Force supermarkets to remove all rival brands</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เลิกทำการตลาดทั้งหมดเพื่อประหยัดงบประมาณ</span>
+                <div class="en-text">Stop all marketing to cut costs</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ลดราคาลงมาเหลือ 60 บาทเพื่อแข่งกับ Fiji</span>
+                <div class="en-text">Slash price to 60 Baht to undercut Fiji</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-8"></div>
+        </div>
+<div class="q-card" id="q-card-9">
+          <div class="q-title">
+            <span class="q-num">ข้อ 10</span>
+            <span class="th-text">ข้อสรุปสำคัญท้ายบทที่ 5 แสดงให้เห็นความเชื่อมโยงระหว่างวิธีการตั้งราคาทั้ง 3 ฐาน (Cost, Competition, Customer Value) อย่างไร?</span>
+            <div class="en-text">How does Chapter 5's conclusion describe the relationship among the three pricing foundations (Cost, Competition, Customer Value)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(9, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Markup Pricing และ Target Return Pricing เป็นวิธีที่อยู่ในกลุ่ม Customer Value-Based Pricing</span>
+                <div class="en-text">Markup and Target Return Pricing belong to Customer Value-Based Pricing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ในโลกธุรกิจจริง มีเพียงวิธีเดียวเท่านั้นที่ใช้ได้ผลคือการตั้งราคาตามคู่แข่ง</span>
+                <div class="en-text">In real business, only competition-based pricing works</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ทั้งสามวิธีไม่ได้แยกขาดจากกันอย่างสิ้นเชิง แต่ละวิธีต่างนำผลลัพธ์จากฐานอื่นมาประกอบการตัดสินใจเสมอ ชื่อเรียกเพียงสะท้อนจุดเน้นหลักเท่านั้น</span>
+                <div class="en-text">The three methods are not completely separate; each incorporates insights from the other bases, with the label reflecting only the primary focus</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ทั้งสามวิธีห้ามนำมาใช้ร่วมกันโดยเด็ดขาดเพราะจะทำให้สมการขัดแย้งกัน</span>
+                <div class="en-text">The three methods must never be combined because they contradict each other</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Competition-Based Pricing ไม่ต้องสนใจต้นทุนการผลิตของตนเองเลยแม้แต่น้อย</span>
+                <div class="en-text">Competition-Based Pricing completely ignores a firm's own production costs</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-9"></div>
+        </div>
+<div class="q-card" id="q-card-10">
+          <div class="q-title">
+            <span class="q-num">ข้อ 11</span>
+            <span class="th-text">หากแบรนด์ A ได้คะแนนรวมถ่วงน้ำหนัก 50,000 คะแนน และคู่แข่ง B ได้ 40,000 คะแนน อัตราส่วนคุณประโยชน์ (Benefit Ratio) ของ A เทียบ B คือเท่าใด?</span>
+            <div class="en-text">If Brand A scores 50,000 and Rival B scores 40,000, what is A's Benefit Ratio relative to B?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(10, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">1.00 : 1 (ราคาเท่ากัน)</span>
+                <div class="en-text">1.00 : 1 (equal price)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">0.80 : 1 (ต้องตั้งราคาต่ำกว่า 20%)</span>
+                <div class="en-text">0.80 : 1 (20% lower)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">2.00 : 1 (สูงกว่า 100%)</span>
+                <div class="en-text">2.00 : 1 (100% higher)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">1.25 : 1 (ตั้งราคาสูงกว่าได้ 25%)</span>
+                <div class="en-text">1.25 : 1 (up to 25% higher price)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">1.10 : 1 (สูงกว่า 10%)</span>
+                <div class="en-text">1.10 : 1 (10% higher)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-10"></div>
+        </div>
+<div class="q-card" id="q-card-11">
+          <div class="q-title">
+            <span class="q-num">ข้อ 12</span>
+            <span class="th-text">จากข้อที่แล้ว (Benefit Ratio = 1.25 : 1) หากคู่แข่ง B ขายสินค้า 800 บาท ราคาสูงสุดที่แบรนด์ A ตั้งได้โดยลูกค้ายังรู้สึกคุ้มค่าสมดุลคือเท่าใด?</span>
+            <div class="en-text">From the previous question (Benefit Ratio = 1.25:1), if Rival B charges 800 Baht, what is Brand A's maximum balanced price?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(11, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">825 บาท</span>
+                <div class="en-text">825 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">900 บาท</span>
+                <div class="en-text">900 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">640 บาท</span>
+                <div class="en-text">640 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">1,250 บาท</span>
+                <div class="en-text">1,250 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">1,000 บาท</span>
+                <div class="en-text">1,000 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-11"></div>
+        </div>
+<div class="q-card" id="q-card-12">
+          <div class="q-title">
+            <span class="q-num">ข้อ 13</span>
+            <span class="th-text">จากข้อที่แล้ว หากแบรนด์ A ตั้งราคาจริงเพียง 900 บาท (ต่ำกว่าเพดาน 1,000 บาท) ลูกค้าจะรู้สึกอย่างไรเมื่อเทียบกับคู่แข่ง B?</span>
+            <div class="en-text">In that scenario, if Brand A prices at 900 Baht (below the 1,000 Baht ceiling), how will customers perceive it vs. Rival B?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(12, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ลูกค้ารู้สึกว่าแบรนด์ A แพงเกินจริง</span>
+                <div class="en-text">Customers feel Brand A is overpriced</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ลูกค้ารู้สึกว่าสินค้าคุณภาพต่ำ</span>
+                <div class="en-text">Customers suspect poor quality</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ลูกค้าจะเลิกซื้อแบรนด์ A ทันที</span>
+                <div class="en-text">Customers immediately abandon Brand A</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ลูกค้ารู้สึกว่าได้รับความคุ้มค่ามากกว่าคู่แข่ง B (ได้ประโยชน์สูงกว่าสัดส่วนราคาที่จ่ายเพิ่ม)</span>
+                <div class="en-text">Customers perceive superior value for money compared to Rival B</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-12"></div>
+        </div>
+<div class="q-card" id="q-card-13">
+          <div class="q-title">
+            <span class="q-num">ข้อ 14</span>
+            <span class="th-text">ในตาราง 5.1 ของบริษัท Coco ปัจจัยใดได้รับคะแนนความสำคัญ (Importance Score) สูงที่สุดจากลูกค้า (100 คะแนน)?</span>
+            <div class="en-text">In Table 5.1 (Coco Company), which factor received the highest importance score (100 points)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(13, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">การให้คำปรึกษา (Advice Providing)</span>
+                <div class="en-text">Advice Providing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">การสนับสนุนทางเทคนิค (Technical Support)</span>
+                <div class="en-text">Technical Support</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">คุณภาพ (Quality)</span>
+                <div class="en-text">Quality</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">บรรจุภัณฑ์ (Packaging)</span>
+                <div class="en-text">Packaging</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">การจัดส่ง (Shipping)</span>
+                <div class="en-text">Shipping</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-13"></div>
+        </div>
+<div class="q-card" id="q-card-14">
+          <div class="q-title">
+            <span class="q-num">ข้อ 15</span>
+            <span class="th-text">ในตาราง 5.1 ของบริษัท Coco ปัจจัยใดได้รับคะแนนความสำคัญน้อยที่สุด (50 คะแนน)?</span>
+            <div class="en-text">In Table 5.1 (Coco Company), which factor received the lowest importance score (50 points)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(14, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">การให้คำปรึกษา (Advice Providing)</span>
+                <div class="en-text">Advice Providing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">การปฏิบัติตามสัญญา (Contract Compliance)</span>
+                <div class="en-text">Contract Compliance</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">บรรจุภัณฑ์ (Packaging)</span>
+                <div class="en-text">Packaging</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">คุณภาพ (Quality)</span>
+                <div class="en-text">Quality</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">การจัดส่ง (Shipping)</span>
+                <div class="en-text">Shipping</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-14"></div>
+        </div>
+<div class="q-card" id="q-card-15">
+          <div class="q-title">
+            <span class="q-num">ข้อ 16</span>
+            <span class="th-text">วิธีการคำนวณ 'Weighted Score' (คะแนนถ่วงน้ำหนัก) ของแต่ละปัจจัยในตาราง Price/Benefit Analysis คือข้อใด?</span>
+            <div class="en-text">How is the 'Weighted Score' for each factor calculated in a Price/Benefit Analysis table?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(15, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">นำคะแนนความสำคัญหารด้วยราคาคู่แข่ง</span>
+                <div class="en-text">Divide Importance Score by competitor price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">นำคะแนนแบรนด์บวกกับจำนวนคู่แข่ง</span>
+                <div class="en-text">Add brand score and number of rivals</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">นำคะแนนความสำคัญ (Importance Score) คูณกับคะแนนการรับรู้ของแบรนด์ในปัจจัยนั้น (Perceived Score)</span>
+                <div class="en-text">Multiply the factor's Importance Score by the brand's Perceived Score for that factor</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">นำราคาขายลบด้วยต้นทุนผันแปร</span>
+                <div class="en-text">Subtract variable cost from price</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-15"></div>
+        </div>
+<div class="q-card" id="q-card-16">
+          <div class="q-title">
+            <span class="q-num">ข้อ 17</span>
+            <span class="th-text">ในกรณีศึกษาน้ำแร่ (Step 1) ผู้เขียนแนะนำให้ใช้การวิจัยรูปแบบใดเพื่อค้นหาปัจจัยที่ผู้บริโภคใช้ตัดสินใจซื้อนอกจากราคา?</span>
+            <div class="en-text">In the mineral water case (Step 1), what type of research is recommended to identify non-price purchasing criteria?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(16, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">การสุ่มจับฉลากตัวเลข</span>
+                <div class="en-text">Random number lottery</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">การคำนวณภาษีมูลค่าเพิ่มย้อนหลัง</span>
+                <div class="en-text">Retroactive VAT calculations</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">การวิจัยเชิงคุณภาพ (Qualitative Research) เช่น สัมภาษณ์เชิงลึก Focus Group หรือวิเคราะห์รีวิวออนไลน์</span>
+                <div class="en-text">Qualitative research such as in-depth interviews, focus groups, or analyzing online reviews</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">การทดลองทางเคมีในห้องปฏิบัติการฟิสิกส์</span>
+                <div class="en-text">Physics lab experiments</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-16"></div>
+        </div>
+<div class="q-card" id="q-card-17">
+          <div class="q-title">
+            <span class="q-num">ข้อ 18</span>
+            <span class="th-text">น้ำแร่ Voss ขนาด 800 มิลลิลิตร ราคา 183 บาท เมื่อแปลงเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะได้ราคาประมาณเท่าใด?</span>
+            <div class="en-text">Voss mineral water (800 ml) sells for 183 Baht. What is its standardized price per 750 ml?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(17, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">195.20 บาท</span>
+                <div class="en-text">195.20 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">183.00 บาท</span>
+                <div class="en-text">183.00 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">171.56 บาท</span>
+                <div class="en-text">171.56 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">150.00 บาท</span>
+                <div class="en-text">150.00 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">91.50 บาท</span>
+                <div class="en-text">91.50 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-17"></div>
+        </div>
+<div class="q-card" id="q-card-18">
+          <div class="q-title">
+            <span class="q-num">ข้อ 19</span>
+            <span class="th-text">น้ำแร่ Solan de Cabras ขนาด 1,000 มิลลิลิตร ราคา 109 บาท เมื่อแปลงเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะได้ราคาประมาณเท่าใด?</span>
+            <div class="en-text">Solan de Cabras (1,000 ml) sells for 109 Baht. What is its standardized price per 750 ml?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(18, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">54.50 บาท</span>
+                <div class="en-text">54.50 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">81.75 บาท</span>
+                <div class="en-text">81.75 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">109.00 บาท</span>
+                <div class="en-text">109.00 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">75.00 บาท</span>
+                <div class="en-text">75.00 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">145.33 บาท</span>
+                <div class="en-text">145.33 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-18"></div>
+        </div>
+<div class="q-card" id="q-card-19">
+          <div class="q-title">
+            <span class="q-num">ข้อ 20</span>
+            <span class="th-text">น้ำแร่ San Pellegrino ขนาด 1,000 มิลลิลิตร ราคา 91 บาท เมื่อแปลงเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะได้ราคาประมาณเท่าใด?</span>
+            <div class="en-text">San Pellegrino (1,000 ml) sells for 91 Baht. What is its standardized price per 750 ml?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(19, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">45.50 บาท</span>
+                <div class="en-text">45.50 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">68.25 บาท</span>
+                <div class="en-text">68.25 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">75.00 บาท</span>
+                <div class="en-text">75.00 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">121.33 บาท</span>
+                <div class="en-text">121.33 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">91.00 บาท</span>
+                <div class="en-text">91.00 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-19"></div>
+        </div>
+<div class="q-card" id="q-card-20">
+          <div class="q-title">
+            <span class="q-num">ข้อ 21</span>
+            <span class="th-text">ในตาราง 5.3 ปัจจัยใดในการเลือกซื้อน้ำแร่ที่ผู้ตอบแบบสอบถามให้คะแนนความสำคัญ (Weighted Score) สูงที่สุด (95.2 คะแนน)?</span>
+            <div class="en-text">In Table 5.3, which mineral water criterion received the highest importance weight (95.2)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(20, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">แหล่งที่มาของน้ำ (Water Source)</span>
+                <div class="en-text">Water Source</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ชื่อเสียงแบรนด์ (Reputation)</span>
+                <div class="en-text">Reputation</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">รสชาติ (Taste)</span>
+                <div class="en-text">Taste</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">กระบวนการผลิต (Production)</span>
+                <div class="en-text">Production</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">การรับรอง (Endorsement)</span>
+                <div class="en-text">Endorsement</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-20"></div>
+        </div>
+<div class="q-card" id="q-card-21">
+          <div class="q-title">
+            <span class="q-num">ข้อ 22</span>
+            <span class="th-text">ในตาราง 5.3 น้ำแร่แบรนด์ใดมีคะแนนรวมถ่วงน้ำหนักสูงที่สุดเป็นอันดับ 1 (36,393.5 คะแนน)?</span>
+            <div class="en-text">In Table 5.3, which mineral water brand achieved the highest total weighted score (36,393.5)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(21, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Acqua Panna</span>
+                <div class="en-text">Acqua Panna</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Evian</span>
+                <div class="en-text">Evian</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Fiji</span>
+                <div class="en-text">Fiji</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Voss</span>
+                <div class="en-text">Voss</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Ogeu</span>
+                <div class="en-text">Ogeu</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-21"></div>
+        </div>
+<div class="q-card" id="q-card-22">
+          <div class="q-title">
+            <span class="q-num">ข้อ 23</span>
+            <span class="th-text">ในตาราง 5.3 น้ำแร่แบรนด์ใดมีคะแนนรวมถ่วงน้ำหนักต่ำที่สุด (29,962.0 คะแนน)?</span>
+            <div class="en-text">In Table 5.3, which mineral water brand had the lowest total weighted score (29,962.0)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(22, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Perrier</span>
+                <div class="en-text">Perrier</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Voss</span>
+                <div class="en-text">Voss</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Evian</span>
+                <div class="en-text">Evian</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Fiji</span>
+                <div class="en-text">Fiji</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Solan de Cabras</span>
+                <div class="en-text">Solan de Cabras</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-22"></div>
+        </div>
+<div class="q-card" id="q-card-23">
+          <div class="q-title">
+            <span class="q-num">ข้อ 24</span>
+            <span class="th-text">หาก Evian มีต้นทุนการผลิตอยู่ที่ 80 บาทต่อขวด 750 ml แม้ผลวิเคราะห์ Price/Benefit จะชี้ว่าควรลดราคาเหลือ 70 บาทเพื่อสู้กับ San Pellegrino และ Fiji เหตุใด Evian จึงทำไม่ได้?</span>
+            <div class="en-text">If Evian's unit cost is 80 Baht/750 ml, why can't it drop its price to 70 Baht to match San Pellegrino and Fiji even if Price/Benefit suggests it?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(23, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะกฎหมายห้ามขายน้ำแร่ต่ำกว่า 90 บาท</span>
+                <div class="en-text">Because laws ban selling water under 90 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพราะ Voss จะฟ้องร้อง Evian</span>
+                <div class="en-text">Because Voss would sue Evian</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพราะราคา 70 บาทต่ำกว่าต้นทุนการผลิต 80 บาท (Floor Price) ซึ่งจะทำให้ธุรกิจขาดทุนทุกขวด</span>
+                <div class="en-text">Because 70 Baht is below the 80 Baht production cost (floor price), causing a loss on every bottle</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพราะลูกค้าไม่ชอบน้ำแร่ราคาถูก</span>
+                <div class="en-text">Because customers hate cheap water</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-23"></div>
+        </div>
+<div class="q-card" id="q-card-24">
+          <div class="q-title">
+            <span class="q-num">ข้อ 25</span>
+            <span class="th-text">แนวคิดใดต่อไปนี้ที่มีรากฐานพัฒนามาจาก Price/Benefit Analysis ของ Dan Nimer (1970)?</span>
+            <div class="en-text">Which of the following concepts evolved from Dan Nimer's (1970) Price/Benefit Analysis?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(24, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">FIFO และ LIFO</span>
+                <div class="en-text">FIFO and LIFO</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">สมการถดถอยพหุนามกำลังสาม</span>
+                <div class="en-text">Cubic polynomial regression</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Value Mapping, Perceived Value Pricing และ Value Equivalence Line</span>
+                <div class="en-text">Value Mapping, Perceived Value Pricing, and the Value Equivalence Line</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Activity-Based Costing (ABC) และ Markup on Cost</span>
+                <div class="en-text">Activity-Based Costing and Markup on Cost</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-24"></div>
+        </div>
+<div class="q-card" id="q-card-25">
+          <div class="q-title">
+            <span class="q-num">ข้อ 26</span>
+            <span class="th-text">จากตาราง 5.1 บริษัท Coco ได้คะแนนในปัจจัย Quality = 100 (น้ำหนัก 100) และ Advice providing = 100 (น้ำหนัก 80) คะแนนถ่วงน้ำหนักรวมสองปัจจัยนี้คือเท่าใด?</span>
+            <div class="en-text">In Table 5.1, Coco scores 100 on Quality (weight 100) and 100 on Advice Providing (weight 80). What is their combined weighted score?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(25, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">8,000 คะแนน</span>
+                <div class="en-text">8,000 points</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">180 คะแนน</span>
+                <div class="en-text">180 points</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">20,000 คะแนน</span>
+                <div class="en-text">20,000 points</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">18,000 คะแนน (10,000 + 8,000)</span>
+                <div class="en-text">18,000 points (10,000 + 8,000)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">10,000 คะแนน</span>
+                <div class="en-text">10,000 points</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-25"></div>
+        </div>
+<div class="q-card" id="q-card-26">
+          <div class="q-title">
+            <span class="q-num">ข้อ 27</span>
+            <span class="th-text">จากตาราง 5.1 Competitor 2 ได้คะแนน Quality = 70 (น้ำหนัก 100) และ Advice providing = 30 (น้ำหนัก 80) คะแนนถ่วงน้ำหนักของสองปัจจัยนี้คือเท่าใด?</span>
+            <div class="en-text">In Table 5.1, Competitor 2 scores 70 on Quality (weight 100) and 30 on Advice (weight 80). What are these two weighted scores?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(26, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">10,000 และ 8,000 คะแนน</span>
+                <div class="en-text">10,000 and 8,000 points</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">7,000 และ 2,400 คะแนน</span>
+                <div class="en-text">7,000 and 2,400 points</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">8,000 และ 7,200 คะแนน</span>
+                <div class="en-text">8,000 and 7,200 points</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">700 และ 300 คะแนน</span>
+                <div class="en-text">700 and 300 points</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">3,500 และ 1,200 คะแนน</span>
+                <div class="en-text">3,500 and 1,200 points</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-26"></div>
+        </div>
+<div class="q-card" id="q-card-27">
+          <div class="q-title">
+            <span class="q-num">ข้อ 28</span>
+            <span class="th-text">ในแบบสอบถามตาราง 5.2 ผู้เขียนออกแบบให้แถวที่ 1 ระบุเกณฑ์ แถวที่ 2 ถามระดับความสำคัญ และแถวที่ 3 เป็นต้นไปถามคะแนนของแต่ละแบรนด์ มีข้อดีอย่างไร?</span>
+            <div class="en-text">In Table 5.2, Row 1 lists criteria, Row 2 asks importance, and Rows 3+ rate each brand. What is the advantage of this layout?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(27, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ทำให้ไม่ต้องคำนวณค่าเฉลี่ย</span>
+                <div class="en-text">Eliminates the need for averages</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ช่วยลดจำนวนแบรนด์คู่แข่งให้เหลือศูนย์</span>
+                <div class="en-text">Reduces competitors to zero</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ป้องกันไม่ให้ผู้ตอบให้คะแนนเกิน 10</span>
+                <div class="en-text">Prevents ratings above 10</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ช่วยให้สามารถเก็บรวบรวมข้อมูลทั้งน้ำหนักความสำคัญและคะแนนการรับรู้ของทุกแบรนด์ได้ครบถ้วนในครั้งเดียว</span>
+                <div class="en-text">Allows collecting both importance weights and perceived scores across all brands simultaneously in a single survey</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-27"></div>
+        </div>
+<div class="q-card" id="q-card-28">
+          <div class="q-title">
+            <span class="q-num">ข้อ 29</span>
+            <span class="th-text">การกำหนดสเกลคะแนนสูงสุดในการประเมินความสำคัญและคะแนนแบรนด์ (Step 3) ผู้เขียนระบุว่าสามารถกำหนดอย่างไรได้บ้าง?</span>
+            <div class="en-text">Regarding the maximum rating scale in Step 3, what does the text state?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(28, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ห้ามใช้ตัวเลขทศนิยม</span>
+                <div class="en-text">Decimals are forbidden</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ต้องใช้สเกลติดลบเท่านั้น</span>
+                <div class="en-text">Must use negative scales</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">บังคับใช้เฉพาะสเกล 1–3 คะแนนเท่านั้น</span>
+                <div class="en-text">Strictly restricted to a 1–3 scale</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">สามารถกำหนดได้ตามความเหมาะสมและความง่ายในการตอบของกลุ่มตัวอย่าง เช่น เต็ม 100, เต็ม 10 หรือเต็ม 5 คะแนน</span>
+                <div class="en-text">Can be set as appropriate for respondent ease, such as 100-point, 10-point, or 5-point scales</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-28"></div>
+        </div>
+<div class="q-card" id="q-card-29">
+          <div class="q-title">
+            <span class="q-num">ข้อ 30</span>
+            <span class="th-text">หาก Evian ต้องการเพิ่มส่วนแบ่งตลาด (Market Share) โดยอิงจากผลตาราง 5.4 ผู้เขียนเสนอทางเลือกด้านราคาอย่างไร?</span>
+            <div class="en-text">If Evian wants to increase market share based on Table 5.4, what pricing options does the author suggest?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(29, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ขึ้นราคาเป็น 120 บาท</span>
+                <div class="en-text">Raise price to 120 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ขึ้นราคาเป็น 171.56 บาทเท่ากับ Voss</span>
+                <div class="en-text">Raise price to 171.56 Baht to match Voss</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">แจกฟรีทุกขวดตลอดปี</span>
+                <div class="en-text">Give away all bottles free</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ลดราคาลงมาที่ประมาณ 83 บาท (คุ้มค่าเทียบคู่แข่งส่วนใหญ่) หรือลดลงถึงประมาณ 70 บาท ขึ้นอยู่กับเป้าหมายส่วนแบ่งตลาด</span>
+                <div class="en-text">Lower price to around 83 Baht (competitive against most rivals) or down to ~70 Baht depending on target market share</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-29"></div>
+        </div></div>
     </section>
-    <script>window.QUIZ_DATA = [{"q_th": "หัวใจสำคัญของ Competition-Based Pricing ตามบทที่ 5 คือข้อใด?", "q_en": "What is the core principle of Competition-Based Pricing in Chapter 5?", "opts": [{"th": "การเปรียบเทียบระดับราคาควบคู่กับคุณประโยชน์ที่ลูกค้าได้รับจากแบรนด์เราเทียบกับคู่แข่ง", "en": "Comparing price levels alongside the benefits delivered to customers relative to competitors"}, {"th": "การคำนวณเฉพาะต้นทุนวัตถุดิบทางตรงของบริษัทตนเองเท่านั้น", "en": "Calculating only one's own direct raw material costs"}, {"th": "การผูกขาดตลาดโดยห้ามคู่แข่งรายใหม่เข้ามาจำหน่ายสินค้า", "en": "Monopolizing the market by banning new entrants"}, {"th": "การตั้งราคาให้ถูกกว่าคู่แข่งรายใหญ่ที่สุด 15% เสมอในทุกตลาด", "en": "Always pricing 15% below the largest competitor in every market"}, {"th": "การตั้งราคาให้เท่ากับคู่แข่งทุกบาททุกสตางค์โดยไม่ต้องสำรวจลูกค้า", "en": "Setting prices identical to competitors without customer research"}], "ans": 0, "short_th": "เปรียบเทียบ 'ราคา' กับ 'คุณประโยชน์ (Benefits)' ที่ส่งมอบเทียบกับคู่แข่ง", "short_en": "Compare price against delivered benefits relative to competitors.", "why_th": "Competition-Based Pricing ไม่ใช่การลดราคาตามคู่แข่งอย่างไร้ทิศทาง แต่คือการเทียบสัดส่วนราคาต่อคุณค่า (Price/Benefit) เพื่อให้ราคาสอดคล้องกับคุณค่าในสายตาลูกค้า", "why_en": "Competition-based pricing evaluates price alongside delivered benefits relative to rivals to ensure price aligns with customer-perceived value.", "wrong_th": {"1": "นั่นคือแนวคิด Cost-Based Pricing ไม่ใช่ Competition-Based Pricing", "2": "ไม่เกี่ยวข้องกับวิธีการวิเคราะห์ราคาเทียบคู่แข่ง", "3": "การตัดราคาแข่งโดยไม่ดูคุณค่าอาจนำไปสู่สงครามราคาที่ธุรกิจสู้ต้นทุนไม่ไหว", "4": "ต้องสำรวจปัจจัยที่ลูกค้าให้ความสำคัญและคะแนนรับรู้ของแต่ละแบรนด์"}, "wrong_en": {"1": "That describes Cost-Based Pricing.", "2": "Unrelated to competitive price/benefit analysis.", "3": "Blindly undercutting prices risks an unsustainable price war.", "4": "Customer importance weights and perceived brand scores are essential."}}, {"q_th": "จากกรณีศึกษาผู้ผลิตเหล็กในสหรัฐฯ ที่เสียลูกค้าในแคนาดาให้คู่แข่งจากเอเชียซึ่งขายถูกกว่า 15% เหตุใดการลดราคาสู้จึงล้มเหลว และบริษัทแก้ไขอย่างไร?", "q_en": "In the U.S. steel manufacturer case study (Asian rival 15% cheaper), why did price-matching fail and how did the U.S. firm recover?", "opts": [{"th": "บริษัทลดราคาลงอีก 50% จนคู่แข่งเอเชียล้มละลาย", "en": "The firm cut prices by another 50% until the Asian rival went bankrupt"}, {"th": "บริษัทร้องเรียนรัฐบาลให้ห้ามนำเข้าเหล็กจากเอเชีย 100%", "en": "The firm lobbied for a 100% import ban"}, {"th": "บริษัทปิดโรงงานในสหรัฐฯ แล้วย้ายไปตั้งในแคนาดาทั้งหมด", "en": "The firm closed all U.S. plants and moved to Canada"}, {"th": "คู่แข่งต้นทุนต่ำกว่ามากจึงลดราคาสู้ไม่ไหว บริษัทจึงปรับขึ้นราคาและชูจุดแข็งเรื่องการสั่งซื้อล็อตเล็กได้กับบริการเทคนิคที่รวดเร็ว", "en": "The rival had far lower production costs, so the U.S. firm raised prices back up and emphasized small-batch ordering and fast technical support"}, {"th": "บริษัทเปลี่ยนไปขายน้ำแร่แทนการผลิตเหล็ก", "en": "The firm switched to selling mineral water"}], "ans": 3, "short_th": "สู้สงครามราคาไม่ไหวจึงขึ้นราคากลับ แล้วสร้างความต่างด้วย Small-batch ordering และบริการเทคนิคที่รวดเร็ว", "short_en": "Price-matching failed; the firm raised prices and differentiated via small-batch orders and fast support.", "why_th": "ฝ่ายการตลาดพบว่าคู่แข่งเอเชียอยู่ไกลทำให้ลูกค้าต้องสั่งล็อตใหญ่ แบกสต็อกเอง และซัพพอร์ตช้า บริษัทสหรัฐฯ จึงขึ้นราคาและขายความยืดหยุ่นในการสั่งซื้อพร้อมบริการเทคนิคที่ฉับไว", "why_en": "Marketing discovered the distant rival forced bulky orders and had slow support; the U.S. firm raised prices and offered small-batch orders plus rapid technical support.", "wrong_th": {"0": "บริษัทสหรัฐฯ สู้สงครามราคาไม่ไหวเนื่องจากต้นทุนสูงกว่า", "1": "บริษัทแก้เกมด้วยกลยุทธ์คุณค่าและบริการ ไม่ใช่การแบนนำเข้า", "2": "ไม่มีการย้ายฐานการผลิตในกรณีศึกษา", "4": "ไม่เป็นความจริง"}, "wrong_en": {"0": "The U.S. firm could not sustain further price cuts.", "1": "They won customers back via superior service value, not a ban.", "2": "No plant relocation occurred in the case.", "4": "Incorrect."}}, {"q_th": "ใครคือผู้เสนอแนวคิด 'Price/Benefit Analysis' ในปี 1970 ซึ่งเป็นรากฐานของ Value Mapping และ Value Equivalence Line?", "q_en": "Who introduced 'Price/Benefit Analysis' in 1970, laying the foundation for Value Mapping and the Value Equivalence Line?", "opts": [{"th": "Clive Granger", "en": "Clive Granger"}, {"th": "Andreas Hinterhuber", "en": "Andreas Hinterhuber"}, {"th": "Aswath Damodaran", "en": "Aswath Damodaran"}, {"th": "Dan Nimer", "en": "Dan Nimer"}, {"th": "Peter van Westendorp", "en": "Peter van Westendorp"}], "ans": 3, "short_th": "Dan Nimer (1970)", "short_en": "Dan Nimer (1970)", "why_th": "Dan Nimer นักวิชาการด้านการตั้งราคายุคบุกเบิกได้เสนอแนวคิด Price/Benefit Analysis ในปี 1970 เพื่อเปรียบเทียบราคากับคุณประโยชน์ระหว่างแบรนด์", "why_en": "Pricing pioneer Dan Nimer proposed Price/Benefit Analysis in 1970 to compare prices paid against multi-factor benefits across brands.", "wrong_th": {"0": "Clive Granger เป็นผู้ร่วมพัฒนา Gabor-Granger Model (บทที่ 7)", "1": "Hinterhuber เป็นผู้วิจัยสัดส่วนการใช้วิธีตั้งราคา 44%/37%/17% ในบทที่ 3.1", "2": "Damodaran เป็นแหล่งข้อมูลอัตรากำไรอุตสาหกรรมในตาราง 3.6", "4": "Peter van Westendorp เป็นผู้พัฒนา Price Sensitivity Meter (บทที่ 8)"}, "wrong_en": {"0": "Clive Granger co-developed the Gabor-Granger Model (Ch.7).", "1": "Hinterhuber researched the 44%/37%/17% pricing method adoption rates.", "2": "Damodaran is the source of industry margin data in Table 3.6.", "4": "Peter van Westendorp developed the Price Sensitivity Meter (Ch.8)."}}, {"q_th": "จากตาราง 5.1 (เครื่องจักรบริษัท Coco) หาก Coco มีคะแนนรวม 44,200 คะแนน และ Competitor 1 มีคะแนนรวม 41,400 คะแนน โดย Competitor 1 ตั้งราคา 1,100,000 บาท ราคาสูงสุดที่ Coco ตั้งได้โดยลูกค้ายังรู้สึกคุ้มค่าเท่าเทียมคือเท่าใด?", "q_en": "In Table 5.1, Coco scores 44,200 vs. Competitor 1's 41,400. If Competitor 1 prices its machine at 1,100,000 Baht, what is the maximum price Coco can charge for equivalent perceived value?", "opts": [{"th": "1,177,000 บาท (สูงกว่าคู่แข่ง 7%)", "en": "1,177,000 Baht (7% higher than Competitor 1)"}, {"th": "1,518,000 บาท (สูงกว่าคู่แข่ง 38%)", "en": "1,518,000 Baht (38% higher than 1.1M)"}, {"th": "1,100,000 บาท (เท่ากับคู่แข่งพอดี)", "en": "1,100,000 Baht (exact match)"}, {"th": "1,030,000 บาท (ต่ำกว่าคู่แข่ง 7%)", "en": "1,030,000 Baht (7% lower)"}, {"th": "1,380,000 บาท (สูงกว่าคู่แข่ง 38%)", "en": "1,380,000 Baht (38% higher)"}], "ans": 0, "short_th": "44,200 ÷ 41,400 ≈ 1.07 → 1,100,000 × 1.07 = 1,177,000 บาท", "short_en": "44,200 ÷ 41,400 ≈ 1.07 → 1,100,000 × 1.07 = 1,177,000 Baht.", "why_th": "อัตราส่วนคุณประโยชน์ Coco ต่อ Competitor 1 = 44,200 / 41,400 = 1.07 (สูงกว่า 7%) เมื่อคูณราคา 1,100,000 บาท จะได้ 1,177,000 บาท", "why_en": "Benefit ratio = 44,200 / 41,400 = 1.07 (+7%). Multiplying 1,100,000 × 1.07 yields 1,177,000 Baht.", "wrong_th": {"1": "นำอัตราส่วนของ Competitor 2 (1.38) มาคูณราคาของ Competitor 1 ผิดคู่", "2": "หากตั้งเท่ากัน ลูกค้าจะรู้สึกคุ้มค่ามากเป็นพิเศษ แต่ราคาสูงสุดที่สมดุลคือ 1,177,000 บาท", "3": "Coco มีคะแนนคุณประโยชน์สูงกว่า จึงตั้งราคาสูงกว่าได้ ไม่ใช่ต่ำกว่า", "4": "1,380,000 บาท เป็นราคาเทียบกับ Competitor 2 (ที่ขาย 1,000,000 บาท และได้ 32,000 คะแนน)"}, "wrong_en": {"1": "Applies Competitor 2's 1.38 ratio to Competitor 1's price.", "2": "Matching 1,100,000 Baht gives extra surplus, but the maximum balanced price is 1,177,000 Baht.", "3": "Coco has higher benefit scores, justifying a price premium, not a discount.", "4": "1,380,000 Baht is relative to Competitor 2 (1,000,000 Baht, 32,000 score)."}}, {"q_th": "จากตาราง 5.1 หากบริษัท Coco ต้องการปรับปรุงจุดอ่อนของตนเองเพื่อเพิ่มคุณค่าในสายตาลูกค้า ควรเลือกพัฒนาปัจจัยใดก่อนระหว่าง Shipping และ Packaging เพราะเหตุใด?", "q_en": "In Table 5.1, should Coco prioritize improving Shipping or Packaging first, and why?", "opts": [{"th": "ควรปรับปรุง Shipping ก่อน เพราะลูกค้าให้คะแนนความสำคัญ (Importance Weight) แก่ Shipping สูงถึง 80 คะแนน ขณะที่ Packaging ได้ 50 คะแนน", "en": "Prioritize Shipping first because customers assign it a higher importance weight (80) than Packaging (50)"}, {"th": "ควรลดคุณภาพเครื่องจักรลงเพื่อนำเงินมาทำกล่องบรรจุภัณฑ์", "en": "Lower machine quality to fund better packaging"}, {"th": "ไม่ต้องปรับปรุงทั้งคู่ เพราะ Coco ชนะคู่แข่งทุกด้านอยู่แล้ว", "en": "Improve neither because Coco already leads in every single factor"}, {"th": "ควรปรับปรุง Packaging ก่อน เพราะ Coco ได้คะแนน Packaging ต่ำที่สุดที่ 80 คะแนน", "en": "Prioritize Packaging first because Coco scored lowest on it (80)"}, {"th": "ควรปรับปรุง Shipping และ Packaging พร้อมกันโดยไม่สนใจต้นทุน", "en": "Improve both simultaneously regardless of cost"}], "ans": 0, "short_th": "ปรับปรุง Shipping ก่อน เพราะน้ำหนักความสำคัญสูงกว่า (80 vs 50)", "short_en": "Improve Shipping first because its importance weight is higher (80 vs. 50).", "why_th": "ในตาราง 5.1 Shipping มีความสำคัญ 80 คะแนน (ปรับจาก 90 เป็น 100 ได้คะแนนเพิ่ม 800) ส่วน Packaging มีความสำคัญ 50 คะแนน การแก้ Shipping จึงสร้างผลกระทบต่อการรับรู้คุณค่าได้มากกว่า", "why_en": "Shipping has an importance weight of 80 vs. Packaging's 50, so improving Shipping generates a larger gain in customer-perceived value.", "wrong_th": {"1": "คุณภาพมีน้ำหนักความสำคัญสูงสุด (100) การลดคุณภาพจะทำลายจุดแข็งหลัก", "2": "Coco แพ้คู่แข่ง 1 และ 2 ในด้าน Shipping (90 vs 100) และ Packaging (80 vs 100)", "3": "แม้คะแนนรับรู้จะต่ำกว่าเล็กน้อย แต่น้ำหนักความสำคัญของ Shipping สูงกว่ามาก (80 vs 50) จึงเพิ่มคะแนนรวมได้มากกว่า", "4": "การบริหารทรัพยากรควรจัดลำดับความสำคัญตามน้ำหนักความสำคัญของลูกค้า"}, "wrong_en": {"1": "Quality has the highest weight (100); cutting it would hurt core value.", "2": "Coco trails both rivals in Shipping (90 vs. 100) and Packaging (80 vs. 100).", "3": "Shipping carries a much higher importance weight (80 vs. 50), yielding a bigger total score boost.", "4": "Resource allocation should prioritize by customer importance weights."}}, {"q_th": "ในกรณีศึกษาน้ำแร่ Evian (Step 2) เหตุใดผู้เขียนจึงต้องแปลงราคาน้ำแร่ทุกยี่ห้อให้เป็นขนาด '750 มิลลิลิตร' ก่อนนำไปวิเคราะห์?", "q_en": "In the Evian mineral water case (Step 2), why did the author convert all brand prices to a standardized '750 ml' volume?", "opts": [{"th": "เพราะแต่ละยี่ห้อจำหน่ายในขนาดบรรจุที่ต่างกัน (เช่น 500 ml, 750 ml, 800 ml, 1,000 ml) จึงต้องปรับฐานปริมาณให้เท่ากันเพื่อเปรียบเทียบราคาต่อหน่วยอย่างยุติธรรม", "en": "Because brands sell in different bottle sizes (500, 750, 800, 1,000 ml), requiring a uniform unit base for fair price comparison"}, {"th": "เพราะโปรแกรมคำนวณไม่รองรับตัวเลขที่เกิน 100 บาท", "en": "Because calculation software rejects numbers over 100 Baht"}, {"th": "เพราะลูกค้าดื่มน้ำได้ครั้งละ 750 มิลลิลิตรพอดี", "en": "Because consumers always drink exactly 750 ml"}, {"th": "เพื่อทำให้ราคาน้ำแร่ Fiji ดูแพงกว่า Voss", "en": "To make Fiji appear more expensive than Voss"}, {"th": "เพราะกฎหมายบังคับให้น้ำแร่ทุกขวดในไทยมีขนาด 750 มิลลิลิตรเท่านั้น", "en": "Because laws mandate 750 ml bottles for all mineral water"}], "ans": 0, "short_th": "แต่ละแบรนด์มีขนาดขวดไม่เท่ากัน จึงต้องปรับให้เป็นปริมาณมาตรฐานเดียวกัน (750 ml) เพื่อเทียบราคาอย่างเป็นธรรม", "short_en": "Brands come in different bottle sizes, so standardizing to 750 ml enables fair unit-price comparison.", "why_th": "น้ำแร่แต่ละยี่ห้อมีขนาดต่างกัน (เช่น Fiji 500 ml = 41 บาท, Voss 800 ml = 183 บาท, San Pellegrino 1,000 ml = 91 บาท) การแปลงเป็น 750 ml ทำให้เปรียบเทียบราคาได้อย่างถูกต้อง", "why_en": "Converting Fiji (500 ml), Voss (800 ml), and San Pellegrino (1,000 ml) to a uniform 750 ml standard ensures an apples-to-apples price comparison.", "wrong_th": {"1": "ไม่เป็นความจริง", "2": "750 ml เป็นขนาดมาตรฐานที่พบได้ทั่วไปในตลาดน้ำแร่", "3": "เป็นการคำนวณตามสัดส่วนจริง (41 × 750/500 = 61.50 บาท)", "4": "แต่ละยี่ห้อขายต่างขนาดกันจริงในท้องตลาด เช่น Fiji 500 ml, Voss 800 ml"}, "wrong_en": {"1": "Incorrect.", "2": "750 ml is a common standard bottle size in the mineral water market.", "3": "It is a proportional unit conversion (41 × 750/500 = 61.50 Baht).", "4": "Brands sell various bottle sizes in reality (e.g., Fiji 500 ml, Voss 800 ml)."}}, {"q_th": "น้ำแร่ Fiji ขนาด 500 มิลลิลิตร ราคา 41 บาท เมื่อคำนวณปรับเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะมีราคาเท่ากับข้อใด?", "q_en": "Fiji mineral water (500 ml) sells for 41 Baht. What is its standardized price per 750 ml?", "opts": [{"th": "27.33 บาท", "en": "27.33 Baht"}, {"th": "61.50 บาท", "en": "61.50 Baht"}, {"th": "41.00 บาท", "en": "41.00 Baht"}, {"th": "82.00 บาท", "en": "82.00 Baht"}, {"th": "54.67 บาท", "en": "54.67 Baht"}], "ans": 1, "short_th": "41 × (750 / 500) = 41 × 1.5 = 61.50 บาท", "short_en": "41 × (750 / 500) = 41 × 1.5 = 61.50 Baht.", "why_th": "แปลงขนาดจาก 500 ml เป็น 750 ml (เพิ่มขึ้น 1.5 เท่า): 41 × 1.5 = 61.50 บาท", "why_en": "Scaling from 500 ml to 750 ml (1.5×): 41 × 1.5 = 61.50 Baht.", "wrong_th": {"0": "สลับเศษส่วนเป็น 500/750 แทนที่จะเป็น 750/500", "2": "ลืมปรับขนาดจาก 500 ml เป็น 750 ml", "3": "82.00 บาท คือราคาสำหรับ 1,000 ml (41 × 2)", "4": "คำนวณสัดส่วนผิด"}, "wrong_en": {"0": "Inverts the fraction to 500/750 instead of 750/500.", "2": "Forgot to adjust from 500 ml to 750 ml.", "3": "82.00 Baht would be for 1,000 ml.", "4": "Incorrect ratio."}}, {"q_th": "จากตาราง 5.4 (ผลการวิเคราะห์ราคาน้ำแร่ Evian ที่ขาย 96 บาท/750 ml) ข้อใดสรุปผลการเปรียบเทียบกับคู่แข่งได้ถูกต้องที่สุด?", "q_en": "Based on Table 5.4 (Evian priced at 96 Baht/750 ml), which conclusion about Evian's price-to-benefit positioning is correct?", "opts": [{"th": "Evian ควรขึ้นราคาเป็น 200 บาททันทีโดยไม่ต้องทำอะไรเพิ่ม", "en": "Evian should immediately raise its price to 200 Baht without changes"}, {"th": "Evian ตั้งราคาถูกเกินไปเมื่อเทียบกับทุกแบรนด์ในตลาด รวมถึง Fiji และ San Pellegrino", "en": "Evian is underpriced relative to all brands, including Fiji and San Pellegrino"}, {"th": "Voss มีราคาสูงสุดที่ Evian ควรตั้งไม่เกิน 96 บาทพอดี", "en": "Voss implies Evian should charge no more than 96 Baht"}, {"th": "Evian และ Ogeu มีคะแนนคุณประโยชน์เท่ากันพอดีที่ 1.00 : 1", "en": "Evian and Ogeu have an exact 1.00:1 benefit ratio"}, {"th": "Evian ตั้งราคา 96 บาท แพงเกินคุณค่าที่ลูกค้ารับรู้เมื่อเทียบกับคู่แข่งทุกแบรนด์ ยกเว้น Voss ที่ Evian ยังดูคุ้มค่ากว่า", "en": "At 96 Baht, Evian is overpriced relative to perceived benefits against every rival except Voss, where Evian offers better value"}], "ans": 4, "short_th": "96 บาทสูงกว่าราคาเหมาะสมเมื่อเทียบกับทุกแบรนด์ ยกเว้น Voss (162.7 บาท)", "short_en": "96 Baht exceeds justified prices against all brands except Voss (162.7 Baht).", "why_th": "ในตาราง 5.4 ราคาเหมาะสมสูงสุดของ Evian เทียบ Ogeu (89.7), Solan (83.7), San Pellegrino (71.6), Fiji (70.9), Perrier (93.2), Acqua Panna (83.7) ล้วนต่ำกว่า 96 บาท มีเพียงเทียบกับ Voss (162.7 บาท) ที่ 96 บาทดูคุ้มค่า", "why_en": "In Table 5.4, justified ceilings vs. all rivals range from 70.9 to 93.2 Baht (below 96 Baht), except Voss (162.7 Baht).", "wrong_th": {"0": "ราคา 96 บาทก็สูงเกินการรับรู้คุณค่าปัจจุบันแล้ว", "1": "ราคาเหมาะสมเทียบกับ Fiji คือ 70.9 บาท และ San Pellegrino คือ 71.6 บาท ซึ่ง Evian ขายแพงกว่ามาก (96 บาท)", "2": "เทียบกับ Voss (0.95:1 × 171.56) Evian ตั้งราคาได้สูงถึง 162.7 บาท", "3": "อัตราส่วนคุณประโยชน์ Evian : Ogeu คือ 1.08 : 1 (ราคาไม่ควรเกิน 89.7 บาท)"}, "wrong_en": {"0": "Even 96 Baht already exceeds current perceived value.", "1": "Evian's justified prices vs. Fiji (70.9) and San Pellegrino (71.6) are far below 96 Baht.", "2": "Against Voss (0.95:1 × 171.56), Evian's justified ceiling is 162.7 Baht.", "3": "Evian:Ogeu benefit ratio is 1.08:1 (max price 89.7 Baht)."}}, {"q_th": "หากผู้บริหารน้ำแร่ Evian ต้องการ 'รักษาภาพลักษณ์แบรนด์หรูหราและไม่ต้องการลดราคา' จาก 96 บาท ควรใช้แนวทางใดตามคำแนะนำในบทที่ 5?", "q_en": "If Evian's managers want to 'maintain a luxury brand image without cutting the 96 Baht price', what strategy does Chapter 5 recommend?", "opts": [{"th": "ลดขนาดขวดจาก 750 ml เหลือ 300 ml แต่ขายราคา 96 บาทเท่าเดิมเงียบ ๆ", "en": "Secretly shrink bottle size from 750 ml to 300 ml at 96 Baht"}, {"th": "เร่งสื่อสารสร้างการรับรู้ในจุดที่คะแนนยังต่ำ เช่น มาตรฐานการผลิต การรับรองจากองค์กร และเอกลักษณ์ของรสชาติ เพื่อให้ลูกค้าเห็นคุณค่าคุ้มราคา", "en": "Increase consumer awareness of low-scoring areas—standardized production, reputable certifications, and taste uniqueness—to elevate perceived value"}, {"th": "บังคับให้ซูเปอร์มาร์เก็ตถอดสินค้าคู่แข่งออกจากชั้นวาง", "en": "Force supermarkets to remove all rival brands"}, {"th": "เลิกทำการตลาดทั้งหมดเพื่อประหยัดงบประมาณ", "en": "Stop all marketing to cut costs"}, {"th": "ลดราคาลงมาเหลือ 60 บาทเพื่อแข่งกับ Fiji", "en": "Slash price to 60 Baht to undercut Fiji"}], "ans": 1, "short_th": "สื่อสารจุดแข็งในด้านที่คะแนนยังต่ำ (การผลิต การรับรอง รสชาติ) เพื่อยกระดับ Perceived Value", "short_en": "Communicate strengths in low-scoring criteria (production, certifications, taste) to raise perceived value.", "why_th": "บทที่ 5 แนะนำว่าหากไม่ต้องการลดราคาและอยากรักษาภาพลักษณ์พรีเมียม ต้องยกระดับการรับรู้คุณค่าในปัจจัยที่คะแนนยังต่ำ (การผลิต การรับรอง รสชาติ) และสื่อสารจุดขายที่เป็นเอกลักษณ์", "why_en": "Chapter 5 advises boosting perceived value on weak criteria (production process, endorsements, taste) and highlighting USPs when avoiding price cuts.", "wrong_th": {"0": "การลดปริมาณแบบไม่โปร่งใสทำลายความเชื่อมั่นแบรนด์", "2": "ผิดกฎหมายการแข่งขันทางการค้า", "3": "การไม่สื่อสารจุดขายจะทำให้ลูกค้าไม่เห็นความต่างของคุณค่า", "4": "ขัดกับเป้าหมายการรักษาภาพลักษณ์หรูหราและไม่ลดราคา"}, "wrong_en": {"0": "Shrinkflation without transparency harms brand trust.", "2": "Violates competition laws.", "3": "Without communication, perceived value remains low.", "4": "Contradicts the goal of maintaining a luxury image without price cuts."}}, {"q_th": "ข้อสรุปสำคัญท้ายบทที่ 5 แสดงให้เห็นความเชื่อมโยงระหว่างวิธีการตั้งราคาทั้ง 3 ฐาน (Cost, Competition, Customer Value) อย่างไร?", "q_en": "How does Chapter 5's conclusion describe the relationship among the three pricing foundations (Cost, Competition, Customer Value)?", "opts": [{"th": "Markup Pricing และ Target Return Pricing เป็นวิธีที่อยู่ในกลุ่ม Customer Value-Based Pricing", "en": "Markup and Target Return Pricing belong to Customer Value-Based Pricing"}, {"th": "ในโลกธุรกิจจริง มีเพียงวิธีเดียวเท่านั้นที่ใช้ได้ผลคือการตั้งราคาตามคู่แข่ง", "en": "In real business, only competition-based pricing works"}, {"th": "ทั้งสามวิธีไม่ได้แยกขาดจากกันอย่างสิ้นเชิง แต่ละวิธีต่างนำผลลัพธ์จากฐานอื่นมาประกอบการตัดสินใจเสมอ ชื่อเรียกเพียงสะท้อนจุดเน้นหลักเท่านั้น", "en": "The three methods are not completely separate; each incorporates insights from the other bases, with the label reflecting only the primary focus"}, {"th": "ทั้งสามวิธีห้ามนำมาใช้ร่วมกันโดยเด็ดขาดเพราะจะทำให้สมการขัดแย้งกัน", "en": "The three methods must never be combined because they contradict each other"}, {"th": "Competition-Based Pricing ไม่ต้องสนใจต้นทุนการผลิตของตนเองเลยแม้แต่น้อย", "en": "Competition-Based Pricing completely ignores a firm's own production costs"}], "ans": 2, "short_th": "ทั้ง 3 ฐานเชื่อมโยงและเกื้อหนุนกันเสมอ ชื่อหมวดหมู่เป็นเพียงการบอกจุดเน้นหลัก", "short_en": "All three bases interconnect; category names merely reflect the primary focus.", "why_th": "ท้ายบทที่ 5 สรุปว่า Markup/Target Return (ฐานต้นทุน) ก็ยังต้องดูมาร์จิ้นคู่แข่งและวิจัยผู้บริโภค ส่วน Competition-Based ก็ต้องวิจัยปัจจัยที่ลูกค้าให้คุณค่าและคำนึงถึงต้นทุนขั้นต่ำของตนเอง", "why_en": "Chapter 5 concludes that cost-based methods still reference industry margins and demand, while competition-based pricing evaluates customer criteria and cost floors.", "wrong_th": {"0": "ทั้งสองวิธีอยู่ในกลุ่ม Cost-Based Pricing", "1": "แต่ละวิธีมีข้อดีข้อจำกัดและต้องประยุกต์ร่วมกัน", "3": "ตรงกันข้าม ผู้เขียนย้ำว่าต้องบูรณาการร่วมกัน", "4": "ในกรณี Evian ระบุชัดเจนว่าหากต้นทุน 80 บาท ก็ไม่สามารถลดราคาตามคู่แข่งที่ 68 บาทได้"}, "wrong_en": {"0": "Both belong to Cost-Based Pricing.", "1": "Each has pros/cons and works best when integrated.", "3": "On the contrary, integration is essential.", "4": "As noted in Evian's case, an 80 Baht unit cost prevents dropping price to 68 Baht."}}, {"q_th": "หากแบรนด์ A ได้คะแนนรวมถ่วงน้ำหนัก 50,000 คะแนน และคู่แข่ง B ได้ 40,000 คะแนน อัตราส่วนคุณประโยชน์ (Benefit Ratio) ของ A เทียบ B คือเท่าใด?", "q_en": "If Brand A scores 50,000 and Rival B scores 40,000, what is A's Benefit Ratio relative to B?", "opts": [{"th": "1.00 : 1 (ราคาเท่ากัน)", "en": "1.00 : 1 (equal price)"}, {"th": "0.80 : 1 (ต้องตั้งราคาต่ำกว่า 20%)", "en": "0.80 : 1 (20% lower)"}, {"th": "2.00 : 1 (สูงกว่า 100%)", "en": "2.00 : 1 (100% higher)"}, {"th": "1.25 : 1 (ตั้งราคาสูงกว่าได้ 25%)", "en": "1.25 : 1 (up to 25% higher price)"}, {"th": "1.10 : 1 (สูงกว่า 10%)", "en": "1.10 : 1 (10% higher)"}], "ans": 3, "short_th": "50,000 ÷ 40,000 = 1.25 : 1", "short_en": "50,000 ÷ 40,000 = 1.25 : 1.", "why_th": "50,000 ÷ 40,000 = 1.25 : 1", "why_en": "50,000 ÷ 40,000 = 1.25 : 1.", "wrong_th": {"0": "ตัวเลือก 1.00 : 1 (ราคาเท่ากัน) ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 0.80 : 1 (ต้องตั้งราคาต่ำกว่า 20%) ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "2": "ตัวเลือก 2.00 : 1 (สูงกว่า 100%) ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 1.10 : 1 (สูงกว่า 10%) คลาดเคลื่อนจากหลักการ Price/Benefit Analysis"}, "wrong_en": {"0": "1.00 : 1 (equal price) is incorrect.", "1": "0.80 : 1 (20% lower) does not match Chapter 5 data or formulas.", "2": "2.00 : 1 (100% higher) is inconsistent with the case study.", "4": "1.10 : 1 (10% higher) deviates from Price/Benefit Analysis principles."}}, {"q_th": "จากข้อที่แล้ว (Benefit Ratio = 1.25 : 1) หากคู่แข่ง B ขายสินค้า 800 บาท ราคาสูงสุดที่แบรนด์ A ตั้งได้โดยลูกค้ายังรู้สึกคุ้มค่าสมดุลคือเท่าใด?", "q_en": "From the previous question (Benefit Ratio = 1.25:1), if Rival B charges 800 Baht, what is Brand A's maximum balanced price?", "opts": [{"th": "825 บาท", "en": "825 Baht"}, {"th": "900 บาท", "en": "900 Baht"}, {"th": "640 บาท", "en": "640 Baht"}, {"th": "1,250 บาท", "en": "1,250 Baht"}, {"th": "1,000 บาท", "en": "1,000 Baht"}], "ans": 4, "short_th": "800 × 1.25 = 1,000 บาท", "short_en": "800 × 1.25 = 1,000 Baht.", "why_th": "800 × 1.25 = 1,000 บาท", "why_en": "800 × 1.25 = 1,000 Baht.", "wrong_th": {"0": "ตัวเลือก 825 บาท ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 900 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก 640 บาท ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก 1,250 บาท ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "825 Baht is incorrect.", "1": "900 Baht deviates from Price/Benefit Analysis principles.", "2": "640 Baht does not match Chapter 5 data or formulas.", "3": "1,250 Baht is inconsistent with the case study."}}, {"q_th": "จากข้อที่แล้ว หากแบรนด์ A ตั้งราคาจริงเพียง 900 บาท (ต่ำกว่าเพดาน 1,000 บาท) ลูกค้าจะรู้สึกอย่างไรเมื่อเทียบกับคู่แข่ง B?", "q_en": "In that scenario, if Brand A prices at 900 Baht (below the 1,000 Baht ceiling), how will customers perceive it vs. Rival B?", "opts": [{"th": "ลูกค้ารู้สึกว่าแบรนด์ A แพงเกินจริง", "en": "Customers feel Brand A is overpriced"}, {"th": "ลูกค้ารู้สึกว่าสินค้าคุณภาพต่ำ", "en": "Customers suspect poor quality"}, {"th": "ลูกค้าจะเลิกซื้อแบรนด์ A ทันที", "en": "Customers immediately abandon Brand A"}, {"th": "ลูกค้ารู้สึกว่าได้รับความคุ้มค่ามากกว่าคู่แข่ง B (ได้ประโยชน์สูงกว่าสัดส่วนราคาที่จ่ายเพิ่ม)", "en": "Customers perceive superior value for money compared to Rival B"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 3, "short_th": "ราคาต่ำกว่าจุดสมดุลคุณประโยชน์ ทำให้เกิดส่วนเกินผู้บริโภค (Surplus)", "short_en": "Pricing below the benefit-adjusted ceiling creates superior perceived value.", "why_th": "ราคาต่ำกว่าจุดสมดุลคุณประโยชน์ ทำให้เกิดส่วนเกินผู้บริโภค (Surplus)", "why_en": "Pricing below the benefit-adjusted ceiling creates superior perceived value.", "wrong_th": {"0": "ตัวเลือก ลูกค้ารู้สึกว่าแบรนด์ A แพงเกินจริง ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "1": "ตัวเลือก ลูกค้ารู้สึกว่าสินค้าคุณภาพต่ำ คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก ลูกค้าจะเลิกซื้อแบรนด์ A ทันที ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Customers feel Brand A is overpriced does not match Chapter 5 data or formulas.", "1": "Customers suspect poor quality deviates from Price/Benefit Analysis principles.", "2": "Customers immediately abandon Brand A is inconsistent with the case study.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ในตาราง 5.1 ของบริษัท Coco ปัจจัยใดได้รับคะแนนความสำคัญ (Importance Score) สูงที่สุดจากลูกค้า (100 คะแนน)?", "q_en": "In Table 5.1 (Coco Company), which factor received the highest importance score (100 points)?", "opts": [{"th": "การให้คำปรึกษา (Advice Providing)", "en": "Advice Providing"}, {"th": "การสนับสนุนทางเทคนิค (Technical Support)", "en": "Technical Support"}, {"th": "คุณภาพ (Quality)", "en": "Quality"}, {"th": "บรรจุภัณฑ์ (Packaging)", "en": "Packaging"}, {"th": "การจัดส่ง (Shipping)", "en": "Shipping"}], "ans": 2, "short_th": "Quality ได้คะแนนความสำคัญสูงสุด 100 คะแนน", "short_en": "Quality scored 100 in importance.", "why_th": "Quality ได้คะแนนความสำคัญสูงสุด 100 คะแนน", "why_en": "Quality scored 100 in importance.", "wrong_th": {"0": "ตัวเลือก การให้คำปรึกษา (Advice Providing) ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก การสนับสนุนทางเทคนิค (Technical Support) คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "3": "ตัวเลือก บรรจุภัณฑ์ (Packaging) ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "4": "ตัวเลือก การจัดส่ง (Shipping) ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Advice Providing is incorrect.", "1": "Technical Support deviates from Price/Benefit Analysis principles.", "3": "Packaging does not match Chapter 5 data or formulas.", "4": "Shipping is inconsistent with the case study."}}, {"q_th": "ในตาราง 5.1 ของบริษัท Coco ปัจจัยใดได้รับคะแนนความสำคัญน้อยที่สุด (50 คะแนน)?", "q_en": "In Table 5.1 (Coco Company), which factor received the lowest importance score (50 points)?", "opts": [{"th": "การให้คำปรึกษา (Advice Providing)", "en": "Advice Providing"}, {"th": "การปฏิบัติตามสัญญา (Contract Compliance)", "en": "Contract Compliance"}, {"th": "บรรจุภัณฑ์ (Packaging)", "en": "Packaging"}, {"th": "คุณภาพ (Quality)", "en": "Quality"}, {"th": "การจัดส่ง (Shipping)", "en": "Shipping"}], "ans": 2, "short_th": "Packaging ได้คะแนนความสำคัญ 50 คะแนน", "short_en": "Packaging scored 50 in importance.", "why_th": "Packaging ได้คะแนนความสำคัญ 50 คะแนน", "why_en": "Packaging scored 50 in importance.", "wrong_th": {"0": "ตัวเลือก การให้คำปรึกษา (Advice Providing) ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก การปฏิบัติตามสัญญา (Contract Compliance) คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "3": "ตัวเลือก คุณภาพ (Quality) ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "4": "ตัวเลือก การจัดส่ง (Shipping) ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Advice Providing is incorrect.", "1": "Contract Compliance deviates from Price/Benefit Analysis principles.", "3": "Quality does not match Chapter 5 data or formulas.", "4": "Shipping is inconsistent with the case study."}}, {"q_th": "วิธีการคำนวณ 'Weighted Score' (คะแนนถ่วงน้ำหนัก) ของแต่ละปัจจัยในตาราง Price/Benefit Analysis คือข้อใด?", "q_en": "How is the 'Weighted Score' for each factor calculated in a Price/Benefit Analysis table?", "opts": [{"th": "นำคะแนนความสำคัญหารด้วยราคาคู่แข่ง", "en": "Divide Importance Score by competitor price"}, {"th": "นำคะแนนแบรนด์บวกกับจำนวนคู่แข่ง", "en": "Add brand score and number of rivals"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "นำคะแนนความสำคัญ (Importance Score) คูณกับคะแนนการรับรู้ของแบรนด์ในปัจจัยนั้น (Perceived Score)", "en": "Multiply the factor's Importance Score by the brand's Perceived Score for that factor"}, {"th": "นำราคาขายลบด้วยต้นทุนผันแปร", "en": "Subtract variable cost from price"}], "ans": 3, "short_th": "Weighted Score = Importance × Brand Perceived Score", "short_en": "Weighted Score = Importance × Brand Perceived Score.", "why_th": "Weighted Score = Importance × Brand Perceived Score", "why_en": "Weighted Score = Importance × Brand Perceived Score.", "wrong_th": {"0": "ตัวเลือก นำคะแนนความสำคัญหารด้วยราคาคู่แข่ง ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "1": "ตัวเลือก นำคะแนนแบรนด์บวกกับจำนวนคู่แข่ง คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก นำราคาขายลบด้วยต้นทุนผันแปร ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Divide Importance Score by competitor price does not match Chapter 5 data or formulas.", "1": "Add brand score and number of rivals deviates from Price/Benefit Analysis principles.", "2": "Exclude all data and price randomly is incorrect.", "4": "Subtract variable cost from price is inconsistent with the case study."}}, {"q_th": "ในกรณีศึกษาน้ำแร่ (Step 1) ผู้เขียนแนะนำให้ใช้การวิจัยรูปแบบใดเพื่อค้นหาปัจจัยที่ผู้บริโภคใช้ตัดสินใจซื้อนอกจากราคา?", "q_en": "In the mineral water case (Step 1), what type of research is recommended to identify non-price purchasing criteria?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "การสุ่มจับฉลากตัวเลข", "en": "Random number lottery"}, {"th": "การคำนวณภาษีมูลค่าเพิ่มย้อนหลัง", "en": "Retroactive VAT calculations"}, {"th": "การวิจัยเชิงคุณภาพ (Qualitative Research) เช่น สัมภาษณ์เชิงลึก Focus Group หรือวิเคราะห์รีวิวออนไลน์", "en": "Qualitative research such as in-depth interviews, focus groups, or analyzing online reviews"}, {"th": "การทดลองทางเคมีในห้องปฏิบัติการฟิสิกส์", "en": "Physics lab experiments"}], "ans": 3, "short_th": "ใช้ Qualitative Research เพื่อรวบรวมเกณฑ์การตัดสินใจของลูกค้า", "short_en": "Qualitative research uncovers customer decision criteria.", "why_th": "ใช้ Qualitative Research เพื่อรวบรวมเกณฑ์การตัดสินใจของลูกค้า", "why_en": "Qualitative research uncovers customer decision criteria.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก การสุ่มจับฉลากตัวเลข คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก การคำนวณภาษีมูลค่าเพิ่มย้อนหลัง ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก การทดลองทางเคมีในห้องปฏิบัติการฟิสิกส์ ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Random number lottery deviates from Price/Benefit Analysis principles.", "2": "Retroactive VAT calculations is inconsistent with the case study.", "4": "Physics lab experiments does not match Chapter 5 data or formulas."}}, {"q_th": "น้ำแร่ Voss ขนาด 800 มิลลิลิตร ราคา 183 บาท เมื่อแปลงเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะได้ราคาประมาณเท่าใด?", "q_en": "Voss mineral water (800 ml) sells for 183 Baht. What is its standardized price per 750 ml?", "opts": [{"th": "195.20 บาท", "en": "195.20 Baht"}, {"th": "183.00 บาท", "en": "183.00 Baht"}, {"th": "171.56 บาท", "en": "171.56 Baht"}, {"th": "150.00 บาท", "en": "150.00 Baht"}, {"th": "91.50 บาท", "en": "91.50 Baht"}], "ans": 2, "short_th": "183 × (750 / 800) = 171.56 บาท", "short_en": "183 × (750 / 800) = 171.56 Baht.", "why_th": "183 × (750 / 800) = 171.56 บาท", "why_en": "183 × (750 / 800) = 171.56 Baht.", "wrong_th": {"0": "ตัวเลือก 195.20 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "1": "ตัวเลือก 183.00 บาท ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก 150.00 บาท ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 91.50 บาท ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "195.20 Baht deviates from Price/Benefit Analysis principles.", "1": "183.00 Baht does not match Chapter 5 data or formulas.", "3": "150.00 Baht is inconsistent with the case study.", "4": "91.50 Baht is incorrect."}}, {"q_th": "น้ำแร่ Solan de Cabras ขนาด 1,000 มิลลิลิตร ราคา 109 บาท เมื่อแปลงเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะได้ราคาประมาณเท่าใด?", "q_en": "Solan de Cabras (1,000 ml) sells for 109 Baht. What is its standardized price per 750 ml?", "opts": [{"th": "54.50 บาท", "en": "54.50 Baht"}, {"th": "81.75 บาท", "en": "81.75 Baht"}, {"th": "109.00 บาท", "en": "109.00 Baht"}, {"th": "75.00 บาท", "en": "75.00 Baht"}, {"th": "145.33 บาท", "en": "145.33 Baht"}], "ans": 1, "short_th": "109 × (750 / 1,000) = 81.75 บาท", "short_en": "109 × 0.75 = 81.75 Baht.", "why_th": "109 × (750 / 1,000) = 81.75 บาท", "why_en": "109 × 0.75 = 81.75 Baht.", "wrong_th": {"0": "ตัวเลือก 54.50 บาท ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก 109.00 บาท ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก 75.00 บาท ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 145.33 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis"}, "wrong_en": {"0": "54.50 Baht is incorrect.", "2": "109.00 Baht does not match Chapter 5 data or formulas.", "3": "75.00 Baht is inconsistent with the case study.", "4": "145.33 Baht deviates from Price/Benefit Analysis principles."}}, {"q_th": "น้ำแร่ San Pellegrino ขนาด 1,000 มิลลิลิตร ราคา 91 บาท เมื่อแปลงเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะได้ราคาประมาณเท่าใด?", "q_en": "San Pellegrino (1,000 ml) sells for 91 Baht. What is its standardized price per 750 ml?", "opts": [{"th": "45.50 บาท", "en": "45.50 Baht"}, {"th": "68.25 บาท", "en": "68.25 Baht"}, {"th": "75.00 บาท", "en": "75.00 Baht"}, {"th": "121.33 บาท", "en": "121.33 Baht"}, {"th": "91.00 บาท", "en": "91.00 Baht"}], "ans": 1, "short_th": "91 × (750 / 1,000) = 68.25 บาท", "short_en": "91 × 0.75 = 68.25 Baht.", "why_th": "91 × (750 / 1,000) = 68.25 บาท", "why_en": "91 × 0.75 = 68.25 Baht.", "wrong_th": {"0": "ตัวเลือก 45.50 บาท ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก 75.00 บาท ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก 121.33 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "4": "ตัวเลือก 91.00 บาท ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "45.50 Baht is inconsistent with the case study.", "2": "75.00 Baht is incorrect.", "3": "121.33 Baht deviates from Price/Benefit Analysis principles.", "4": "91.00 Baht does not match Chapter 5 data or formulas."}}, {"q_th": "ในตาราง 5.3 ปัจจัยใดในการเลือกซื้อน้ำแร่ที่ผู้ตอบแบบสอบถามให้คะแนนความสำคัญ (Weighted Score) สูงที่สุด (95.2 คะแนน)?", "q_en": "In Table 5.3, which mineral water criterion received the highest importance weight (95.2)?", "opts": [{"th": "แหล่งที่มาของน้ำ (Water Source)", "en": "Water Source"}, {"th": "ชื่อเสียงแบรนด์ (Reputation)", "en": "Reputation"}, {"th": "รสชาติ (Taste)", "en": "Taste"}, {"th": "กระบวนการผลิต (Production)", "en": "Production"}, {"th": "การรับรอง (Endorsement)", "en": "Endorsement"}], "ans": 0, "short_th": "Water Source ได้คะแนนความสำคัญสูงสุด 95.2", "short_en": "Water Source scored highest at 95.2.", "why_th": "Water Source ได้คะแนนความสำคัญสูงสุด 95.2", "why_en": "Water Source scored highest at 95.2.", "wrong_th": {"1": "ตัวเลือก ชื่อเสียงแบรนด์ (Reputation) คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก รสชาติ (Taste) ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก กระบวนการผลิต (Production) ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก การรับรอง (Endorsement) ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"1": "Reputation deviates from Price/Benefit Analysis principles.", "2": "Taste does not match Chapter 5 data or formulas.", "3": "Production is inconsistent with the case study.", "4": "Endorsement is incorrect."}}, {"q_th": "ในตาราง 5.3 น้ำแร่แบรนด์ใดมีคะแนนรวมถ่วงน้ำหนักสูงที่สุดเป็นอันดับ 1 (36,393.5 คะแนน)?", "q_en": "In Table 5.3, which mineral water brand achieved the highest total weighted score (36,393.5)?", "opts": [{"th": "Acqua Panna", "en": "Acqua Panna"}, {"th": "Evian", "en": "Evian"}, {"th": "Fiji", "en": "Fiji"}, {"th": "Voss", "en": "Voss"}, {"th": "Ogeu", "en": "Ogeu"}], "ans": 3, "short_th": "Voss ได้คะแนนรวมสูงสุด 36,393.5 คะแนน รองลงมาคือ Evian 34,520.9", "short_en": "Voss ranked #1 at 36,393.5, followed by Evian at 34,520.9.", "why_th": "Voss ได้คะแนนรวมสูงสุด 36,393.5 คะแนน รองลงมาคือ Evian 34,520.9", "why_en": "Voss ranked #1 at 36,393.5, followed by Evian at 34,520.9.", "wrong_th": {"0": "ตัวเลือก Acqua Panna ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก Evian ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "2": "ตัวเลือก Fiji ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก Ogeu คลาดเคลื่อนจากหลักการ Price/Benefit Analysis"}, "wrong_en": {"0": "Acqua Panna is incorrect.", "1": "Evian does not match Chapter 5 data or formulas.", "2": "Fiji is inconsistent with the case study.", "4": "Ogeu deviates from Price/Benefit Analysis principles."}}, {"q_th": "ในตาราง 5.3 น้ำแร่แบรนด์ใดมีคะแนนรวมถ่วงน้ำหนักต่ำที่สุด (29,962.0 คะแนน)?", "q_en": "In Table 5.3, which mineral water brand had the lowest total weighted score (29,962.0)?", "opts": [{"th": "Perrier", "en": "Perrier"}, {"th": "Voss", "en": "Voss"}, {"th": "Evian", "en": "Evian"}, {"th": "Fiji", "en": "Fiji"}, {"th": "Solan de Cabras", "en": "Solan de Cabras"}], "ans": 3, "short_th": "Fiji ได้ 29,962.0 คะแนน และขายในราคาต่ำสุดเช่นกัน (61.50 บาท/750 ml)", "short_en": "Fiji scored 29,962.0 and also had the lowest unit price (61.50 Baht/750 ml).", "why_th": "Fiji ได้ 29,962.0 คะแนน และขายในราคาต่ำสุดเช่นกัน (61.50 บาท/750 ml)", "why_en": "Fiji scored 29,962.0 and also had the lowest unit price (61.50 Baht/750 ml).", "wrong_th": {"0": "ตัวเลือก Perrier ไม่ถูกต้องตามกรณีศึกษา", "1": "ตัวเลือก Voss คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก Evian ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "4": "ตัวเลือก Solan de Cabras ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Perrier is inconsistent with the case study.", "1": "Voss deviates from Price/Benefit Analysis principles.", "2": "Evian does not match Chapter 5 data or formulas.", "4": "Solan de Cabras is incorrect."}}, {"q_th": "หาก Evian มีต้นทุนการผลิตอยู่ที่ 80 บาทต่อขวด 750 ml แม้ผลวิเคราะห์ Price/Benefit จะชี้ว่าควรลดราคาเหลือ 70 บาทเพื่อสู้กับ San Pellegrino และ Fiji เหตุใด Evian จึงทำไม่ได้?", "q_en": "If Evian's unit cost is 80 Baht/750 ml, why can't it drop its price to 70 Baht to match San Pellegrino and Fiji even if Price/Benefit suggests it?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะกฎหมายห้ามขายน้ำแร่ต่ำกว่า 90 บาท", "en": "Because laws ban selling water under 90 Baht"}, {"th": "เพราะ Voss จะฟ้องร้อง Evian", "en": "Because Voss would sue Evian"}, {"th": "เพราะราคา 70 บาทต่ำกว่าต้นทุนการผลิต 80 บาท (Floor Price) ซึ่งจะทำให้ธุรกิจขาดทุนทุกขวด", "en": "Because 70 Baht is below the 80 Baht production cost (floor price), causing a loss on every bottle"}, {"th": "เพราะลูกค้าไม่ชอบน้ำแร่ราคาถูก", "en": "Because customers hate cheap water"}], "ans": 3, "short_th": "ต้นทุน 80 บาททำหน้าที่เป็น Floor Price ที่ห้ามตั้งราคาต่ำกว่า", "short_en": "The 80 Baht cost acts as a floor price.", "why_th": "ต้นทุน 80 บาททำหน้าที่เป็น Floor Price ที่ห้ามตั้งราคาต่ำกว่า", "why_en": "The 80 Baht cost acts as a floor price.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก เพราะกฎหมายห้ามขายน้ำแร่ต่ำกว่า 90 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก เพราะ Voss จะฟ้องร้อง Evian ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก เพราะลูกค้าไม่ชอบน้ำแร่ราคาถูก ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Because laws ban selling water under 90 Baht deviates from Price/Benefit Analysis principles.", "2": "Because Voss would sue Evian is inconsistent with the case study.", "4": "Because customers hate cheap water does not match Chapter 5 data or formulas."}}, {"q_th": "แนวคิดใดต่อไปนี้ที่มีรากฐานพัฒนามาจาก Price/Benefit Analysis ของ Dan Nimer (1970)?", "q_en": "Which of the following concepts evolved from Dan Nimer's (1970) Price/Benefit Analysis?", "opts": [{"th": "FIFO และ LIFO", "en": "FIFO and LIFO"}, {"th": "สมการถดถอยพหุนามกำลังสาม", "en": "Cubic polynomial regression"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Value Mapping, Perceived Value Pricing และ Value Equivalence Line", "en": "Value Mapping, Perceived Value Pricing, and the Value Equivalence Line"}, {"th": "Activity-Based Costing (ABC) และ Markup on Cost", "en": "Activity-Based Costing and Markup on Cost"}], "ans": 3, "short_th": "Price/Benefit Analysis เป็นต้นกำเนิดของ Value Mapping และ Value Equivalence Line", "short_en": "Price/Benefit Analysis founded Value Mapping and Value Equivalence Line.", "why_th": "Price/Benefit Analysis เป็นต้นกำเนิดของ Value Mapping และ Value Equivalence Line", "why_en": "Price/Benefit Analysis founded Value Mapping and Value Equivalence Line.", "wrong_th": {"0": "ตัวเลือก FIFO และ LIFO คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "1": "ตัวเลือก สมการถดถอยพหุนามกำลังสาม ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก Activity-Based Costing (ABC) และ Markup on Cost ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "FIFO and LIFO deviates from Price/Benefit Analysis principles.", "1": "Cubic polynomial regression is inconsistent with the case study.", "2": "Exclude all data and price randomly is incorrect.", "4": "Activity-Based Costing and Markup on Cost does not match Chapter 5 data or formulas."}}, {"q_th": "จากตาราง 5.1 บริษัท Coco ได้คะแนนในปัจจัย Quality = 100 (น้ำหนัก 100) และ Advice providing = 100 (น้ำหนัก 80) คะแนนถ่วงน้ำหนักรวมสองปัจจัยนี้คือเท่าใด?", "q_en": "In Table 5.1, Coco scores 100 on Quality (weight 100) and 100 on Advice Providing (weight 80). What is their combined weighted score?", "opts": [{"th": "8,000 คะแนน", "en": "8,000 points"}, {"th": "180 คะแนน", "en": "180 points"}, {"th": "20,000 คะแนน", "en": "20,000 points"}, {"th": "18,000 คะแนน (10,000 + 8,000)", "en": "18,000 points (10,000 + 8,000)"}, {"th": "10,000 คะแนน", "en": "10,000 points"}], "ans": 3, "short_th": "(100×100) + (80×100) = 10,000 + 8,000 = 18,000", "short_en": "10,000 + 8,000 = 18,000 points.", "why_th": "(100×100) + (80×100) = 10,000 + 8,000 = 18,000", "why_en": "10,000 + 8,000 = 18,000 points.", "wrong_th": {"0": "ตัวเลือก 8,000 คะแนน คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "1": "ตัวเลือก 180 คะแนน ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก 20,000 คะแนน ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 10,000 คะแนน ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "8,000 points deviates from Price/Benefit Analysis principles.", "1": "180 points is incorrect.", "2": "20,000 points is inconsistent with the case study.", "4": "10,000 points does not match Chapter 5 data or formulas."}}, {"q_th": "จากตาราง 5.1 Competitor 2 ได้คะแนน Quality = 70 (น้ำหนัก 100) และ Advice providing = 30 (น้ำหนัก 80) คะแนนถ่วงน้ำหนักของสองปัจจัยนี้คือเท่าใด?", "q_en": "In Table 5.1, Competitor 2 scores 70 on Quality (weight 100) and 30 on Advice (weight 80). What are these two weighted scores?", "opts": [{"th": "10,000 และ 8,000 คะแนน", "en": "10,000 and 8,000 points"}, {"th": "7,000 และ 2,400 คะแนน", "en": "7,000 and 2,400 points"}, {"th": "8,000 และ 7,200 คะแนน", "en": "8,000 and 7,200 points"}, {"th": "700 และ 300 คะแนน", "en": "700 and 300 points"}, {"th": "3,500 และ 1,200 คะแนน", "en": "3,500 and 1,200 points"}], "ans": 1, "short_th": "Quality: 70×100 = 7,000 | Advice: 30×80 = 2,400", "short_en": "70×100 = 7,000 and 30×80 = 2,400.", "why_th": "Quality: 70×100 = 7,000 | Advice: 30×80 = 2,400", "why_en": "70×100 = 7,000 and 30×80 = 2,400.", "wrong_th": {"0": "ตัวเลือก 10,000 และ 8,000 คะแนน ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "2": "ตัวเลือก 8,000 และ 7,200 คะแนน คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "3": "ตัวเลือก 700 และ 300 คะแนน ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 3,500 และ 1,200 คะแนน ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "10,000 and 8,000 points does not match Chapter 5 data or formulas.", "2": "8,000 and 7,200 points deviates from Price/Benefit Analysis principles.", "3": "700 and 300 points is inconsistent with the case study.", "4": "3,500 and 1,200 points is incorrect."}}, {"q_th": "ในแบบสอบถามตาราง 5.2 ผู้เขียนออกแบบให้แถวที่ 1 ระบุเกณฑ์ แถวที่ 2 ถามระดับความสำคัญ และแถวที่ 3 เป็นต้นไปถามคะแนนของแต่ละแบรนด์ มีข้อดีอย่างไร?", "q_en": "In Table 5.2, Row 1 lists criteria, Row 2 asks importance, and Rows 3+ rate each brand. What is the advantage of this layout?", "opts": [{"th": "ทำให้ไม่ต้องคำนวณค่าเฉลี่ย", "en": "Eliminates the need for averages"}, {"th": "ช่วยลดจำนวนแบรนด์คู่แข่งให้เหลือศูนย์", "en": "Reduces competitors to zero"}, {"th": "ป้องกันไม่ให้ผู้ตอบให้คะแนนเกิน 10", "en": "Prevents ratings above 10"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ช่วยให้สามารถเก็บรวบรวมข้อมูลทั้งน้ำหนักความสำคัญและคะแนนการรับรู้ของทุกแบรนด์ได้ครบถ้วนในครั้งเดียว", "en": "Allows collecting both importance weights and perceived scores across all brands simultaneously in a single survey"}], "ans": 4, "short_th": "ออกแบบตารางรวมเพื่อเก็บข้อมูลทั้งหมดได้ในคราวเดียว", "short_en": "Streamlines collecting weights and brand scores together.", "why_th": "ออกแบบตารางรวมเพื่อเก็บข้อมูลทั้งหมดได้ในคราวเดียว", "why_en": "Streamlines collecting weights and brand scores together.", "wrong_th": {"0": "ตัวเลือก ทำให้ไม่ต้องคำนวณค่าเฉลี่ย คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "1": "ตัวเลือก ช่วยลดจำนวนแบรนด์คู่แข่งให้เหลือศูนย์ ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "2": "ตัวเลือก ป้องกันไม่ให้ผู้ตอบให้คะแนนเกิน 10 ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Eliminates the need for averages deviates from Price/Benefit Analysis principles.", "1": "Reduces competitors to zero does not match Chapter 5 data or formulas.", "2": "Prevents ratings above 10 is inconsistent with the case study.", "3": "Exclude all data and price randomly is incorrect."}}, {"q_th": "การกำหนดสเกลคะแนนสูงสุดในการประเมินความสำคัญและคะแนนแบรนด์ (Step 3) ผู้เขียนระบุว่าสามารถกำหนดอย่างไรได้บ้าง?", "q_en": "Regarding the maximum rating scale in Step 3, what does the text state?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ห้ามใช้ตัวเลขทศนิยม", "en": "Decimals are forbidden"}, {"th": "ต้องใช้สเกลติดลบเท่านั้น", "en": "Must use negative scales"}, {"th": "บังคับใช้เฉพาะสเกล 1–3 คะแนนเท่านั้น", "en": "Strictly restricted to a 1–3 scale"}, {"th": "สามารถกำหนดได้ตามความเหมาะสมและความง่ายในการตอบของกลุ่มตัวอย่าง เช่น เต็ม 100, เต็ม 10 หรือเต็ม 5 คะแนน", "en": "Can be set as appropriate for respondent ease, such as 100-point, 10-point, or 5-point scales"}], "ans": 4, "short_th": "เลือกสเกล 100, 10 หรือ 5 คะแนนตามความเหมาะสมของกลุ่มตัวอย่าง", "short_en": "Choose 100, 10, or 5 points depending on respondent convenience.", "why_th": "เลือกสเกล 100, 10 หรือ 5 คะแนนตามความเหมาะสมของกลุ่มตัวอย่าง", "why_en": "Choose 100, 10, or 5 points depending on respondent convenience.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก ห้ามใช้ตัวเลขทศนิยม ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก ต้องใช้สเกลติดลบเท่านั้น คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "3": "ตัวเลือก บังคับใช้เฉพาะสเกล 1–3 คะแนนเท่านั้น ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Decimals are forbidden is inconsistent with the case study.", "2": "Must use negative scales deviates from Price/Benefit Analysis principles.", "3": "Strictly restricted to a 1–3 scale does not match Chapter 5 data or formulas."}}, {"q_th": "หาก Evian ต้องการเพิ่มส่วนแบ่งตลาด (Market Share) โดยอิงจากผลตาราง 5.4 ผู้เขียนเสนอทางเลือกด้านราคาอย่างไร?", "q_en": "If Evian wants to increase market share based on Table 5.4, what pricing options does the author suggest?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ขึ้นราคาเป็น 120 บาท", "en": "Raise price to 120 Baht"}, {"th": "ขึ้นราคาเป็น 171.56 บาทเท่ากับ Voss", "en": "Raise price to 171.56 Baht to match Voss"}, {"th": "แจกฟรีทุกขวดตลอดปี", "en": "Give away all bottles free"}, {"th": "ลดราคาลงมาที่ประมาณ 83 บาท (คุ้มค่าเทียบคู่แข่งส่วนใหญ่) หรือลดลงถึงประมาณ 70 บาท ขึ้นอยู่กับเป้าหมายส่วนแบ่งตลาด", "en": "Lower price to around 83 Baht (competitive against most rivals) or down to ~70 Baht depending on target market share"}], "ans": 4, "short_th": "ลดราคาลงมาแถว 83 บาท หรือ 70 บาทตามระดับส่วนแบ่งตลาดที่ต้องการ", "short_en": "Cut price to ~83 Baht or ~70 Baht depending on desired market share.", "why_th": "ลดราคาลงมาแถว 83 บาท หรือ 70 บาทตามระดับส่วนแบ่งตลาดที่ต้องการ", "why_en": "Cut price to ~83 Baht or ~70 Baht depending on desired market share.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก ขึ้นราคาเป็น 120 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก ขึ้นราคาเป็น 171.56 บาทเท่ากับ Voss ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก แจกฟรีทุกขวดตลอดปี ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Raise price to 120 Baht deviates from Price/Benefit Analysis principles.", "2": "Raise price to 171.56 Baht to match Voss does not match Chapter 5 data or formulas.", "3": "Give away all bottles free is inconsistent with the case study."}}];</script>
+    <script>window.QUIZ_DATA = [{"q_th": "หัวใจสำคัญของ Competition-Based Pricing ตามบทที่ 5 คือข้อใด?", "q_en": "What is the core principle of Competition-Based Pricing in Chapter 5?", "opts": [{"th": "การเปรียบเทียบระดับราคาควบคู่กับคุณประโยชน์ที่ลูกค้าได้รับจากแบรนด์เราเทียบกับคู่แข่ง", "en": "Comparing price levels alongside the benefits delivered to customers relative to competitors"}, {"th": "การคำนวณเฉพาะต้นทุนวัตถุดิบทางตรงของบริษัทตนเองเท่านั้น", "en": "Calculating only one's own direct raw material costs"}, {"th": "การผูกขาดตลาดโดยห้ามคู่แข่งรายใหม่เข้ามาจำหน่ายสินค้า", "en": "Monopolizing the market by banning new entrants"}, {"th": "การตั้งราคาให้ถูกกว่าคู่แข่งรายใหญ่ที่สุด 15% เสมอในทุกตลาด", "en": "Always pricing 15% below the largest competitor in every market"}, {"th": "การตั้งราคาให้เท่ากับคู่แข่งทุกบาททุกสตางค์โดยไม่ต้องสำรวจลูกค้า", "en": "Setting prices identical to competitors without customer research"}], "ans": 0, "short_th": "เปรียบเทียบ 'ราคา' กับ 'คุณประโยชน์ (Benefits)' ที่ส่งมอบเทียบกับคู่แข่ง", "short_en": "Compare price against delivered benefits relative to competitors.", "why_th": "Competition-Based Pricing ไม่ใช่การลดราคาตามคู่แข่งอย่างไร้ทิศทาง แต่คือการเทียบสัดส่วนราคาต่อคุณค่า (Price/Benefit) เพื่อให้ราคาสอดคล้องกับคุณค่าในสายตาลูกค้า", "why_en": "Competition-based pricing evaluates price alongside delivered benefits relative to rivals to ensure price aligns with customer-perceived value.", "wrong_th": {"1": "นั่นคือแนวคิด Cost-Based Pricing ไม่ใช่ Competition-Based Pricing", "2": "ไม่เกี่ยวข้องกับวิธีการวิเคราะห์ราคาเทียบคู่แข่ง", "3": "การตัดราคาแข่งโดยไม่ดูคุณค่าอาจนำไปสู่สงครามราคาที่ธุรกิจสู้ต้นทุนไม่ไหว", "4": "ต้องสำรวจปัจจัยที่ลูกค้าให้ความสำคัญและคะแนนรับรู้ของแต่ละแบรนด์"}, "wrong_en": {"1": "That describes Cost-Based Pricing.", "2": "Unrelated to competitive price/benefit analysis.", "3": "Blindly undercutting prices risks an unsustainable price war.", "4": "Customer importance weights and perceived brand scores are essential."}}, {"q_th": "จากกรณีศึกษาผู้ผลิตเหล็กในสหรัฐฯ ที่เสียลูกค้าในแคนาดาให้คู่แข่งจากเอเชียซึ่งขายถูกกว่า 15% เหตุใดการลดราคาสู้จึงล้มเหลว และบริษัทแก้ไขอย่างไร?", "q_en": "In the U.S. steel manufacturer case study (Asian rival 15% cheaper), why did price-matching fail and how did the U.S. firm recover?", "opts": [{"th": "บริษัทลดราคาลงอีก 50% จนคู่แข่งเอเชียล้มละลาย", "en": "The firm cut prices by another 50% until the Asian rival went bankrupt"}, {"th": "บริษัทร้องเรียนรัฐบาลให้ห้ามนำเข้าเหล็กจากเอเชีย 100%", "en": "The firm lobbied for a 100% import ban"}, {"th": "บริษัทปิดโรงงานในสหรัฐฯ แล้วย้ายไปตั้งในแคนาดาทั้งหมด", "en": "The firm closed all U.S. plants and moved to Canada"}, {"th": "คู่แข่งต้นทุนต่ำกว่ามากจึงลดราคาสู้ไม่ไหว บริษัทจึงปรับขึ้นราคาและชูจุดแข็งเรื่องการสั่งซื้อล็อตเล็กได้กับบริการเทคนิคที่รวดเร็ว", "en": "The rival had far lower production costs, so the U.S. firm raised prices back up and emphasized small-batch ordering and fast technical support"}, {"th": "บริษัทเปลี่ยนไปขายน้ำแร่แทนการผลิตเหล็ก", "en": "The firm switched to selling mineral water"}], "ans": 3, "short_th": "สู้สงครามราคาไม่ไหวจึงขึ้นราคากลับ แล้วสร้างความต่างด้วย Small-batch ordering และบริการเทคนิคที่รวดเร็ว", "short_en": "Price-matching failed; the firm raised prices and differentiated via small-batch orders and fast support.", "why_th": "ฝ่ายการตลาดพบว่าคู่แข่งเอเชียอยู่ไกลทำให้ลูกค้าต้องสั่งล็อตใหญ่ แบกสต็อกเอง และซัพพอร์ตช้า บริษัทสหรัฐฯ จึงขึ้นราคาและขายความยืดหยุ่นในการสั่งซื้อพร้อมบริการเทคนิคที่ฉับไว", "why_en": "Marketing discovered the distant rival forced bulky orders and had slow support; the U.S. firm raised prices and offered small-batch orders plus rapid technical support.", "wrong_th": {"0": "บริษัทสหรัฐฯ สู้สงครามราคาไม่ไหวเนื่องจากต้นทุนสูงกว่า", "1": "บริษัทแก้เกมด้วยกลยุทธ์คุณค่าและบริการ ไม่ใช่การแบนนำเข้า", "2": "ไม่มีการย้ายฐานการผลิตในกรณีศึกษา", "4": "ไม่เป็นความจริง"}, "wrong_en": {"0": "The U.S. firm could not sustain further price cuts.", "1": "They won customers back via superior service value, not a ban.", "2": "No plant relocation occurred in the case.", "4": "Incorrect."}}, {"q_th": "ใครคือผู้เสนอแนวคิด 'Price/Benefit Analysis' ในปี 1970 ซึ่งเป็นรากฐานของ Value Mapping และ Value Equivalence Line?", "q_en": "Who introduced 'Price/Benefit Analysis' in 1970, laying the foundation for Value Mapping and the Value Equivalence Line?", "opts": [{"th": "Clive Granger", "en": "Clive Granger"}, {"th": "Andreas Hinterhuber", "en": "Andreas Hinterhuber"}, {"th": "Aswath Damodaran", "en": "Aswath Damodaran"}, {"th": "Dan Nimer", "en": "Dan Nimer"}, {"th": "Peter van Westendorp", "en": "Peter van Westendorp"}], "ans": 3, "short_th": "Dan Nimer (1970)", "short_en": "Dan Nimer (1970)", "why_th": "Dan Nimer นักวิชาการด้านการตั้งราคายุคบุกเบิกได้เสนอแนวคิด Price/Benefit Analysis ในปี 1970 เพื่อเปรียบเทียบราคากับคุณประโยชน์ระหว่างแบรนด์", "why_en": "Pricing pioneer Dan Nimer proposed Price/Benefit Analysis in 1970 to compare prices paid against multi-factor benefits across brands.", "wrong_th": {"0": "Clive Granger เป็นผู้ร่วมพัฒนา Gabor-Granger Model (บทที่ 7)", "1": "Hinterhuber เป็นผู้วิจัยสัดส่วนการใช้วิธีตั้งราคา 44%/37%/17% ในบทที่ 3.1", "2": "Damodaran เป็นแหล่งข้อมูลอัตรากำไรอุตสาหกรรมในตาราง 3.6", "4": "Peter van Westendorp เป็นผู้พัฒนา Price Sensitivity Meter (บทที่ 8)"}, "wrong_en": {"0": "Clive Granger co-developed the Gabor-Granger Model (Ch.7).", "1": "Hinterhuber researched the 44%/37%/17% pricing method adoption rates.", "2": "Damodaran is the source of industry margin data in Table 3.6.", "4": "Peter van Westendorp developed the Price Sensitivity Meter (Ch.8)."}}, {"q_th": "จากตาราง 5.1 (เครื่องจักรบริษัท Coco) หาก Coco มีคะแนนรวม 44,200 คะแนน และ Competitor 1 มีคะแนนรวม 41,400 คะแนน โดย Competitor 1 ตั้งราคา 1,100,000 บาท ราคาสูงสุดที่ Coco ตั้งได้โดยลูกค้ายังรู้สึกคุ้มค่าเท่าเทียมคือเท่าใด?", "q_en": "In Table 5.1, Coco scores 44,200 vs. Competitor 1's 41,400. If Competitor 1 prices its machine at 1,100,000 Baht, what is the maximum price Coco can charge for equivalent perceived value?", "opts": [{"th": "1,177,000 บาท (สูงกว่าคู่แข่ง 7%)", "en": "1,177,000 Baht (7% higher than Competitor 1)"}, {"th": "1,518,000 บาท (สูงกว่าคู่แข่ง 38%)", "en": "1,518,000 Baht (38% higher than 1.1M)"}, {"th": "1,100,000 บาท (เท่ากับคู่แข่งพอดี)", "en": "1,100,000 Baht (exact match)"}, {"th": "1,030,000 บาท (ต่ำกว่าคู่แข่ง 7%)", "en": "1,030,000 Baht (7% lower)"}, {"th": "1,380,000 บาท (สูงกว่าคู่แข่ง 38%)", "en": "1,380,000 Baht (38% higher)"}], "ans": 0, "short_th": "44,200 ÷ 41,400 ≈ 1.07 → 1,100,000 × 1.07 = 1,177,000 บาท", "short_en": "44,200 ÷ 41,400 ≈ 1.07 → 1,100,000 × 1.07 = 1,177,000 Baht.", "why_th": "อัตราส่วนคุณประโยชน์ Coco ต่อ Competitor 1 = 44,200 / 41,400 = 1.07 (สูงกว่า 7%) เมื่อคูณราคา 1,100,000 บาท จะได้ 1,177,000 บาท", "why_en": "Benefit ratio = 44,200 / 41,400 = 1.07 (+7%). Multiplying 1,100,000 × 1.07 yields 1,177,000 Baht.", "wrong_th": {"1": "นำอัตราส่วนของ Competitor 2 (1.38) มาคูณราคาของ Competitor 1 ผิดคู่", "2": "หากตั้งเท่ากัน ลูกค้าจะรู้สึกคุ้มค่ามากเป็นพิเศษ แต่ราคาสูงสุดที่สมดุลคือ 1,177,000 บาท", "3": "Coco มีคะแนนคุณประโยชน์สูงกว่า จึงตั้งราคาสูงกว่าได้ ไม่ใช่ต่ำกว่า", "4": "1,380,000 บาท เป็นราคาเทียบกับ Competitor 2 (ที่ขาย 1,000,000 บาท และได้ 32,000 คะแนน)"}, "wrong_en": {"1": "Applies Competitor 2's 1.38 ratio to Competitor 1's price.", "2": "Matching 1,100,000 Baht gives extra surplus, but the maximum balanced price is 1,177,000 Baht.", "3": "Coco has higher benefit scores, justifying a price premium, not a discount.", "4": "1,380,000 Baht is relative to Competitor 2 (1,000,000 Baht, 32,000 score)."}}, {"q_th": "จากตาราง 5.1 หากบริษัท Coco ต้องการปรับปรุงจุดอ่อนของตนเองเพื่อเพิ่มคุณค่าในสายตาลูกค้า ควรเลือกพัฒนาปัจจัยใดก่อนระหว่าง Shipping และ Packaging เพราะเหตุใด?", "q_en": "In Table 5.1, should Coco prioritize improving Shipping or Packaging first, and why?", "opts": [{"th": "ควรปรับปรุง Shipping ก่อน เพราะลูกค้าให้คะแนนความสำคัญ (Importance Weight) แก่ Shipping สูงถึง 80 คะแนน ขณะที่ Packaging ได้ 50 คะแนน", "en": "Prioritize Shipping first because customers assign it a higher importance weight (80) than Packaging (50)"}, {"th": "ควรลดคุณภาพเครื่องจักรลงเพื่อนำเงินมาทำกล่องบรรจุภัณฑ์", "en": "Lower machine quality to fund better packaging"}, {"th": "ไม่ต้องปรับปรุงทั้งคู่ เพราะ Coco ชนะคู่แข่งทุกด้านอยู่แล้ว", "en": "Improve neither because Coco already leads in every single factor"}, {"th": "ควรปรับปรุง Packaging ก่อน เพราะ Coco ได้คะแนน Packaging ต่ำที่สุดที่ 80 คะแนน", "en": "Prioritize Packaging first because Coco scored lowest on it (80)"}, {"th": "ควรปรับปรุง Shipping และ Packaging พร้อมกันโดยไม่สนใจต้นทุน", "en": "Improve both simultaneously regardless of cost"}], "ans": 0, "short_th": "ปรับปรุง Shipping ก่อน เพราะน้ำหนักความสำคัญสูงกว่า (80 vs 50)", "short_en": "Improve Shipping first because its importance weight is higher (80 vs. 50).", "why_th": "ในตาราง 5.1 Shipping มีความสำคัญ 80 คะแนน (ปรับจาก 90 เป็น 100 ได้คะแนนเพิ่ม 800) ส่วน Packaging มีความสำคัญ 50 คะแนน การแก้ Shipping จึงสร้างผลกระทบต่อการรับรู้คุณค่าได้มากกว่า", "why_en": "Shipping has an importance weight of 80 vs. Packaging's 50, so improving Shipping generates a larger gain in customer-perceived value.", "wrong_th": {"1": "คุณภาพมีน้ำหนักความสำคัญสูงสุด (100) การลดคุณภาพจะทำลายจุดแข็งหลัก", "2": "Coco แพ้คู่แข่ง 1 และ 2 ในด้าน Shipping (90 vs 100) และ Packaging (80 vs 100)", "3": "แม้คะแนนรับรู้จะต่ำกว่าเล็กน้อย แต่น้ำหนักความสำคัญของ Shipping สูงกว่ามาก (80 vs 50) จึงเพิ่มคะแนนรวมได้มากกว่า", "4": "การบริหารทรัพยากรควรจัดลำดับความสำคัญตามน้ำหนักความสำคัญของลูกค้า"}, "wrong_en": {"1": "Quality has the highest weight (100); cutting it would hurt core value.", "2": "Coco trails both rivals in Shipping (90 vs. 100) and Packaging (80 vs. 100).", "3": "Shipping carries a much higher importance weight (80 vs. 50), yielding a bigger total score boost.", "4": "Resource allocation should prioritize by customer importance weights."}}, {"q_th": "ในกรณีศึกษาน้ำแร่ Evian (Step 2) เหตุใดผู้เขียนจึงต้องแปลงราคาน้ำแร่ทุกยี่ห้อให้เป็นขนาด '750 มิลลิลิตร' ก่อนนำไปวิเคราะห์?", "q_en": "In the Evian mineral water case (Step 2), why did the author convert all brand prices to a standardized '750 ml' volume?", "opts": [{"th": "เพราะแต่ละยี่ห้อจำหน่ายในขนาดบรรจุที่ต่างกัน (เช่น 500 ml, 750 ml, 800 ml, 1,000 ml) จึงต้องปรับฐานปริมาณให้เท่ากันเพื่อเปรียบเทียบราคาต่อหน่วยอย่างยุติธรรม", "en": "Because brands sell in different bottle sizes (500, 750, 800, 1,000 ml), requiring a uniform unit base for fair price comparison"}, {"th": "เพราะโปรแกรมคำนวณไม่รองรับตัวเลขที่เกิน 100 บาท", "en": "Because calculation software rejects numbers over 100 Baht"}, {"th": "เพราะลูกค้าดื่มน้ำได้ครั้งละ 750 มิลลิลิตรพอดี", "en": "Because consumers always drink exactly 750 ml"}, {"th": "เพื่อทำให้ราคาน้ำแร่ Fiji ดูแพงกว่า Voss", "en": "To make Fiji appear more expensive than Voss"}, {"th": "เพราะกฎหมายบังคับให้น้ำแร่ทุกขวดในไทยมีขนาด 750 มิลลิลิตรเท่านั้น", "en": "Because laws mandate 750 ml bottles for all mineral water"}], "ans": 0, "short_th": "แต่ละแบรนด์มีขนาดขวดไม่เท่ากัน จึงต้องปรับให้เป็นปริมาณมาตรฐานเดียวกัน (750 ml) เพื่อเทียบราคาอย่างเป็นธรรม", "short_en": "Brands come in different bottle sizes, so standardizing to 750 ml enables fair unit-price comparison.", "why_th": "น้ำแร่แต่ละยี่ห้อมีขนาดต่างกัน (เช่น Fiji 500 ml = 41 บาท, Voss 800 ml = 183 บาท, San Pellegrino 1,000 ml = 91 บาท) การแปลงเป็น 750 ml ทำให้เปรียบเทียบราคาได้อย่างถูกต้อง", "why_en": "Converting Fiji (500 ml), Voss (800 ml), and San Pellegrino (1,000 ml) to a uniform 750 ml standard ensures an apples-to-apples price comparison.", "wrong_th": {"1": "ไม่เป็นความจริง", "2": "750 ml เป็นขนาดมาตรฐานที่พบได้ทั่วไปในตลาดน้ำแร่", "3": "เป็นการคำนวณตามสัดส่วนจริง (41 × 750/300 = 61.50 บาท)", "4": "แต่ละยี่ห้อขายต่างขนาดกันจริงในท้องตลาด เช่น Fiji 500 ml, Voss 800 ml"}, "wrong_en": {"1": "Incorrect.", "2": "750 ml is a common standard bottle size in the mineral water market.", "3": "It is a proportional unit conversion (41 × 750/300 = 61.50 Baht).", "4": "Brands sell various bottle sizes in reality (e.g., Fiji 500 ml, Voss 800 ml)."}}, {"q_th": "น้ำแร่ Fiji ขนาด 500 มิลลิลิตร ราคา 41 บาท เมื่อคำนวณปรับเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะมีราคาเท่ากับข้อใด?", "q_en": "Fiji mineral water (500 ml) sells for 41 Baht. What is its standardized price per 750 ml?", "opts": [{"th": "27.33 บาท", "en": "27.33 Baht"}, {"th": "61.50 บาท", "en": "61.50 Baht"}, {"th": "41.00 บาท", "en": "41.00 Baht"}, {"th": "82.00 บาท", "en": "82.00 Baht"}, {"th": "54.67 บาท", "en": "54.67 Baht"}], "ans": 1, "short_th": "41 × (750 / 500) = 41 × 1.5 = 61.50 บาท", "short_en": "41 × (750 / 500) = 41 × 1.5 = 61.50 Baht.", "why_th": "แปลงขนาดจาก 500 ml เป็น 750 ml (เพิ่มขึ้น 1.5 เท่า): 41 × 1.5 = 61.50 บาท", "why_en": "Scaling from 500 ml to 750 ml (1.5×): 41 × 1.5 = 61.50 Baht.", "wrong_th": {"0": "สลับเศษส่วนเป็น 500/750 แทนที่จะเป็น 750/300", "2": "ลืมปรับขนาดจาก 500 ml เป็น 750 ml", "3": "82.00 บาท คือราคาสำหรับ 1,000 ml (41 × 2)", "4": "คำนวณสัดส่วนผิด"}, "wrong_en": {"0": "Inverts the fraction to 500/750 instead of 750/300.", "2": "Forgot to adjust from 500 ml to 750 ml.", "3": "82.00 Baht would be for 1,000 ml.", "4": "Incorrect ratio."}}, {"q_th": "จากตาราง 5.4 (ผลการวิเคราะห์ราคาน้ำแร่ Evian ที่ขาย 96 บาท/750 ml) ข้อใดสรุปผลการเปรียบเทียบกับคู่แข่งได้ถูกต้องที่สุด?", "q_en": "Based on Table 5.4 (Evian priced at 96 Baht/750 ml), which conclusion about Evian's price-to-benefit positioning is correct?", "opts": [{"th": "Evian ควรขึ้นราคาเป็น 200 บาททันทีโดยไม่ต้องทำอะไรเพิ่ม", "en": "Evian should immediately raise its price to 200 Baht without changes"}, {"th": "Evian ตั้งราคาถูกเกินไปเมื่อเทียบกับทุกแบรนด์ในตลาด รวมถึง Fiji และ San Pellegrino", "en": "Evian is underpriced relative to all brands, including Fiji and San Pellegrino"}, {"th": "Voss มีราคาสูงสุดที่ Evian ควรตั้งไม่เกิน 96 บาทพอดี", "en": "Voss implies Evian should charge no more than 96 Baht"}, {"th": "Evian และ Ogeu มีคะแนนคุณประโยชน์เท่ากันพอดีที่ 1.00 : 1", "en": "Evian and Ogeu have an exact 1.00:1 benefit ratio"}, {"th": "Evian ตั้งราคา 96 บาท แพงเกินคุณค่าที่ลูกค้ารับรู้เมื่อเทียบกับคู่แข่งทุกแบรนด์ ยกเว้น Voss ที่ Evian ยังดูคุ้มค่ากว่า", "en": "At 96 Baht, Evian is overpriced relative to perceived benefits against every rival except Voss, where Evian offers better value"}], "ans": 4, "short_th": "96 บาทสูงกว่าราคาเหมาะสมเมื่อเทียบกับทุกแบรนด์ ยกเว้น Voss (162.7 บาท)", "short_en": "96 Baht exceeds justified prices against all brands except Voss (162.7 Baht).", "why_th": "ในตาราง 5.4 ราคาเหมาะสมสูงสุดของ Evian เทียบ Ogeu (89.7), Solan (83.7), San Pellegrino (71.6), Fiji (70.9), Perrier (93.2), Acqua Panna (83.7) ล้วนต่ำกว่า 96 บาท มีเพียงเทียบกับ Voss (162.7 บาท) ที่ 96 บาทดูคุ้มค่า", "why_en": "In Table 5.4, justified ceilings vs. all rivals range from 70.9 to 93.2 Baht (below 96 Baht), except Voss (162.7 Baht).", "wrong_th": {"0": "ราคา 96 บาทก็สูงเกินการรับรู้คุณค่าปัจจุบันแล้ว", "1": "ราคาเหมาะสมเทียบกับ Fiji คือ 70.9 บาท และ San Pellegrino คือ 71.6 บาท ซึ่ง Evian ขายแพงกว่ามาก (96 บาท)", "2": "เทียบกับ Voss (0.95:1 × 171.56) Evian ตั้งราคาได้สูงถึง 162.7 บาท", "3": "อัตราส่วนคุณประโยชน์ Evian : Ogeu คือ 1.08 : 1 (ราคาไม่ควรเกิน 89.7 บาท)"}, "wrong_en": {"0": "Even 96 Baht already exceeds current perceived value.", "1": "Evian's justified prices vs. Fiji (70.9) and San Pellegrino (71.6) are far below 96 Baht.", "2": "Against Voss (0.95:1 × 171.56), Evian's justified ceiling is 162.7 Baht.", "3": "Evian:Ogeu benefit ratio is 1.08:1 (max price 89.7 Baht)."}}, {"q_th": "หากผู้บริหารน้ำแร่ Evian ต้องการ 'รักษาภาพลักษณ์แบรนด์หรูหราและไม่ต้องการลดราคา' จาก 96 บาท ควรใช้แนวทางใดตามคำแนะนำในบทที่ 5?", "q_en": "If Evian's managers want to 'maintain a luxury brand image without cutting the 96 Baht price', what strategy does Chapter 5 recommend?", "opts": [{"th": "ลดขนาดขวดจาก 750 ml เหลือ 300 ml แต่ขายราคา 96 บาทเท่าเดิมเงียบ ๆ", "en": "Secretly shrink bottle size from 750 ml to 300 ml at 96 Baht"}, {"th": "เร่งสื่อสารสร้างการรับรู้ในจุดที่คะแนนยังต่ำ เช่น มาตรฐานการผลิต การรับรองจากองค์กร และเอกลักษณ์ของรสชาติ เพื่อให้ลูกค้าเห็นคุณค่าคุ้มราคา", "en": "Increase consumer awareness of low-scoring areas—standardized production, reputable certifications, and taste uniqueness—to elevate perceived value"}, {"th": "บังคับให้ซูเปอร์มาร์เก็ตถอดสินค้าคู่แข่งออกจากชั้นวาง", "en": "Force supermarkets to remove all rival brands"}, {"th": "เลิกทำการตลาดทั้งหมดเพื่อประหยัดงบประมาณ", "en": "Stop all marketing to cut costs"}, {"th": "ลดราคาลงมาเหลือ 60 บาทเพื่อแข่งกับ Fiji", "en": "Slash price to 60 Baht to undercut Fiji"}], "ans": 1, "short_th": "สื่อสารจุดแข็งในด้านที่คะแนนยังต่ำ (การผลิต การรับรอง รสชาติ) เพื่อยกระดับ Perceived Value", "short_en": "Communicate strengths in low-scoring criteria (production, certifications, taste) to raise perceived value.", "why_th": "บทที่ 5 แนะนำว่าหากไม่ต้องการลดราคาและอยากรักษาภาพลักษณ์พรีเมียม ต้องยกระดับการรับรู้คุณค่าในปัจจัยที่คะแนนยังต่ำ (การผลิต การรับรอง รสชาติ) และสื่อสารจุดขายที่เป็นเอกลักษณ์", "why_en": "Chapter 5 advises boosting perceived value on weak criteria (production process, endorsements, taste) and highlighting USPs when avoiding price cuts.", "wrong_th": {"0": "การลดปริมาณแบบไม่โปร่งใสทำลายความเชื่อมั่นแบรนด์", "2": "ผิดกฎหมายการแข่งขันทางการค้า", "3": "การไม่สื่อสารจุดขายจะทำให้ลูกค้าไม่เห็นความต่างของคุณค่า", "4": "ขัดกับเป้าหมายการรักษาภาพลักษณ์หรูหราและไม่ลดราคา"}, "wrong_en": {"0": "Shrinkflation without transparency harms brand trust.", "2": "Violates competition laws.", "3": "Without communication, perceived value remains low.", "4": "Contradicts the goal of maintaining a luxury image without price cuts."}}, {"q_th": "ข้อสรุปสำคัญท้ายบทที่ 5 แสดงให้เห็นความเชื่อมโยงระหว่างวิธีการตั้งราคาทั้ง 3 ฐาน (Cost, Competition, Customer Value) อย่างไร?", "q_en": "How does Chapter 5's conclusion describe the relationship among the three pricing foundations (Cost, Competition, Customer Value)?", "opts": [{"th": "Markup Pricing และ Target Return Pricing เป็นวิธีที่อยู่ในกลุ่ม Customer Value-Based Pricing", "en": "Markup and Target Return Pricing belong to Customer Value-Based Pricing"}, {"th": "ในโลกธุรกิจจริง มีเพียงวิธีเดียวเท่านั้นที่ใช้ได้ผลคือการตั้งราคาตามคู่แข่ง", "en": "In real business, only competition-based pricing works"}, {"th": "ทั้งสามวิธีไม่ได้แยกขาดจากกันอย่างสิ้นเชิง แต่ละวิธีต่างนำผลลัพธ์จากฐานอื่นมาประกอบการตัดสินใจเสมอ ชื่อเรียกเพียงสะท้อนจุดเน้นหลักเท่านั้น", "en": "The three methods are not completely separate; each incorporates insights from the other bases, with the label reflecting only the primary focus"}, {"th": "ทั้งสามวิธีห้ามนำมาใช้ร่วมกันโดยเด็ดขาดเพราะจะทำให้สมการขัดแย้งกัน", "en": "The three methods must never be combined because they contradict each other"}, {"th": "Competition-Based Pricing ไม่ต้องสนใจต้นทุนการผลิตของตนเองเลยแม้แต่น้อย", "en": "Competition-Based Pricing completely ignores a firm's own production costs"}], "ans": 2, "short_th": "ทั้ง 3 ฐานเชื่อมโยงและเกื้อหนุนกันเสมอ ชื่อหมวดหมู่เป็นเพียงการบอกจุดเน้นหลัก", "short_en": "All three bases interconnect; category names merely reflect the primary focus.", "why_th": "ท้ายบทที่ 5 สรุปว่า Markup/Target Return (ฐานต้นทุน) ก็ยังต้องดูมาร์จิ้นคู่แข่งและวิจัยผู้บริโภค ส่วน Competition-Based ก็ต้องวิจัยปัจจัยที่ลูกค้าให้คุณค่าและคำนึงถึงต้นทุนขั้นต่ำของตนเอง", "why_en": "Chapter 5 concludes that cost-based methods still reference industry margins and demand, while competition-based pricing evaluates customer criteria and cost floors.", "wrong_th": {"0": "ทั้งสองวิธีอยู่ในกลุ่ม Cost-Based Pricing", "1": "แต่ละวิธีมีข้อดีข้อจำกัดและต้องประยุกต์ร่วมกัน", "3": "ตรงกันข้าม ผู้เขียนย้ำว่าต้องบูรณาการร่วมกัน", "4": "ในกรณี Evian ระบุชัดเจนว่าหากต้นทุน 80 บาท ก็ไม่สามารถลดราคาตามคู่แข่งที่ 68 บาทได้"}, "wrong_en": {"0": "Both belong to Cost-Based Pricing.", "1": "Each has pros/cons and works best when integrated.", "3": "On the contrary, integration is essential.", "4": "As noted in Evian's case, an 80 Baht unit cost prevents dropping price to 68 Baht."}}, {"q_th": "หากแบรนด์ A ได้คะแนนรวมถ่วงน้ำหนัก 50,000 คะแนน และคู่แข่ง B ได้ 40,000 คะแนน อัตราส่วนคุณประโยชน์ (Benefit Ratio) ของ A เทียบ B คือเท่าใด?", "q_en": "If Brand A scores 50,000 and Rival B scores 40,000, what is A's Benefit Ratio relative to B?", "opts": [{"th": "1.00 : 1 (ราคาเท่ากัน)", "en": "1.00 : 1 (equal price)"}, {"th": "0.80 : 1 (ต้องตั้งราคาต่ำกว่า 20%)", "en": "0.80 : 1 (20% lower)"}, {"th": "2.00 : 1 (สูงกว่า 100%)", "en": "2.00 : 1 (100% higher)"}, {"th": "1.25 : 1 (ตั้งราคาสูงกว่าได้ 25%)", "en": "1.25 : 1 (up to 25% higher price)"}, {"th": "1.10 : 1 (สูงกว่า 10%)", "en": "1.10 : 1 (10% higher)"}], "ans": 3, "short_th": "50,000 ÷ 40,000 = 1.25 : 1", "short_en": "50,000 ÷ 40,000 = 1.25 : 1.", "why_th": "50,000 ÷ 40,000 = 1.25 : 1", "why_en": "50,000 ÷ 40,000 = 1.25 : 1.", "wrong_th": {"0": "ตัวเลือก 1.00 : 1 (ราคาเท่ากัน) ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 0.80 : 1 (ต้องตั้งราคาต่ำกว่า 20%) ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "2": "ตัวเลือก 2.00 : 1 (สูงกว่า 100%) ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 1.10 : 1 (สูงกว่า 10%) คลาดเคลื่อนจากหลักการ Price/Benefit Analysis"}, "wrong_en": {"0": "1.00 : 1 (equal price) is incorrect.", "1": "0.80 : 1 (20% lower) does not match Chapter 5 data or formulas.", "2": "2.00 : 1 (100% higher) is inconsistent with the case study.", "4": "1.10 : 1 (10% higher) deviates from Price/Benefit Analysis principles."}}, {"q_th": "จากข้อที่แล้ว (Benefit Ratio = 1.25 : 1) หากคู่แข่ง B ขายสินค้า 800 บาท ราคาสูงสุดที่แบรนด์ A ตั้งได้โดยลูกค้ายังรู้สึกคุ้มค่าสมดุลคือเท่าใด?", "q_en": "From the previous question (Benefit Ratio = 1.25:1), if Rival B charges 800 Baht, what is Brand A's maximum balanced price?", "opts": [{"th": "825 บาท", "en": "825 Baht"}, {"th": "900 บาท", "en": "900 Baht"}, {"th": "640 บาท", "en": "640 Baht"}, {"th": "1,250 บาท", "en": "1,250 Baht"}, {"th": "1,000 บาท", "en": "1,000 Baht"}], "ans": 4, "short_th": "800 × 1.25 = 1,000 บาท", "short_en": "800 × 1.25 = 1,000 Baht.", "why_th": "800 × 1.25 = 1,000 บาท", "why_en": "800 × 1.25 = 1,000 Baht.", "wrong_th": {"0": "ตัวเลือก 825 บาท ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 900 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก 640 บาท ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก 1,250 บาท ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "825 Baht is incorrect.", "1": "900 Baht deviates from Price/Benefit Analysis principles.", "2": "640 Baht does not match Chapter 5 data or formulas.", "3": "1,250 Baht is inconsistent with the case study."}}, {"q_th": "จากข้อที่แล้ว หากแบรนด์ A ตั้งราคาจริงเพียง 900 บาท (ต่ำกว่าเพดาน 1,000 บาท) ลูกค้าจะรู้สึกอย่างไรเมื่อเทียบกับคู่แข่ง B?", "q_en": "In that scenario, if Brand A prices at 900 Baht (below the 1,000 Baht ceiling), how will customers perceive it vs. Rival B?", "opts": [{"th": "ลูกค้ารู้สึกว่าแบรนด์ A แพงเกินจริง", "en": "Customers feel Brand A is overpriced"}, {"th": "ลูกค้ารู้สึกว่าสินค้าคุณภาพต่ำ", "en": "Customers suspect poor quality"}, {"th": "ลูกค้าจะเลิกซื้อแบรนด์ A ทันที", "en": "Customers immediately abandon Brand A"}, {"th": "ลูกค้ารู้สึกว่าได้รับความคุ้มค่ามากกว่าคู่แข่ง B (ได้ประโยชน์สูงกว่าสัดส่วนราคาที่จ่ายเพิ่ม)", "en": "Customers perceive superior value for money compared to Rival B"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 3, "short_th": "ราคาต่ำกว่าจุดสมดุลคุณประโยชน์ ทำให้เกิดส่วนเกินผู้บริโภค (Surplus)", "short_en": "Pricing below the benefit-adjusted ceiling creates superior perceived value.", "why_th": "ราคาต่ำกว่าจุดสมดุลคุณประโยชน์ ทำให้เกิดส่วนเกินผู้บริโภค (Surplus)", "why_en": "Pricing below the benefit-adjusted ceiling creates superior perceived value.", "wrong_th": {"0": "ตัวเลือก ลูกค้ารู้สึกว่าแบรนด์ A แพงเกินจริง ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "1": "ตัวเลือก ลูกค้ารู้สึกว่าสินค้าคุณภาพต่ำ คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก ลูกค้าจะเลิกซื้อแบรนด์ A ทันที ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Customers feel Brand A is overpriced does not match Chapter 5 data or formulas.", "1": "Customers suspect poor quality deviates from Price/Benefit Analysis principles.", "2": "Customers immediately abandon Brand A is inconsistent with the case study.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ในตาราง 5.1 ของบริษัท Coco ปัจจัยใดได้รับคะแนนความสำคัญ (Importance Score) สูงที่สุดจากลูกค้า (100 คะแนน)?", "q_en": "In Table 5.1 (Coco Company), which factor received the highest importance score (100 points)?", "opts": [{"th": "การให้คำปรึกษา (Advice Providing)", "en": "Advice Providing"}, {"th": "การสนับสนุนทางเทคนิค (Technical Support)", "en": "Technical Support"}, {"th": "คุณภาพ (Quality)", "en": "Quality"}, {"th": "บรรจุภัณฑ์ (Packaging)", "en": "Packaging"}, {"th": "การจัดส่ง (Shipping)", "en": "Shipping"}], "ans": 2, "short_th": "Quality ได้คะแนนความสำคัญสูงสุด 100 คะแนน", "short_en": "Quality scored 100 in importance.", "why_th": "Quality ได้คะแนนความสำคัญสูงสุด 100 คะแนน", "why_en": "Quality scored 100 in importance.", "wrong_th": {"0": "ตัวเลือก การให้คำปรึกษา (Advice Providing) ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก การสนับสนุนทางเทคนิค (Technical Support) คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "3": "ตัวเลือก บรรจุภัณฑ์ (Packaging) ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "4": "ตัวเลือก การจัดส่ง (Shipping) ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Advice Providing is incorrect.", "1": "Technical Support deviates from Price/Benefit Analysis principles.", "3": "Packaging does not match Chapter 5 data or formulas.", "4": "Shipping is inconsistent with the case study."}}, {"q_th": "ในตาราง 5.1 ของบริษัท Coco ปัจจัยใดได้รับคะแนนความสำคัญน้อยที่สุด (50 คะแนน)?", "q_en": "In Table 5.1 (Coco Company), which factor received the lowest importance score (50 points)?", "opts": [{"th": "การให้คำปรึกษา (Advice Providing)", "en": "Advice Providing"}, {"th": "การปฏิบัติตามสัญญา (Contract Compliance)", "en": "Contract Compliance"}, {"th": "บรรจุภัณฑ์ (Packaging)", "en": "Packaging"}, {"th": "คุณภาพ (Quality)", "en": "Quality"}, {"th": "การจัดส่ง (Shipping)", "en": "Shipping"}], "ans": 2, "short_th": "Packaging ได้คะแนนความสำคัญ 50 คะแนน", "short_en": "Packaging scored 50 in importance.", "why_th": "Packaging ได้คะแนนความสำคัญ 50 คะแนน", "why_en": "Packaging scored 50 in importance.", "wrong_th": {"0": "ตัวเลือก การให้คำปรึกษา (Advice Providing) ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก การปฏิบัติตามสัญญา (Contract Compliance) คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "3": "ตัวเลือก คุณภาพ (Quality) ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "4": "ตัวเลือก การจัดส่ง (Shipping) ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Advice Providing is incorrect.", "1": "Contract Compliance deviates from Price/Benefit Analysis principles.", "3": "Quality does not match Chapter 5 data or formulas.", "4": "Shipping is inconsistent with the case study."}}, {"q_th": "วิธีการคำนวณ 'Weighted Score' (คะแนนถ่วงน้ำหนัก) ของแต่ละปัจจัยในตาราง Price/Benefit Analysis คือข้อใด?", "q_en": "How is the 'Weighted Score' for each factor calculated in a Price/Benefit Analysis table?", "opts": [{"th": "นำคะแนนความสำคัญหารด้วยราคาคู่แข่ง", "en": "Divide Importance Score by competitor price"}, {"th": "นำคะแนนแบรนด์บวกกับจำนวนคู่แข่ง", "en": "Add brand score and number of rivals"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "นำคะแนนความสำคัญ (Importance Score) คูณกับคะแนนการรับรู้ของแบรนด์ในปัจจัยนั้น (Perceived Score)", "en": "Multiply the factor's Importance Score by the brand's Perceived Score for that factor"}, {"th": "นำราคาขายลบด้วยต้นทุนผันแปร", "en": "Subtract variable cost from price"}], "ans": 3, "short_th": "Weighted Score = Importance × Brand Perceived Score", "short_en": "Weighted Score = Importance × Brand Perceived Score.", "why_th": "Weighted Score = Importance × Brand Perceived Score", "why_en": "Weighted Score = Importance × Brand Perceived Score.", "wrong_th": {"0": "ตัวเลือก นำคะแนนความสำคัญหารด้วยราคาคู่แข่ง ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "1": "ตัวเลือก นำคะแนนแบรนด์บวกกับจำนวนคู่แข่ง คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก นำราคาขายลบด้วยต้นทุนผันแปร ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Divide Importance Score by competitor price does not match Chapter 5 data or formulas.", "1": "Add brand score and number of rivals deviates from Price/Benefit Analysis principles.", "2": "Exclude all data and price randomly is incorrect.", "4": "Subtract variable cost from price is inconsistent with the case study."}}, {"q_th": "ในกรณีศึกษาน้ำแร่ (Step 1) ผู้เขียนแนะนำให้ใช้การวิจัยรูปแบบใดเพื่อค้นหาปัจจัยที่ผู้บริโภคใช้ตัดสินใจซื้อนอกจากราคา?", "q_en": "In the mineral water case (Step 1), what type of research is recommended to identify non-price purchasing criteria?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "การสุ่มจับฉลากตัวเลข", "en": "Random number lottery"}, {"th": "การคำนวณภาษีมูลค่าเพิ่มย้อนหลัง", "en": "Retroactive VAT calculations"}, {"th": "การวิจัยเชิงคุณภาพ (Qualitative Research) เช่น สัมภาษณ์เชิงลึก Focus Group หรือวิเคราะห์รีวิวออนไลน์", "en": "Qualitative research such as in-depth interviews, focus groups, or analyzing online reviews"}, {"th": "การทดลองทางเคมีในห้องปฏิบัติการฟิสิกส์", "en": "Physics lab experiments"}], "ans": 3, "short_th": "ใช้ Qualitative Research เพื่อรวบรวมเกณฑ์การตัดสินใจของลูกค้า", "short_en": "Qualitative research uncovers customer decision criteria.", "why_th": "ใช้ Qualitative Research เพื่อรวบรวมเกณฑ์การตัดสินใจของลูกค้า", "why_en": "Qualitative research uncovers customer decision criteria.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก การสุ่มจับฉลากตัวเลข คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก การคำนวณภาษีมูลค่าเพิ่มย้อนหลัง ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก การทดลองทางเคมีในห้องปฏิบัติการฟิสิกส์ ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Random number lottery deviates from Price/Benefit Analysis principles.", "2": "Retroactive VAT calculations is inconsistent with the case study.", "4": "Physics lab experiments does not match Chapter 5 data or formulas."}}, {"q_th": "น้ำแร่ Voss ขนาด 800 มิลลิลิตร ราคา 183 บาท เมื่อแปลงเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะได้ราคาประมาณเท่าใด?", "q_en": "Voss mineral water (800 ml) sells for 183 Baht. What is its standardized price per 750 ml?", "opts": [{"th": "195.20 บาท", "en": "195.20 Baht"}, {"th": "183.00 บาท", "en": "183.00 Baht"}, {"th": "171.56 บาท", "en": "171.56 Baht"}, {"th": "150.00 บาท", "en": "150.00 Baht"}, {"th": "91.50 บาท", "en": "91.50 Baht"}], "ans": 2, "short_th": "183 × (750 / 800) = 171.56 บาท", "short_en": "183 × (750 / 800) = 171.56 Baht.", "why_th": "183 × (750 / 800) = 171.56 บาท", "why_en": "183 × (750 / 800) = 171.56 Baht.", "wrong_th": {"0": "ตัวเลือก 195.20 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "1": "ตัวเลือก 183.00 บาท ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก 150.00 บาท ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 91.50 บาท ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "195.20 Baht deviates from Price/Benefit Analysis principles.", "1": "183.00 Baht does not match Chapter 5 data or formulas.", "3": "150.00 Baht is inconsistent with the case study.", "4": "91.50 Baht is incorrect."}}, {"q_th": "น้ำแร่ Solan de Cabras ขนาด 1,000 มิลลิลิตร ราคา 109 บาท เมื่อแปลงเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะได้ราคาประมาณเท่าใด?", "q_en": "Solan de Cabras (1,000 ml) sells for 109 Baht. What is its standardized price per 750 ml?", "opts": [{"th": "54.50 บาท", "en": "54.50 Baht"}, {"th": "81.75 บาท", "en": "81.75 Baht"}, {"th": "109.00 บาท", "en": "109.00 Baht"}, {"th": "75.00 บาท", "en": "75.00 Baht"}, {"th": "145.33 บาท", "en": "145.33 Baht"}], "ans": 1, "short_th": "109 × (750 / 1,000) = 81.75 บาท", "short_en": "109 × 0.75 = 81.75 Baht.", "why_th": "109 × (750 / 1,000) = 81.75 บาท", "why_en": "109 × 0.75 = 81.75 Baht.", "wrong_th": {"0": "ตัวเลือก 54.50 บาท ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก 109.00 บาท ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก 75.00 บาท ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 145.33 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis"}, "wrong_en": {"0": "54.50 Baht is incorrect.", "2": "109.00 Baht does not match Chapter 5 data or formulas.", "3": "75.00 Baht is inconsistent with the case study.", "4": "145.33 Baht deviates from Price/Benefit Analysis principles."}}, {"q_th": "น้ำแร่ San Pellegrino ขนาด 1,000 มิลลิลิตร ราคา 91 บาท เมื่อแปลงเป็นขนาดมาตรฐาน 750 มิลลิลิตร จะได้ราคาประมาณเท่าใด?", "q_en": "San Pellegrino (1,000 ml) sells for 91 Baht. What is its standardized price per 750 ml?", "opts": [{"th": "45.50 บาท", "en": "45.50 Baht"}, {"th": "68.25 บาท", "en": "68.25 Baht"}, {"th": "75.00 บาท", "en": "75.00 Baht"}, {"th": "121.33 บาท", "en": "121.33 Baht"}, {"th": "91.00 บาท", "en": "91.00 Baht"}], "ans": 1, "short_th": "91 × (750 / 1,000) = 68.25 บาท", "short_en": "91 × 0.75 = 68.25 Baht.", "why_th": "91 × (750 / 1,000) = 68.25 บาท", "why_en": "91 × 0.75 = 68.25 Baht.", "wrong_th": {"0": "ตัวเลือก 45.50 บาท ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก 75.00 บาท ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก 121.33 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "4": "ตัวเลือก 91.00 บาท ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "45.50 Baht is inconsistent with the case study.", "2": "75.00 Baht is incorrect.", "3": "121.33 Baht deviates from Price/Benefit Analysis principles.", "4": "91.00 Baht does not match Chapter 5 data or formulas."}}, {"q_th": "ในตาราง 5.3 ปัจจัยใดในการเลือกซื้อน้ำแร่ที่ผู้ตอบแบบสอบถามให้คะแนนความสำคัญ (Weighted Score) สูงที่สุด (95.2 คะแนน)?", "q_en": "In Table 5.3, which mineral water criterion received the highest importance weight (95.2)?", "opts": [{"th": "แหล่งที่มาของน้ำ (Water Source)", "en": "Water Source"}, {"th": "ชื่อเสียงแบรนด์ (Reputation)", "en": "Reputation"}, {"th": "รสชาติ (Taste)", "en": "Taste"}, {"th": "กระบวนการผลิต (Production)", "en": "Production"}, {"th": "การรับรอง (Endorsement)", "en": "Endorsement"}], "ans": 0, "short_th": "Water Source ได้คะแนนความสำคัญสูงสุด 95.2", "short_en": "Water Source scored highest at 95.2.", "why_th": "Water Source ได้คะแนนความสำคัญสูงสุด 95.2", "why_en": "Water Source scored highest at 95.2.", "wrong_th": {"1": "ตัวเลือก ชื่อเสียงแบรนด์ (Reputation) คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก รสชาติ (Taste) ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก กระบวนการผลิต (Production) ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก การรับรอง (Endorsement) ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"1": "Reputation deviates from Price/Benefit Analysis principles.", "2": "Taste does not match Chapter 5 data or formulas.", "3": "Production is inconsistent with the case study.", "4": "Endorsement is incorrect."}}, {"q_th": "ในตาราง 5.3 น้ำแร่แบรนด์ใดมีคะแนนรวมถ่วงน้ำหนักสูงที่สุดเป็นอันดับ 1 (36,393.5 คะแนน)?", "q_en": "In Table 5.3, which mineral water brand achieved the highest total weighted score (36,393.5)?", "opts": [{"th": "Acqua Panna", "en": "Acqua Panna"}, {"th": "Evian", "en": "Evian"}, {"th": "Fiji", "en": "Fiji"}, {"th": "Voss", "en": "Voss"}, {"th": "Ogeu", "en": "Ogeu"}], "ans": 3, "short_th": "Voss ได้คะแนนรวมสูงสุด 36,393.5 คะแนน รองลงมาคือ Evian 34,520.9", "short_en": "Voss ranked #1 at 36,393.5, followed by Evian at 34,520.9.", "why_th": "Voss ได้คะแนนรวมสูงสุด 36,393.5 คะแนน รองลงมาคือ Evian 34,520.9", "why_en": "Voss ranked #1 at 36,393.5, followed by Evian at 34,520.9.", "wrong_th": {"0": "ตัวเลือก Acqua Panna ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก Evian ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "2": "ตัวเลือก Fiji ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก Ogeu คลาดเคลื่อนจากหลักการ Price/Benefit Analysis"}, "wrong_en": {"0": "Acqua Panna is incorrect.", "1": "Evian does not match Chapter 5 data or formulas.", "2": "Fiji is inconsistent with the case study.", "4": "Ogeu deviates from Price/Benefit Analysis principles."}}, {"q_th": "ในตาราง 5.3 น้ำแร่แบรนด์ใดมีคะแนนรวมถ่วงน้ำหนักต่ำที่สุด (29,962.0 คะแนน)?", "q_en": "In Table 5.3, which mineral water brand had the lowest total weighted score (29,962.0)?", "opts": [{"th": "Perrier", "en": "Perrier"}, {"th": "Voss", "en": "Voss"}, {"th": "Evian", "en": "Evian"}, {"th": "Fiji", "en": "Fiji"}, {"th": "Solan de Cabras", "en": "Solan de Cabras"}], "ans": 3, "short_th": "Fiji ได้ 29,962.0 คะแนน และขายในราคาต่ำสุดเช่นกัน (61.50 บาท/750 ml)", "short_en": "Fiji scored 29,962.0 and also had the lowest unit price (61.50 Baht/750 ml).", "why_th": "Fiji ได้ 29,962.0 คะแนน และขายในราคาต่ำสุดเช่นกัน (61.50 บาท/750 ml)", "why_en": "Fiji scored 29,962.0 and also had the lowest unit price (61.50 Baht/750 ml).", "wrong_th": {"0": "ตัวเลือก Perrier ไม่ถูกต้องตามกรณีศึกษา", "1": "ตัวเลือก Voss คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก Evian ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "4": "ตัวเลือก Solan de Cabras ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Perrier is inconsistent with the case study.", "1": "Voss deviates from Price/Benefit Analysis principles.", "2": "Evian does not match Chapter 5 data or formulas.", "4": "Solan de Cabras is incorrect."}}, {"q_th": "หาก Evian มีต้นทุนการผลิตอยู่ที่ 80 บาทต่อขวด 750 ml แม้ผลวิเคราะห์ Price/Benefit จะชี้ว่าควรลดราคาเหลือ 70 บาทเพื่อสู้กับ San Pellegrino และ Fiji เหตุใด Evian จึงทำไม่ได้?", "q_en": "If Evian's unit cost is 80 Baht/750 ml, why can't it drop its price to 70 Baht to match San Pellegrino and Fiji even if Price/Benefit suggests it?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะกฎหมายห้ามขายน้ำแร่ต่ำกว่า 90 บาท", "en": "Because laws ban selling water under 90 Baht"}, {"th": "เพราะ Voss จะฟ้องร้อง Evian", "en": "Because Voss would sue Evian"}, {"th": "เพราะราคา 70 บาทต่ำกว่าต้นทุนการผลิต 80 บาท (Floor Price) ซึ่งจะทำให้ธุรกิจขาดทุนทุกขวด", "en": "Because 70 Baht is below the 80 Baht production cost (floor price), causing a loss on every bottle"}, {"th": "เพราะลูกค้าไม่ชอบน้ำแร่ราคาถูก", "en": "Because customers hate cheap water"}], "ans": 3, "short_th": "ต้นทุน 80 บาททำหน้าที่เป็น Floor Price ที่ห้ามตั้งราคาต่ำกว่า", "short_en": "The 80 Baht cost acts as a floor price.", "why_th": "ต้นทุน 80 บาททำหน้าที่เป็น Floor Price ที่ห้ามตั้งราคาต่ำกว่า", "why_en": "The 80 Baht cost acts as a floor price.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก เพราะกฎหมายห้ามขายน้ำแร่ต่ำกว่า 90 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก เพราะ Voss จะฟ้องร้อง Evian ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก เพราะลูกค้าไม่ชอบน้ำแร่ราคาถูก ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Because laws ban selling water under 90 Baht deviates from Price/Benefit Analysis principles.", "2": "Because Voss would sue Evian is inconsistent with the case study.", "4": "Because customers hate cheap water does not match Chapter 5 data or formulas."}}, {"q_th": "แนวคิดใดต่อไปนี้ที่มีรากฐานพัฒนามาจาก Price/Benefit Analysis ของ Dan Nimer (1970)?", "q_en": "Which of the following concepts evolved from Dan Nimer's (1970) Price/Benefit Analysis?", "opts": [{"th": "FIFO และ LIFO", "en": "FIFO and LIFO"}, {"th": "สมการถดถอยพหุนามกำลังสาม", "en": "Cubic polynomial regression"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Value Mapping, Perceived Value Pricing และ Value Equivalence Line", "en": "Value Mapping, Perceived Value Pricing, and the Value Equivalence Line"}, {"th": "Activity-Based Costing (ABC) และ Markup on Cost", "en": "Activity-Based Costing and Markup on Cost"}], "ans": 3, "short_th": "Price/Benefit Analysis เป็นต้นกำเนิดของ Value Mapping และ Value Equivalence Line", "short_en": "Price/Benefit Analysis founded Value Mapping and Value Equivalence Line.", "why_th": "Price/Benefit Analysis เป็นต้นกำเนิดของ Value Mapping และ Value Equivalence Line", "why_en": "Price/Benefit Analysis founded Value Mapping and Value Equivalence Line.", "wrong_th": {"0": "ตัวเลือก FIFO และ LIFO คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "1": "ตัวเลือก สมการถดถอยพหุนามกำลังสาม ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก Activity-Based Costing (ABC) และ Markup on Cost ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "FIFO and LIFO deviates from Price/Benefit Analysis principles.", "1": "Cubic polynomial regression is inconsistent with the case study.", "2": "Exclude all data and price randomly is incorrect.", "4": "Activity-Based Costing and Markup on Cost does not match Chapter 5 data or formulas."}}, {"q_th": "จากตาราง 5.1 บริษัท Coco ได้คะแนนในปัจจัย Quality = 100 (น้ำหนัก 100) และ Advice providing = 100 (น้ำหนัก 80) คะแนนถ่วงน้ำหนักรวมสองปัจจัยนี้คือเท่าใด?", "q_en": "In Table 5.1, Coco scores 100 on Quality (weight 100) and 100 on Advice Providing (weight 80). What is their combined weighted score?", "opts": [{"th": "8,000 คะแนน", "en": "8,000 points"}, {"th": "180 คะแนน", "en": "180 points"}, {"th": "20,000 คะแนน", "en": "20,000 points"}, {"th": "18,000 คะแนน (10,000 + 8,000)", "en": "18,000 points (10,000 + 8,000)"}, {"th": "10,000 คะแนน", "en": "10,000 points"}], "ans": 3, "short_th": "(100×100) + (80×100) = 10,000 + 8,000 = 18,000", "short_en": "10,000 + 8,000 = 18,000 points.", "why_th": "(100×100) + (80×100) = 10,000 + 8,000 = 18,000", "why_en": "10,000 + 8,000 = 18,000 points.", "wrong_th": {"0": "ตัวเลือก 8,000 คะแนน คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "1": "ตัวเลือก 180 คะแนน ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก 20,000 คะแนน ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 10,000 คะแนน ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "8,000 points deviates from Price/Benefit Analysis principles.", "1": "180 points is incorrect.", "2": "20,000 points is inconsistent with the case study.", "4": "10,000 points does not match Chapter 5 data or formulas."}}, {"q_th": "จากตาราง 5.1 Competitor 2 ได้คะแนน Quality = 70 (น้ำหนัก 100) และ Advice providing = 30 (น้ำหนัก 80) คะแนนถ่วงน้ำหนักของสองปัจจัยนี้คือเท่าใด?", "q_en": "In Table 5.1, Competitor 2 scores 70 on Quality (weight 100) and 30 on Advice (weight 80). What are these two weighted scores?", "opts": [{"th": "10,000 และ 8,000 คะแนน", "en": "10,000 and 8,000 points"}, {"th": "7,000 และ 2,400 คะแนน", "en": "7,000 and 2,400 points"}, {"th": "8,000 และ 7,200 คะแนน", "en": "8,000 and 7,200 points"}, {"th": "700 และ 300 คะแนน", "en": "700 and 300 points"}, {"th": "3,500 และ 1,200 คะแนน", "en": "3,500 and 1,200 points"}], "ans": 1, "short_th": "Quality: 70×100 = 7,000 | Advice: 30×80 = 2,400", "short_en": "70×100 = 7,000 and 30×80 = 2,400.", "why_th": "Quality: 70×100 = 7,000 | Advice: 30×80 = 2,400", "why_en": "70×100 = 7,000 and 30×80 = 2,400.", "wrong_th": {"0": "ตัวเลือก 10,000 และ 8,000 คะแนน ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "2": "ตัวเลือก 8,000 และ 7,200 คะแนน คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "3": "ตัวเลือก 700 และ 300 คะแนน ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 3,500 และ 1,200 คะแนน ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "10,000 and 8,000 points does not match Chapter 5 data or formulas.", "2": "8,000 and 7,200 points deviates from Price/Benefit Analysis principles.", "3": "700 and 300 points is inconsistent with the case study.", "4": "3,500 and 1,200 points is incorrect."}}, {"q_th": "ในแบบสอบถามตาราง 5.2 ผู้เขียนออกแบบให้แถวที่ 1 ระบุเกณฑ์ แถวที่ 2 ถามระดับความสำคัญ และแถวที่ 3 เป็นต้นไปถามคะแนนของแต่ละแบรนด์ มีข้อดีอย่างไร?", "q_en": "In Table 5.2, Row 1 lists criteria, Row 2 asks importance, and Rows 3+ rate each brand. What is the advantage of this layout?", "opts": [{"th": "ทำให้ไม่ต้องคำนวณค่าเฉลี่ย", "en": "Eliminates the need for averages"}, {"th": "ช่วยลดจำนวนแบรนด์คู่แข่งให้เหลือศูนย์", "en": "Reduces competitors to zero"}, {"th": "ป้องกันไม่ให้ผู้ตอบให้คะแนนเกิน 10", "en": "Prevents ratings above 10"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ช่วยให้สามารถเก็บรวบรวมข้อมูลทั้งน้ำหนักความสำคัญและคะแนนการรับรู้ของทุกแบรนด์ได้ครบถ้วนในครั้งเดียว", "en": "Allows collecting both importance weights and perceived scores across all brands simultaneously in a single survey"}], "ans": 4, "short_th": "ออกแบบตารางรวมเพื่อเก็บข้อมูลทั้งหมดได้ในคราวเดียว", "short_en": "Streamlines collecting weights and brand scores together.", "why_th": "ออกแบบตารางรวมเพื่อเก็บข้อมูลทั้งหมดได้ในคราวเดียว", "why_en": "Streamlines collecting weights and brand scores together.", "wrong_th": {"0": "ตัวเลือก ทำให้ไม่ต้องคำนวณค่าเฉลี่ย คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "1": "ตัวเลือก ช่วยลดจำนวนแบรนด์คู่แข่งให้เหลือศูนย์ ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "2": "ตัวเลือก ป้องกันไม่ให้ผู้ตอบให้คะแนนเกิน 10 ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Eliminates the need for averages deviates from Price/Benefit Analysis principles.", "1": "Reduces competitors to zero does not match Chapter 5 data or formulas.", "2": "Prevents ratings above 10 is inconsistent with the case study.", "3": "Exclude all data and price randomly is incorrect."}}, {"q_th": "การกำหนดสเกลคะแนนสูงสุดในการประเมินความสำคัญและคะแนนแบรนด์ (Step 3) ผู้เขียนระบุว่าสามารถกำหนดอย่างไรได้บ้าง?", "q_en": "Regarding the maximum rating scale in Step 3, what does the text state?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ห้ามใช้ตัวเลขทศนิยม", "en": "Decimals are forbidden"}, {"th": "ต้องใช้สเกลติดลบเท่านั้น", "en": "Must use negative scales"}, {"th": "บังคับใช้เฉพาะสเกล 1–3 คะแนนเท่านั้น", "en": "Strictly restricted to a 1–3 scale"}, {"th": "สามารถกำหนดได้ตามความเหมาะสมและความง่ายในการตอบของกลุ่มตัวอย่าง เช่น เต็ม 100, เต็ม 10 หรือเต็ม 5 คะแนน", "en": "Can be set as appropriate for respondent ease, such as 100-point, 10-point, or 5-point scales"}], "ans": 4, "short_th": "เลือกสเกล 100, 10 หรือ 5 คะแนนตามความเหมาะสมของกลุ่มตัวอย่าง", "short_en": "Choose 100, 10, or 5 points depending on respondent convenience.", "why_th": "เลือกสเกล 100, 10 หรือ 5 คะแนนตามความเหมาะสมของกลุ่มตัวอย่าง", "why_en": "Choose 100, 10, or 5 points depending on respondent convenience.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก ห้ามใช้ตัวเลขทศนิยม ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก ต้องใช้สเกลติดลบเท่านั้น คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "3": "ตัวเลือก บังคับใช้เฉพาะสเกล 1–3 คะแนนเท่านั้น ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Decimals are forbidden is inconsistent with the case study.", "2": "Must use negative scales deviates from Price/Benefit Analysis principles.", "3": "Strictly restricted to a 1–3 scale does not match Chapter 5 data or formulas."}}, {"q_th": "หาก Evian ต้องการเพิ่มส่วนแบ่งตลาด (Market Share) โดยอิงจากผลตาราง 5.4 ผู้เขียนเสนอทางเลือกด้านราคาอย่างไร?", "q_en": "If Evian wants to increase market share based on Table 5.4, what pricing options does the author suggest?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ขึ้นราคาเป็น 120 บาท", "en": "Raise price to 120 Baht"}, {"th": "ขึ้นราคาเป็น 171.56 บาทเท่ากับ Voss", "en": "Raise price to 171.56 Baht to match Voss"}, {"th": "แจกฟรีทุกขวดตลอดปี", "en": "Give away all bottles free"}, {"th": "ลดราคาลงมาที่ประมาณ 83 บาท (คุ้มค่าเทียบคู่แข่งส่วนใหญ่) หรือลดลงถึงประมาณ 70 บาท ขึ้นอยู่กับเป้าหมายส่วนแบ่งตลาด", "en": "Lower price to around 83 Baht (competitive against most rivals) or down to ~70 Baht depending on target market share"}], "ans": 4, "short_th": "ลดราคาลงมาแถว 83 บาท หรือ 70 บาทตามระดับส่วนแบ่งตลาดที่ต้องการ", "short_en": "Cut price to ~83 Baht or ~70 Baht depending on desired market share.", "why_th": "ลดราคาลงมาแถว 83 บาท หรือ 70 บาทตามระดับส่วนแบ่งตลาดที่ต้องการ", "why_en": "Cut price to ~83 Baht or ~70 Baht depending on desired market share.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก ขึ้นราคาเป็น 120 บาท คลาดเคลื่อนจากหลักการ Price/Benefit Analysis", "2": "ตัวเลือก ขึ้นราคาเป็น 171.56 บาทเท่ากับ Voss ไม่ตรงกับข้อมูลหรือการคำนวณในบทที่ 5", "3": "ตัวเลือก แจกฟรีทุกขวดตลอดปี ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Raise price to 120 Baht deviates from Price/Benefit Analysis principles.", "2": "Raise price to 171.56 Baht to match Voss does not match Chapter 5 data or formulas.", "3": "Give away all bottles free is inconsistent with the case study."}}];</script>
     
   </main>
 
@@ -167,9 +1846,254 @@
     <div class="quick-dock">
       <a class="dock-btn" href="#top">⬆️ บนสุด</a>
       <a class="dock-btn" href="#vocab-section">📚 คำศัพท์</a>
-      <a class="dock-btn" href="#quiz-section">📝 แบบฝึกหัด (50 ข้อ)</a>
+      <a class="dock-btn" href="#quiz-section">📝 แบบฝึกหัด (30 ข้อ)</a>
     </div>
     
-  <script src="../app.js"></script>
+  <script>/* Interactive Bilingual Pricing Study & Quiz Engine */
+(function() {
+  function initApp() {
+    const chapterId = (document.body && document.body.dataset.chapter) || 'hub';
+    const STORAGE_THEME = 'pricing_guide_theme';
+    const STORAGE_LANG = 'pricing_guide_lang';
+    const STORAGE_MODE = 'pricing_guide_exp_mode';
+    const STORAGE_ANS = 'pricing_guide_answers_' + chapterId;
+
+    // Safe Storage Wrapper (works even in strict file:// or private browsing modes)
+    const memStore = {};
+    function getStore(key) {
+      try { return localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
+    }
+    function setStore(key, val) {
+      memStore[key] = val;
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+    function delStore(key) {
+      delete memStore[key];
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
+
+    // Theme Initialization
+    const savedTheme = getStore(STORAGE_THEME) || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeBtn(savedTheme);
+
+    window.toggleTheme = function() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      setStore(STORAGE_THEME, next);
+      updateThemeBtn(next);
+    };
+
+    function updateThemeBtn(theme) {
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+
+    // Language Toggle (Both / TH / EN)
+    window.setLang = function(mode, save = true) {
+      document.body.classList.remove('lang-th', 'lang-en');
+      if (mode === 'th') document.body.classList.add('lang-th');
+      if (mode === 'en') document.body.classList.add('lang-en');
+      if (save) setStore(STORAGE_LANG, mode);
+      document.querySelectorAll('[data-lang-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.langBtn === mode);
+      });
+    };
+    const savedLang = getStore(STORAGE_LANG) || 'both';
+    window.setLang(savedLang, false);
+
+    // Explanation Mode Toggle (Simple Key vs Detailed Breakdown)
+    let expMode = getStore(STORAGE_MODE) || 'detailed';
+    window.setExpMode = function(mode) {
+      expMode = mode;
+      setStore(STORAGE_MODE, mode);
+      document.querySelectorAll('[data-exp-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.expBtn === mode);
+      });
+      if (window.QUIZ_DATA) {
+        const saved = getSavedAnswers();
+        Object.keys(saved).forEach(idx => {
+          renderFeedback(parseInt(idx, 10), saved[idx]);
+        });
+      }
+    };
+
+    function getSavedAnswers() {
+      try {
+        return JSON.parse(getStore(STORAGE_ANS) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAnswer(qIdx, optIdx) {
+      const saved = getSavedAnswers();
+      saved[qIdx] = optIdx;
+      setStore(STORAGE_ANS, JSON.stringify(saved));
+      updateScoreBoard();
+    }
+
+    window.resetQuiz = function() {
+      if (!confirm('ล้างคำตอบทั้งหมดของบทนี้ใช่ไหม? / Reset all answers for this chapter?')) return;
+      delStore(STORAGE_ANS);
+      window.renderQuiz();
+      updateScoreBoard();
+    };
+
+    function updateScoreBoard() {
+      if (!window.QUIZ_DATA) return;
+      const saved = getSavedAnswers();
+      const total = window.QUIZ_DATA.length;
+      let answered = 0;
+      let correct = 0;
+      Object.keys(saved).forEach(k => {
+        const idx = parseInt(k, 10);
+        if (window.QUIZ_DATA[idx]) {
+          answered++;
+          if (saved[k] === window.QUIZ_DATA[idx].ans) correct++;
+        }
+      });
+      const el = document.getElementById('scoreDisplay');
+      if (el) {
+        el.innerHTML = `ทำแล้ว <strong>${answered}/${total}</strong> ข้อ &bull; ถูก <strong>${correct}</strong> ข้อ (${answered ? Math.round((correct/answered)*100) : 0}%)`;
+      }
+      try {
+        const hubProg = JSON.parse(getStore('pricing_hub_progress') || '{}');
+        hubProg[chapterId] = { answered, correct, total };
+        setStore('pricing_hub_progress', JSON.stringify(hubProg));
+      } catch(e) {}
+    }
+
+    window.selectOption = function(qIdx, optIdx) {
+      saveAnswer(qIdx, optIdx);
+      const q = window.QUIZ_DATA[qIdx];
+      const card = document.getElementById('q-card-' + qIdx);
+      if (!card) return;
+      const buttons = card.querySelectorAll('.opt-btn');
+      buttons.forEach((btn, i) => {
+        btn.classList.remove('correct', 'wrong');
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === optIdx && optIdx !== q.ans) btn.classList.add('wrong');
+      });
+      card.classList.remove('answered-correct', 'answered-wrong');
+      card.classList.add(optIdx === q.ans ? 'answered-correct' : 'answered-wrong');
+      renderFeedback(qIdx, optIdx);
+    };
+
+    function renderFeedback(qIdx, selectedIdx) {
+      const q = window.QUIZ_DATA[qIdx];
+      const fb = document.getElementById('fb-' + qIdx);
+      if (!fb || !q) return;
+      const isCorrect = selectedIdx === q.ans;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      let html = `<div class="fb-status ${isCorrect ? 'ok' : 'no'}">
+        ${isCorrect ? '✅ ถูกต้อง! / Correct!' : `❌ ยังไม่ถูก (คุณเลือก ${letters[selectedIdx]}) — คำตอบที่ถูกคือข้อ ${letters[q.ans]}`}
+      </div>`;
+
+      if (expMode === 'simple') {
+        html += `<div>
+          <div class="th-text"><strong>เฉลยสั้น:</strong> ข้อ <strong>${letters[q.ans]}</strong> — ${q.short_th}</div>
+          <div class="en-text"><strong>Quick Answer:</strong> Option <strong>${letters[q.ans]}</strong> — ${q.short_en}</div>
+        </div>`;
+      } else {
+        html += `<div>
+          <div class="th-text"><strong>💡 ทำไมข้อ ${letters[q.ans]} จึงถูก:</strong> ${q.why_th}</div>
+          <div class="en-text"><strong>💡 Why ${letters[q.ans]} is correct:</strong> ${q.why_en}</div>
+        </div>`;
+        html += `<div class="wrong-breakdown">
+          <div class="th-text"><strong>🔍 วิเคราะห์ตัวเลือกที่ผิด (ทำไมข้ออื่นถึงไม่ใช่):</strong></div>
+          <div class="en-text"><strong>🔍 Why the other options are incorrect:</strong></div>
+          <ul>`;
+        q.opts.forEach((opt, i) => {
+          if (i !== q.ans) {
+            const reasonTh = (q.wrong_th && q.wrong_th[i]) || 'ไม่ตรงกับหลักการหรือเงื่อนไขของโจทย์ข้อนี้';
+            const reasonEn = (q.wrong_en && q.wrong_en[i]) || 'Does not match the principle or condition in this question.';
+            html += `<li>
+              <strong>ข้อ ${letters[i]}:</strong>
+              <span class="th-text">${reasonTh}</span>
+              <span class="en-text">${reasonEn}</span>
+            </li>`;
+          }
+        });
+        html += `</ul></div>`;
+      }
+
+      fb.innerHTML = html;
+      fb.classList.add('show');
+    }
+
+    window.renderQuiz = function() {
+      const container = document.getElementById('quizContainer');
+      if (!container || !window.QUIZ_DATA) return;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const saved = getSavedAnswers();
+
+      document.querySelectorAll('[data-exp-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.expBtn === expMode);
+      });
+
+      container.innerHTML = window.QUIZ_DATA.map((q, idx) => {
+        const userAns = saved[idx];
+        const hasAns = userAns !== undefined;
+        const cardClass = hasAns ? (userAns === q.ans ? 'answered-correct' : 'answered-wrong') : '';
+        return `<div class="q-card ${cardClass}" id="q-card-${idx}">
+          <div class="q-title">
+            <span class="q-num">ข้อ ${idx + 1}</span>
+            <span class="th-text">${q.q_th}</span>
+            <div class="en-text">${q.q_en}</div>
+          </div>
+          <div class="options-list">
+            ${q.opts.map((o, oIdx) => {
+              let cls = 'opt-btn';
+              if (hasAns) {
+                if (oIdx === q.ans) cls += ' correct';
+                else if (oIdx === userAns) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" onclick="selectOption(${idx}, ${oIdx})">
+                <span class="opt-letter">${letters[oIdx]}</span>
+                <span>
+                  <span class="th-text">${o.th}</span>
+                  <div class="en-text">${o.en}</div>
+                </span>
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="feedback-box" id="fb-${idx}"></div>
+        </div>`;
+      }).join('');
+
+      Object.keys(saved).forEach(k => {
+        renderFeedback(parseInt(k, 10), saved[k]);
+      });
+      updateScoreBoard();
+    };
+
+    if (window.QUIZ_DATA) {
+      window.renderQuiz();
+    }
+
+    if (chapterId === 'hub') {
+      try {
+        const hubProg = JSON.parse(getStore('pricing_hub_progress') || '{}');
+        Object.keys(hubProg).forEach(ch => {
+          const el = document.getElementById('prog-' + ch);
+          if (el) {
+            const p = hubProg[ch];
+            el.textContent = `ทำแล้ว ${p.answered}/${p.total} ข้อ (ถูก ${p.correct})`;
+          }
+        });
+      } catch(e) {}
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
 </body>
 </html>
