@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="pricing-sync-config.js"></script>
+  <script src="pricing-sync.js"></script>
   <style>/* Modern Bilingual Pricing Study Portal CSS */
 :root {
   --bg: #f8fafc;
@@ -1258,6 +1261,8 @@ body {
     let currentStroke = null;
     let strokes = [];
     let stickers = [];
+    const remoteLiveStrokes = new Map();
+    let deferredRemoteSnapshot = null;
 
     // Inject UI elements
     const fab = document.createElement('button');
@@ -1329,8 +1334,8 @@ body {
       });
     }
 
-    async function saveState() {
-      const payload = { pageId: PAGE_ID, strokes, stickers, updatedAt: Date.now() };
+    async function saveState(options) {
+      const payload = { pageId: PAGE_ID, strokes, stickers, pageSize: getDocSize(), updatedAt: Date.now() };
       setStatus('Saving...');
       try {
         if (db) {
@@ -1344,6 +1349,9 @@ body {
         try {
           localStorage.setItem('gn_backup_' + PAGE_ID, JSON.stringify(payload));
         } catch (_) {}
+        if (!(options && options.skipRemote) && window.pricingSync) {
+          try { window.pricingSync.saveAnnotation(PAGE_ID, payload).catch(() => {}); } catch (_) {}
+        }
         setStatus('Saved ✓');
       } catch (err) {
         setStatus('Save error');
@@ -1366,6 +1374,8 @@ body {
           if (raw) data = JSON.parse(raw);
         } catch (_) {}
       }
+      const cachedSync = window.pricingSync && window.pricingSync.getCachedAnnotation(PAGE_ID);
+      if (cachedSync && (!data || Number(cachedSync.updatedAt || 0) >= Number(data.updatedAt || 0))) data = { ...cachedSync, stickers: data && Array.isArray(data.stickers) ? data.stickers : [] };
       if (data) {
         strokes = Array.isArray(data.strokes) ? data.strokes : [];
         stickers = Array.isArray(data.stickers) ? data.stickers : [];
@@ -1480,8 +1490,76 @@ body {
       const { w, h } = getDocSize();
       ctx.clearRect(0, 0, w, h);
       for (const s of strokes) drawStroke(s);
+      for (const s of remoteLiveStrokes.values()) drawStroke(s);
       if (currentStroke) drawStroke(currentStroke);
     }
+    function fitRemoteAnnotation(data) {
+      const source = data.pageSize || getDocSize();
+      const target = getDocSize();
+      const scaleX = source.w ? target.w / source.w : 1;
+      const scaleY = source.h ? target.h / source.h : 1;
+      return {
+        strokes: (Array.isArray(data.strokes) ? data.strokes : []).map(stroke => ({
+          ...stroke,
+          points: (Array.isArray(stroke.points) ? stroke.points : []).map(point => ({ x: point.x * scaleX, y: point.y * scaleY }))
+        })),
+        stickers: (Array.isArray(data.stickers) ? data.stickers : []).map(sticker => ({
+          ...sticker,
+          x: sticker.x * scaleX,
+          y: sticker.y * scaleY,
+          w: sticker.w * scaleX,
+          h: sticker.h * scaleY
+        }))
+      };
+    }
+
+    function mergeAnnotationItems(remoteItems, localItems, identity) {
+      const merged = new Map();
+      for (const item of remoteItems) merged.set(identity(item), item);
+      for (const item of localItems) if (!merged.has(identity(item))) merged.set(identity(item), item);
+      return Array.from(merged.values());
+    }
+
+    function applyRemoteSnapshot(data, mergeLocal) {
+      if (!data || data.pageId !== PAGE_ID) return;
+      if (isDrawing) {
+        deferredRemoteSnapshot = data;
+        return;
+      }
+      const localStrokes = mergeLocal ? strokes : [];
+      const localStickers = mergeLocal ? stickers : [];
+      const fitted = fitRemoteAnnotation(data);
+      strokes = mergeLocal
+        ? mergeAnnotationItems(fitted.strokes, localStrokes, item => item.syncId || JSON.stringify([item.tool, item.color, item.size, item.points]))
+        : fitted.strokes;
+      if (mergeLocal) stickers = mergeAnnotationItems(fitted.stickers, localStickers, item => item.id || JSON.stringify(item));
+      else if (Array.isArray(data.stickers)) stickers = fitted.stickers;
+      remoteLiveStrokes.clear();
+      renderStickers();
+      resizeCanvas();
+      saveState({ skipRemote: true });
+      setStatus('Synced ✓');
+    }
+
+    function applyRemoteLive(data) {
+      if (!data || !data.syncId) return;
+      if (data.finished) {
+        remoteLiveStrokes.delete(data.syncId);
+        redrawAll();
+        return;
+      }
+      if (!data.stroke) return;
+      const fitted = fitRemoteAnnotation({ pageSize: data.pageSize, strokes: [data.stroke], stickers: [] });
+      if (fitted.strokes[0]) remoteLiveStrokes.set(data.syncId, fitted.strokes[0]);
+      redrawAll();
+    }
+
+    window.pricingAnnotationRealtime = {
+      pageId: PAGE_ID,
+      getDocSize: () => getDocSize(),
+      applySnapshot: data => applyRemoteSnapshot(data, false),
+      applyLive: applyRemoteLive
+    };
 
     function getDocPoint(e) {
       return {
@@ -1495,15 +1573,17 @@ body {
       e.preventDefault();
       canvas.setPointerCapture(e.pointerId);
       isDrawing = true;
-      currentStroke = { tool: mode, color, size: Number(size), points: [getDocPoint(e)] };
+      currentStroke = { syncId: 'stroke_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8), tool: mode, color, size: Number(size), points: [getDocPoint(e)] };
       renderedPointCount = 0;
       drawStrokeSegment(currentStroke, 0);
+      if (window.pricingSync) window.pricingSync.beginStroke(PAGE_ID, currentStroke);
     });
 
     canvas.addEventListener('pointermove', (e) => {
       if (!isDrawing || !currentStroke) return;
       e.preventDefault();
       currentStroke.points.push(getDocPoint(e));
+      if (window.pricingSync) window.pricingSync.streamStroke(PAGE_ID, currentStroke);
       if (!strokeFrame) {
         strokeFrame = requestAnimationFrame(() => {
           strokeFrame = 0;
@@ -1525,10 +1605,18 @@ body {
         if (renderedPointCount < currentStroke.points.length) {
           drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
         }
-        strokes.push(currentStroke);
+        const finishedStroke = currentStroke;
+        strokes.push(finishedStroke);
+        if (window.pricingSync) window.pricingSync.endStroke(PAGE_ID, finishedStroke);
         currentStroke = null;
         renderedPointCount = 0;
-        saveState();
+        saveState().then(() => {
+          if (deferredRemoteSnapshot) {
+            const pendingSnapshot = deferredRemoteSnapshot;
+            deferredRemoteSnapshot = null;
+            applyRemoteSnapshot(pendingSnapshot, true);
+          }
+        });
       }
     }
     canvas.addEventListener('pointerup', finishStroke);
