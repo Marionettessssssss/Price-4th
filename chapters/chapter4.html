@@ -1,81 +1,2438 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chapter 4 - Cost Analysis, Markup, Margin & Break-Even Pricing | Pricing Study Guide v4</title>
-  <link rel="stylesheet" href="../styles.css">
-</head>
-<body data-page-id="ch4">
-  
-<div id="gn-toolbar" role="toolbar" aria-label="GoodNotes Annotation Tools">
-  <button class="gn-btn active" data-tool="scroll" title="โหมดเลื่อนอ่านและกดทำข้อสอบ">👆 เลื่อน/กด</button>
-  <button class="gn-btn" data-tool="pen" title="ปากกาเขียนอิสระ">✏️ ปากกา</button>
-  <button class="gn-btn" data-tool="highlighter" title="ปากกาไฮไลต์โปร่งแสง">🖍️ ไฮไลต์</button>
-  <button class="gn-btn" data-tool="eraser" title="ยางลบเส้น">🧹 ยางลบ</button>
-  <div class="gn-sep"></div>
-  <button class="gn-swatch active" data-color="#ef4444" style="background:#ef4444" title="สีแดง"></button>
-  <button class="gn-swatch" data-color="#2563eb" style="background:#2563eb" title="สีน้ำเงิน"></button>
-  <button class="gn-swatch" data-color="#16a34a" style="background:#16a34a" title="สีเขียว"></button>
-  <button class="gn-swatch" data-color="#facc15" style="background:#facc15" title="สีเหลืองไฮไลต์"></button>
-  <button class="gn-swatch" data-color="#0f172a" style="background:#0f172a" title="สีดำ"></button>
-  <input id="gn-size" type="range" min="2" max="14" value="4" title="ขนาดหัวปากกา/ไฮไลต์">
-  <div class="gn-sep"></div>
-  <button class="gn-btn" id="gn-add-img" title="แทรกรูปภาพ (หรือกด Ctrl+V / ลากรูปมาวางได้เลย)">🖼️ แปะรูป</button>
-  <input id="gn-img-input" type="file" accept="image/*" style="display:none">
-  <button class="gn-btn" id="gn-undo" title="ย้อนกลับ 1 เส้น">↩️ Undo</button>
-  <button class="gn-btn danger" id="gn-clear" title="ล้างโน้ตทั้งหมดในหน้านี้">🗑️ ล้างหน้านี้</button>
-  <span id="gn-status">Ready</span>
-</div>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 4: Target Return Pricing | Bilingual Pricing Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
+  <style>/* Modern Bilingual Pricing Study Portal CSS */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --accent: #0ea5e9;
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --warning: #f59e0b;
+  --warning-bg: #fffbeb;
+  --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
 
-  <div id="page-workspace">
-    <canvas id="draw-canvas"></canvas>
-    <div id="sticker-layer"></div>
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.15);
+  --accent: #38bdf8;
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-family: 'Inter', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding-bottom: 100px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Top Header */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.brand-badge {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-hover); color: #fff; }
+.btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Sticky Floating Chapter Selector Bar */
+.floating-nav-wrap {
+  position: sticky;
+  top: 12px;
+  z-index: 999;
+  padding: 0 16px;
+  margin-top: 14px;
+}
+.floating-nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+[data-theme="dark"] .floating-nav {
+  background: rgba(30, 41, 59, 0.88);
+}
+.nav-pill {
+  padding: 7px 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.18s;
+  border: 1px solid transparent;
+}
+.nav-pill:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.nav-pill.current {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Main Container */
+.container {
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 0 18px;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 32px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+.hero h1 { font-size: 1.85rem; line-height: 1.3; margin-bottom: 8px; }
+.hero p { opacity: 0.92; font-size: 1rem; max-width: 820px; }
+
+/* Bilingual Display Modes */
+body.lang-th .en-text { display: none !important; }
+body.lang-en .th-text { display: none !important; }
+.en-text { color: var(--text-muted); font-size: 0.94em; margin-top: 4px; }
+body.lang-en .en-text { color: var(--text); font-size: 1em; margin-top: 0; }
+
+/* Cards & Sections */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--primary-soft);
+  padding-bottom: 10px;
+}
+.card h3 {
+  font-size: 1.12rem;
+  margin: 18px 0 8px;
+  color: var(--text);
+}
+.callout {
+  background: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+  padding: 14px 18px;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+.callout-warn {
+  background: var(--warning-bg);
+  border-left: 4px solid var(--warning);
+  padding: 14px 18px;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+.formula-box {
+  background: var(--surface-alt);
+  border: 1px dashed var(--primary);
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.93rem;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-alt); font-weight: 700; color: var(--text); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--primary-soft); }
+
+/* Glossary Grid */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.vocab-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.vocab-term { font-weight: 800; color: var(--primary); font-size: 1rem; margin-bottom: 4px; }
+.vocab-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  margin-bottom: 6px;
+}
+
+/* Quiz Engine */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: var(--surface-alt);
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+}
+.mode-btn {
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+.q-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+.q-card.answered-correct { border-color: var(--success); }
+.q-card.answered-wrong { border-color: var(--danger); }
+.q-title { font-weight: 700; font-size: 1.03rem; margin-bottom: 12px; }
+.q-num {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 7px;
+  margin-right: 8px;
+  font-size: 0.88rem;
+}
+.options-list { display: flex; flex-direction: column; gap: 9px; }
+.opt-btn {
+  text-align: left;
+  padding: 11px 15px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.94rem;
+  transition: all 0.15s;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.opt-letter {
+  font-weight: 800;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+}
+.opt-btn.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+.opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+.opt-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+.opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+.feedback-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: none;
+}
+.feedback-box.show { display: block; }
+.fb-status { font-weight: 800; margin-bottom: 6px; font-size: 0.96rem; }
+.fb-status.ok { color: var(--success); }
+.fb-status.no { color: var(--danger); }
+.wrong-breakdown {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.9rem;
+}
+.wrong-breakdown li { margin-left: 18px; margin-bottom: 5px; }
+
+/* Hub Cards */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hub-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
+.hub-ch-num { font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+.hub-card h3 { font-size: 1.15rem; margin: 6px 0 8px; }
+.hub-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--text-muted); }
+
+/* Quick Jump Dock */
+.quick-dock {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 998;
+  display: flex;
+  gap: 8px;
+}
+.dock-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dock-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+ul.clean-list { margin-left: 20px; margin-top: 6px; }
+ul.clean-list li { margin-bottom: 6px; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.4rem; }
+  .card { padding: 18px; }
+}
+
+/* Visual Diagram Containers */
+.diagram-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+  text-align: center;
+}
+.diagram-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.diagram-caption {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+.diagram-box svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+
+/* Original Textbook Exercises Section */
+.ex-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.ex-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--text);
+}
+.ex-badge {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 7px;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.ex-details {
+  margin-top: 10px;
+}
+.ex-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+  user-select: none;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: inline-block;
+}
+.ex-details summary:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.ex-answer-body {
+  margin-top: 10px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-left: 4px solid var(--success);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.94rem;
+}
+
+</style>
+</head>
+<body data-chapter="ch4" id="top">
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">PRICING 134432</span>
+      <span>Bilingual Study &amp; Exam Hub</span>
+    </a>
+    <div class="controls">
+      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇹🇭+🇬🇧 2 ภาษา</button>
+      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
+      <button type="button" class="btn" data-lang-btn="en" onclick="setLang('en')">🇬🇧 EN</button>
+      <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="floating-nav-wrap">
+    <nav class="floating-nav" aria-label="Chapter Selector">
+      <a class="nav-pill" href="../index.html">🏠 หน้าหลัก / Hub</a>
+<a class="nav-pill" href="../chapters/chapter3.html">Ch.3 Markup (3.2+)</a>
+<a class="nav-pill current" href="../chapters/chapter4.html">Ch.4 Target Return</a>
+<a class="nav-pill" href="../chapters/chapter5.html">Ch.5 Competition</a>
+<a class="nav-pill" href="../chapters/chapter6.html">Ch.6 Customer Value & Direct</a>
+<a class="nav-pill" href="../chapters/chapter7.html">Ch.7 Gabor-Granger</a>
+<a class="nav-pill" href="../chapters/chapter8.html">Ch.8 Van Westendorp</a>
+<a class="nav-pill" href="../chapters/chapter9.html">Ch.9 Conjoint / Mix</a>
+<a class="nav-pill" href="../chapters/ethical-pricing.html">Ethical Pricing</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-tag">CHAPTER 4 • TARGET RETURN PRICING</div>
+      <h1>
+        <span class="th-text">บทที่ 4: การตั้งราคาเพื่อให้ได้ผลตอบแทนเป้าหมาย (Target Return Pricing)</span>
+        <div class="en-text" style="color:rgba(255,255,255,0.9); font-size:0.72em; margin-top:4px;">Chapter 4: Target Return Pricing</div>
+      </h1>
+      <p>
+        <span class="th-text">เจาะลึกกราฟ TR/TC (จุด A, B, C) สมการอุปสงค์เชิงเส้น 3 วิธีเก็บข้อมูล (Surveys, Market Testing, Historical Data) และเทคนิคปรับปรุงต้นทุนตามช่วงกำลังการผลิต</span>
+        <span class="en-text" style="color:rgba(255,255,255,0.85); display:block; margin-top:4px;">Deep dive into TR/TC curves (Points A, B, C), linear demand equations, 3 data collection methods, and stepwise cost adjustments.</span>
+      </p>
+    </section>
 
     
-<nav class="top-nav">
-  <div class="nav-links"><a class="nav-pill " href="../index.html">🏠 หน้าหลัก</a><a class="nav-pill" href="chapter3.html">Chapter 3</a><a class="nav-pill current" href="chapter4.html">Chapter 4</a><a class="nav-pill" href="chapter5.html">Chapter 5</a><a class="nav-pill" href="chapter6.html">Chapter 6</a><a class="nav-pill" href="chapter7.html">Chapter 7</a><a class="nav-pill" href="chapter8.html">Chapter 8</a><a class="nav-pill" href="chapter9.html">Chapter 9</a><a class="nav-pill" href="ethical.html">Ethical Pricing</a></div>
-  <div style="font-size:12px;color:#475569;">💾 บันทึกลงเครื่องอัตโนมัติ (Local Device)</div>
-</nav>
+<section class="card">
+  <h2>🎯 1. ความแตกต่างระหว่าง Target Return Pricing กับ Markup Pricing</h2>
+  <p class="th-text"><strong>Target Return Pricing</strong> เป็นวิธีตั้งราคาฐานต้นทุน (Cost-Based Pricing) ลำดับที่ 2 ต่อจาก Markup Pricing แม้ใช้โครงสร้างการคำนวณต้นทุนเหมือนกัน แต่ต่างกันตรงที่ <strong>ไม่ได้เอาต้นทุนมาบวกกำไรตรง ๆ</strong> แต่จะ <strong>พยากรณ์ปริมาณขาย (Demand) ในแต่ละระดับราคา</strong> แล้วคำนวณรายได้รวม (TR) หักด้วยต้นทุนรวม (TC) เพื่อดูว่าแต่ละราคาจะให้กำไรเท่าใด แล้วจึงเลือกราคาที่ตอบโจทย์ธุรกิจมากที่สุด (เช่น กำไรสูงสุด รายได้สูงสุด หรือครองส่วนแบ่งตลาด)</p>
+  <p class="en-text"><strong>Target Return Pricing</strong> is the second cost-based pricing method. Instead of simply adding a markup to unit cost, it forecasts expected demand at various price levels, calculates Total Revenue (TR) and Total Cost (TC) at each level, and selects the price that achieves the desired return or objective.</p>
 
-
-    <div class="card">
-      <div style="font-size:13px;font-weight:700;color:#2563eb;">PRICING STRATEGY STUDY GUIDE • V4 + GOODNOTES ANNOTATIONS</div>
-      <h1>Chapter 4: Cost Analysis, Markup, Margin & Break-Even Pricing</h1>
-      <div class="subtitle">การวิเคราะห์ต้นทุน Markup, Margin และการตั้งราคาจุดคุ้มทุน</div>
-
-      <div class="tldr-box">
-        <strong>⚡ TL;DR สรุปแก่นสำคัญ:</strong> การเปลี่ยนราคาส่งผลโดยตรงต่อกำไร (Profit Leverage Effect) การรู้ความต่างระหว่าง <b>Markup on Cost</b> กับ <b>Gross Margin (Markup on Price)</b> และการคำนวณ <b>Break-Even Sales Change</b> ช่วยป้องกันการลดราคาที่ทำลายกำไร
-      </div>
-
-      <div class="trap-box">
-        <strong>⚠️ Exam Trap (จุดระวังในห้องสอบ):</strong> ข้อสอบชอบหลอกให้แปลง <b>Markup 25%</b> เป็น Margin โดยตรง! จำไว้ว่า Markup 25% บนต้นทุน ($100 → $125) คิดเป็น Gross Margin เพียง 25/125 = <b>20%</b> เท่านั้น (Margin จะน้อยกว่า Markup เสมอ)
-      </div>
-
-      <h3>📐 สูตรและกรอบแนวคิดหลัก (Key Formulas & Frameworks)</h3>
-      <div class="formula-box">Gross Margin (%) = Markup / (1 + Markup)   |   Markup (%) = Margin / (1 - Margin)</div><div class="formula-box">Contribution Margin (CM) = Price - Variable Cost (VC)</div><div class="formula-box">% Break-Even Volume Change (Price Cut ΔP) = -ΔP / (CM + ΔP)   [เมื่อ ΔP ติดลบ]</div>
+  <div class="callout">
+    <div class="th-text"><strong>📈 4.1 แนวคิดกราฟรายได้รวม (TR) ต้นทุนรวม (TC) และจุดคุ้มทุน (Figure 4.1):</strong>
+      <ul class="clean-list">
+        <li><strong>เส้น TR (Total Revenue = Price × Quantity):</strong> เริ่มต้นที่จุด (0,0) เพราะไม่ขายก็ไม่มีรายได้ แต่เส้น TR มักโค้งลง (ไม่เป็นเส้นตรง) เพราะหากต้องการขายปริมาณมากขึ้น มักต้องลดราคาต่อหน่วยลง</li>
+        <li><strong>เส้น TC (Total Cost = Fixed Cost + Variable Cost):</strong> <em>ไม่ได้เริ่มที่ (0,0)</em> แต่เริ่มจากระดับ Fixed Cost (เช่น ค่าเช่า เงินเดือนประจำ) และเมื่อผลิตมากเกินกำลังการผลิต ต้นทุนอาจพุ่งชันขึ้นจากการซื้อเครื่องจักรเพิ่มหรือของเสียจากการผลิต</li>
+        <li><strong>จุด A (Break-Even Point 1):</strong> จุดตัดแรกที่ TR = TC (กำไร = 0) ก่อนจุด A ธุรกิจขาดทุน</li>
+        <li><strong>จุด B (Maximum Profit Point):</strong> จุดที่ระยะห่างระหว่าง TR กับ TC กว้างที่สุด (TR > TC มากที่สุด) ให้ <strong>กำไรสูงสุด</strong></li>
+        <li><strong>จุด C (Break-Even Point 2):</strong> จุดตัดที่สองที่ต้นทุนพุ่งทันรายได้ (TR = TC) หากฝืนผลิต/ขายเกินจุด C ธุรกิจจะกลับมาขาดทุน (เช่น ร้านอาหารรับลูกค้าเกินกำลังจนทำออเดอร์ผิดพลาดและโต๊ะหมุนช้า)</li>
+      </ul>
     </div>
-
-    <div class="card">
-      <h2>📚 คำศัพท์สำคัญ (Bilingual Key Vocabulary)</h2>
-      <div class="vocab-grid"><div class="vocab-item"><span class="vocab-term">Incremental Costs</span><span>ต้นทุนส่วนเพิ่มที่เกิดขึ้นจริงจากการผลิตหรือขายสินค้าเพิ่มขึ้น 1 หน่วย (Relevant for pricing)</span></div><div class="vocab-item"><span class="vocab-term">Sunk Costs</span><span>ต้นทุนจมที่จ่ายไปแล้วและเรียกคืนไม่ได้ ห้ามนำมาคิดในการตัดสินใจปรับราคาปัจจุบัน</span></div><div class="vocab-item"><span class="vocab-term">Profit Leverage</span><span>อำนาจทวีของกำไร: การขึ้นราคาเพียง 1% มักเพิ่มกำไรสุทธิได้มากกว่าการลดต้นทุน 1% หรือเพิ่มยอดขาย 1%</span></div><div class="vocab-item"><span class="vocab-term">Break-Even Sales Change</span><span>สัดส่วนยอดขาย (%) ที่ต้องเพิ่มขึ้นเพื่อชดเชยกำไรที่หายไปจากการลดราคา</span></div></div>
-    </div>
-
-    <div class="card">
-      <h2>📝 แบบฝึกหัดทบทวน (Collapsible Active Recall)</h2>
-      <p style="font-size:13px;color:#475569;margin-top:0;">คลิกที่หัวข้อคำถามเพื่อเปิดดูแนวคำตอบและวิธีทำ</p>
-      <details class="ex-box"><summary>Textbook Ex 4.1: สินค้ามีต้นทุนผันแปร 60 บาท ขายราคา 100 บาท หากลดราคา 10% ต้องขายเพิ่มกี่ % จึงจะคุ้มทุน?</summary><div class="sol"><b>วิธีทำ:</b> CM เดิม = 100 - 60 = 40 บาท | ลดราคา 10% → ΔP = -10 บาท | CM ใหม่ = 30 บาท<br>%ΔQ = -(-10) / (40 + (-10)) = 10 / 30 = <b>+33.33%</b> (ลดราคาแค่ 10% ต้องขายเพิ่มถึง 1 ใน 3!)</div></details><details class="ex-box"><summary>Textbook Ex 4.2: แปลง Markup on Cost 40% ให้เป็น Gross Margin (%)</summary><div class="sol"><b>วิธีทำ:</b> Margin = 0.40 / (1 + 0.40) = 0.40 / 1.40 = <b>28.57%</b></div></details>
-    </div>
-
-    <div class="card">
-      <h2>🎯 แบบทดสอบปรนัย (Interactive Practice Quiz)</h2>
-      <div class="quiz-score-bar">
-        <span>สลับเป็นโหมด <b>👆 เลื่อน/กด</b> บนแถบด้านบนเพื่อเลือกคำตอบ</span>
-        <span id="quiz-score-text">ทำแล้ว 0/3 ข้อ | ถูก 0 ข้อ</span>
-      </div>
-      <div class="mcq-card"><div class="mcq-q">1. สินค้าราคาทุน 80 บาท ตั้งราคาขาย 100 บาท ข้อใดกล่าวถูกต้อง?</div><button class="mcq-opt" data-correct="0" onclick="checkMcq(this, false, 'ch4_exp_0')">A. Markup 20% และ Margin 25%</button><button class="mcq-opt" data-correct="1" onclick="checkMcq(this, true, 'ch4_exp_0')">B. Markup 25% และ Margin 20%</button><button class="mcq-opt" data-correct="0" onclick="checkMcq(this, false, 'ch4_exp_0')">C. Markup 20% และ Margin 20%</button><button class="mcq-opt" data-correct="0" onclick="checkMcq(this, false, 'ch4_exp_0')">D. Markup 25% และ Margin 25%</button><div class="mcq-exp" id="ch4_exp_0">💡 <b>คำอธิบาย:</b> กำไรขั้นต้น = 20 บาท → Markup on Cost = 20/80 = 25% ส่วน Gross Margin = 20/100 = 20%</div></div><div class="mcq-card"><div class="mcq-q">2. ต้นทุนประเภทใด 'ไม่ควร' นำมาพิจารณาในการตัดสินใจลดราคาสินค้าล้างสต็อกระยะสั้น?</div><button class="mcq-opt" data-correct="0" onclick="checkMcq(this, false, 'ch4_exp_1')">A. Variable Cost</button><button class="mcq-opt" data-correct="0" onclick="checkMcq(this, false, 'ch4_exp_1')">B. Incremental Shipping Cost</button><button class="mcq-opt" data-correct="1" onclick="checkMcq(this, true, 'ch4_exp_1')">C. Sunk Cost (ค่าวิจัยและพัฒนาในอดีต)</button><button class="mcq-opt" data-correct="0" onclick="checkMcq(this, false, 'ch4_exp_1')">D. Packaging Cost</button><div class="mcq-exp" id="ch4_exp_1">💡 <b>คำอธิบาย:</b> Sunk Cost เป็นต้นทุนที่เกิดขึ้นแล้วในอดีต ไม่เปลี่ยนแปลงตามการตัดสินใจปัจจุบัน</div></div><div class="mcq-card"><div class="mcq-q">3. ถ้า Contribution Margin Ratio = 40% และบริษัทลดราคาลง 10% ปริมาณขายต้องเพิ่มขึ้นอย่างน้อยกี่ % จึงจะได้กำไรเท่าเดิม?</div><button class="mcq-opt" data-correct="0" onclick="checkMcq(this, false, 'ch4_exp_2')">A. 10.0%</button><button class="mcq-opt" data-correct="0" onclick="checkMcq(this, false, 'ch4_exp_2')">B. 25.0%</button><button class="mcq-opt" data-correct="1" onclick="checkMcq(this, true, 'ch4_exp_2')">C. 33.3%</button><button class="mcq-opt" data-correct="0" onclick="checkMcq(this, false, 'ch4_exp_2')">D. 40.0%</button><div class="mcq-exp" id="ch4_exp_2">💡 <b>คำอธิบาย:</b> %ΔQ = 10% / (40% - 10%) = 10/30 = 33.33%</div></div>
-    </div>
+    <div class="en-text"><strong>📈 4.1 Total Revenue (TR), Total Cost (TC), and Break-Even Analysis (Figure 4.1):</strong> TR starts at (0,0) and curves as lower prices are needed to boost volume; TC starts above zero at Fixed Cost. Point A is the first break-even point, Point B maximizes profit (widest gap where TR > TC), and Point C is the upper break-even limit beyond which inefficiencies cause losses again.</div>
   </div>
-  <script src="../app.js"></script>
+
+
+<div class="diagram-box">
+  <div class="diagram-title">📈 กราฟวิเคราะห์จุดคุ้มทุนและกำไรสูงสุด (Figure 4.1: TR vs. TC Curves &amp; Points A, B, C)</div>
+  <svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Sarabun, sans-serif">
+    <!-- Left Plot: Figure 4.1 TR vs TC -->
+    <rect x="15" y="10" width="440" height="285" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="235" y="33" text-anchor="middle" fill="#1e3a8a" font-weight="800" font-size="13">กราฟความสัมพันธ์ TR และ TC (Figure 4.1)</text>
+    <!-- Axes -->
+    <line x1="65" y1="255" x2="425" y2="255" stroke="#475569" stroke-width="2"/>
+    <line x1="65" y1="255" x2="65" y2="50" stroke="#475569" stroke-width="2"/>
+    <text x="245" y="282" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">ปริมาณขาย / ปริมาณผลิต (Quantity: Q)</text>
+    <text x="26" y="155" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" transform="rotate(-90 26 155)">จำนวนเงิน (Baht)</text>
+
+    <!-- Loss & Profit Shaded Zones -->
+    <path d="M 65 255 L 65 205 Q 110 202 140 198 Z" fill="rgba(239,68,68,0.14)"/>
+    <path d="M 140 198 Q 235 90 340 120 Q 245 182 140 198 Z" fill="rgba(16,185,129,0.18)"/>
+    <path d="M 340 120 Q 385 75 405 55 L 405 148 Q 375 135 340 120 Z" fill="rgba(239,68,68,0.14)"/>
+
+    <!-- Fixed Cost Dashed Line -->
+    <line x1="65" y1="205" x2="410" y2="205" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,5"/>
+    <text x="72" y="220" fill="#64748b" font-size="10.5" font-weight="700">Fixed Cost (ต้นทุนคงที่ ≠ 0)</text>
+
+    <!-- TC Curve (starts at (65, 205), curves upward steeply near C) -->
+    <path d="M 65 205 Q 220 192 340 120 Q 375 95 405 55" fill="none" stroke="#ef4444" stroke-width="3"/>
+    <text x="382" y="52" fill="#dc2626" font-weight="800" font-size="12">TC</text>
+
+    <!-- TR Curve (starts at (65, 255), arches up and bends down) -->
+    <path d="M 65 255 Q 210 85 340 120 Q 378 132 408 150" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <text x="392" y="165" fill="#2563eb" font-weight="800" font-size="12">TR</text>
+
+    <!-- Point A -->
+    <circle cx="140" cy="198" r="5.5" fill="#0f172a"/>
+    <text x="122" y="186" fill="#0f172a" font-weight="800" font-size="12">จุด A</text>
+    <text x="95" y="242" fill="#dc2626" font-size="10.5" font-weight="700">ขาดทุน</text>
+
+    <!-- Point B (Max Profit Gap) -->
+    <line x1="235" y1="122" x2="235" y2="170" stroke="#059669" stroke-width="2.5" stroke-dasharray="3,3"/>
+    <circle cx="235" cy="122" r="4.5" fill="#059669"/>
+    <circle cx="235" cy="170" r="4.5" fill="#059669"/>
+    <text x="235" y="110" text-anchor="middle" fill="#047857" font-weight="800" font-size="12">จุด B (กำไรสูงสุด)</text>
+
+    <!-- Point C -->
+    <circle cx="340" cy="120" r="5.5" fill="#0f172a"/>
+    <text x="342" y="108" fill="#0f172a" font-weight="800" font-size="12">จุด C</text>
+    <text x="366" y="116" fill="#dc2626" font-size="10.5" font-weight="700">ขาดทุนอีก</text>
+
+    <!-- Right Box: Table 4.6 vs Table 4.7 Stepwise Cost Insight -->
+    <rect x="470" y="10" width="335" height="285" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="637" y="33" text-anchor="middle" fill="#1e3a8a" font-weight="800" font-size="13">เปรียบเทียบผล Table 4.6 vs 4.7</text>
+
+    <rect x="485" y="46" width="305" height="105" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="497" y="66" fill="#1e3a8a" font-weight="800" font-size="12">📌 ตาราง 4.6 (ต้นทุนคงที่ตลอด: FC=500, VC=5)</text>
+    <text x="497" y="85" fill="#334155" font-size="11.5">• กำไรสูงสุด (จุด B): ราคา 22 บ. (กำไร 293.45 บ.)</text>
+    <text x="497" y="103" fill="#334155" font-size="11.5">• รายได้สูงสุด: ราคา 19 บ. (รายได้ 1,044.33 บ.)</text>
+    <text x="497" y="121" fill="#334155" font-size="11.5">• ช่วงทำกำไร (จุด A → C): ราคา 12 – 32 บาท</text>
+    <text x="497" y="139" fill="#64748b" font-size="10.5">สมการอุปสงค์: Q = 107.473 - 2.7636 × Price</text>
+
+    <rect x="485" y="162" width="305" height="120" rx="9" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="497" y="182" fill="#b45309" font-weight="800" font-size="12">⚠️ ตาราง 4.7 (ต้นทุนปรับตามกำลังการผลิตจริง)</text>
+    <text x="497" y="201" fill="#334155" font-size="11">• 0–25 หน่วย: FC=500, VC=5</text>
+    <text x="497" y="218" fill="#334155" font-size="11">• 26–50 หน่วย: FC=500, VC=3 (ประหยัดต่อขนาด)</text>
+    <text x="497" y="235" fill="#dc2626" font-weight="700" font-size="11">• &gt;50 หน่วย: FC=750 (+เครื่องจักร), VC=6 (+ของเสีย)</text>
+    <text x="497" y="254" fill="#047857" font-weight="800" font-size="11.5">👉 จุดกำไรสูงสุดใหม่ = 21 บ. (Q=49.44, กำไร 389.87)</text>
+    <text x="497" y="271" fill="#dc2626" font-size="10.5">ถ้าลดเหลือ 20 บ. (Q=52.20 &gt; 50) ขาดทุนทันที -19.19 บ.!</text>
+  </svg>
+</div>
+
+</section>
+
+<section class="card">
+  <h2>📐 2. สมการอุปสงค์ (Demand Equation) และ 3 วิธีเก็บข้อมูล (Section 4.2)</h2>
+  <div class="formula-box">
+    <strong>สมการอุปสงค์เชิงเส้น (Linear Price Demand Equation):</strong><br/>
+    <code>Demand (Q) = a + b × Price (P)</code><br/>
+    • <strong>a</strong> = ค่าคงที่ (ปริมาณอุปสงค์สูงสุดเมื่อราคาเป็น 0)<br/>
+    • <strong>b</strong> = ความชันของเส้นอุปสงค์ (มีค่าเป็น <strong>ลบเสมอ</strong> เพราะราคาสูงขึ้น → ปริมาณซื้อลดลง)<br/>
+    • <em>สูตรคำนวณมือ &amp; Excel:</em> <code>b = Σ(X - X̄)(Y - Ȳ) / Σ(X - X̄)²</code> หรือ <code>=SLOPE(Y, X)</code> | <code>a = Ȳ - b·X̄</code> หรือ <code>=INTERCEPT(Y, X)</code><br/>
+    • <em>ตัวอย่างในบทเรียน (Table 4.5):</em> <code>Demand = 107.473 - 2.7636 × Price</code>
+  </div>
+
+  <p class="th-text"><strong>ประเภทของอุปสงค์ (Types of Demand):</strong> Price Demand (ขึ้นกับราคาสินค้านั้น), Income Demand (ขึ้นกับรายได้ผู้บริโภค), Cross Demand (ขึ้นกับราคาสินค้าทดแทนหรือสินค้าใช้ประกอบกัน), Multifactorial Demand (ขึ้นกับหลายปัจจัยร่วมกัน) และ <strong>Market Demand</strong> คือผลรวมของ <strong>Individual Demand</strong> ของผู้บริโภคทุกคนในตลาด</p>
+  <p class="en-text"><strong>Types of Demand:</strong> Price, Income, Cross (substitutes/complements), Multifactorial, Individual, and Market Demand (aggregate of all individual demands).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>วิธีเก็บข้อมูล (Data Collection Method)</th>
+          <th>จุดเด่น (Advantages)</th>
+          <th>ข้อจำกัด (Limitations)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Consumer Surveys / Interviews</strong><br><span class="th-text">(ใช้ Point Estimation นำค่าเฉลี่ยตัวอย่างคูณประชากรเป้าหมาย)</span></td>
+          <td><span class="th-text">ทำได้ง่าย รวดเร็ว ค่าใช้จ่ายไม่สูง</span><div class="en-text">Easy, quick, and relatively inexpensive.</div></td>
+          <td><span class="th-text">ผู้ตอบอาจตอบตามความรู้สึกมากกว่าพฤติกรรมจริง ทำให้ข้อมูลคลาดเคลื่อน</span><div class="en-text">Responses may reflect feelings rather than actual buying behavior.</div></td>
+        </tr>
+        <tr>
+          <td><strong>2. Market Testing</strong><br><span class="th-text">(ทดลองขายจริงต่างพื้นที่ในราคาต่างกัน โดยคุมตัวแปรอื่นให้คงที่)</span></td>
+          <td><span class="th-text">สะท้อนพฤติกรรมซื้อจริงของลูกค้าแม่นยำที่สุด</span><div class="en-text">Accurately reflects real-world consumer purchasing behavior.</div></td>
+          <td><span class="th-text">ใช้เวลาและงบประมาณสูง และมีต้นทุนค่าเสียโอกาส (เช่น ลูกค้าหนีเมื่อทดลองตั้งราคาสูง)</span><div class="en-text">Time-consuming, costly, and carries opportunity costs (alienating customers).</div></td>
+        </tr>
+        <tr>
+          <td><strong>3. Historical Data</strong><br><span class="th-text">(ใช้ข้อมูลยอดขายในอดีตช่วงที่เคยปรับราคา)</span></td>
+          <td><span class="th-text">รวดเร็ว ประมวลผลได้ทันที ไม่ต้องเก็บข้อมูลใหม่</span><div class="en-text">Fast; uses existing data immediately with zero collection cost.</div></td>
+          <td><span class="th-text">ข้อมูลเก่าอาจล้าสมัย ไม่สะท้อนสภาพตลาดและคู่แข่งปัจจุบัน</span><div class="en-text">Past data may be outdated and fail to reflect current market conditions.</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🔢 3. ขั้นตอนคำนวณ 5 ขั้น และการปรับปรุงต้นทุน (Section 4.3)</h2>
+  <div class="callout">
+    <div class="th-text"><strong>5 ขั้นตอนคำนวณ Target Return Pricing (Table 4.6):</strong>
+      <ol class="clean-list">
+        <li><strong>Step 1:</strong> แทนค่าระดับราคาต่าง ๆ ลงในสมการอุปสงค์เพื่อหาปริมาณขาย (Demand)</li>
+        <li><strong>Step 2:</strong> คำนวณรายได้รวม <code>Revenue = Price × Demand</code></li>
+        <li><strong>Step 3:</strong> คำนวณต้นทุนรวม <code>Cost = Fixed Cost + (Demand × Variable Cost per unit)</code></li>
+        <li><strong>Step 4:</strong> คำนวณกำไรแต่ละระดับราคา <code>Profit = Revenue - Cost</code></li>
+        <li><strong>Step 5:</strong> เลือกราคาตามเป้าหมายธุรกิจ (จาก Table 4.6: FC = 500, VC = 5 → ราคา <strong>22 บาท</strong> ให้กำไรสูงสุด 293.45 บาท [จุด B], ราคา <strong>19 บาท</strong> ให้รายได้สูงสุด 1,044.33 บาท, ราคา <strong>12–32 บาท</strong> เป็นช่วงที่ธุรกิจมีกำไร [จุด A ถึง C])</li>
+      </ol>
+    </div>
+    <div class="en-text"><strong>5 Calculation Steps (Table 4.6):</strong> (1) Plug prices into demand equation, (2) Compute Revenue = P × Q, (3) Compute Cost = FC + (Q × VC), (4) Compute Profit = Revenue - Cost, (5) Choose optimal price (e.g., 22 Baht maximizes profit at 293.45 Baht; 19 Baht maximizes revenue at 1,044.33 Baht; 12–32 Baht is the profitable zone).</div>
+  </div>
+
+  <div class="callout-warn">
+    <div class="th-text"><strong>🛠️ การปรับปรุงต้นทุนให้สะท้อนความจริง (Stepwise Cost Adjustment - Table 4.7):</strong>
+      แทนที่จะใช้สมการพหุนามซับซ้อน (<code>Cost = ax³ + ax² + ax + a</code>) ผู้เขียนแนะนำให้ปรับต้นทุนเป็นช่วงตามกำลังการผลิตจริง:
+      <br/>• <strong>0–25 หน่วย:</strong> FC = 500 บาท, VC = 5 บาท/หน่วย → <code>Cost = 500 + 5Q</code>
+      <br/>• <strong>26–50 หน่วย:</strong> FC = 500 บาท, VC ลดเหลือ 3 บาท/หน่วย (ประหยัดต่อขนาด) → <code>Cost = 500 + 3Q</code>
+      <br/>• <strong>มากกว่า 50 หน่วย:</strong> ต้องซื้อเครื่องจักรเพิ่มอีก 250 บาท (FC = 750 บาท) และของเสียเพิ่ม (VC = 6 บาท/หน่วย) → <code>Cost = 750 + 6Q</code>
+      <br/>ผลลัพธ์ใน Table 4.7 เปลี่ยนไป! ราคา <strong>21 บาท</strong> (Q = 49.44 หน่วย ไม่เกิน 50 หน่วย) กลายเป็นจุดทำกำไรสูงสุดใหม่ที่ <strong>389.87 บาท</strong> ส่วนราคา 20 บาท (Q = 52.20 หน่วย เกิน 50 หน่วย) กลับขาดทุน -19.19 บาททันที!
+    </div>
+    <div class="en-text"><strong>🛠️ Practical Stepwise Cost Adjustment (Table 4.7):</strong> Rather than complex polynomial regression, adjust FC and VC across output tiers (0–25 units: 500 + 5Q; 26–50 units: 500 + 3Q; >50 units: 750 + 6Q due to extra equipment and waste). In Table 4.7, 21 Baht (49.44 units) becomes the new profit-maximizing price (389.87 Baht profit), while 20 Baht (52.20 units) triggers a loss (-19.19 Baht)!</div>
+  </div>
+</section>
+
+
+    
+    <section class="card" id="vocab-section">
+      <h2>📚 รวมคำศัพท์ใช้บ่อย ใช้ยาก และน่าจำ / Key & High-Frequency Vocabulary</h2>
+      <div class="vocab-grid">
+        
+        <div class="vocab-item">
+          <span class="vocab-tag">Core Method</span>
+          <div class="vocab-term">Target Return Pricing</div>
+          <div class="th-text">การตั้งราคาฐานต้นทุนโดยพยากรณ์อุปสงค์ รายได้ และต้นทุนในแต่ละระดับราคา เพื่อเลือกราคาที่ให้ผลตอบแทนตามเป้าหมาย</div>
+          <div class="en-text">A cost-based method that forecasts demand, revenue, and cost across price points to select a price achieving target profit.</div>
+        </div>
+        
+        <div class="vocab-item">
+          <span class="vocab-tag">Graph Concept</span>
+          <div class="vocab-term">Break-Even Point (จุดคุ้มทุน)</div>
+          <div class="th-text">ระดับปริมาณขายหรือผลิตที่รายได้รวมเท่ากับต้นทุนรวมพอดี (TR = TC) ไม่มีกำไรและไม่ขาดทุน (จุด A และ C ในกราฟ)</div>
+          <div class="en-text">The sales/production volume where Total Revenue equals Total Cost (TR = TC), yielding zero profit or loss.</div>
+        </div>
+        
+        <div class="vocab-item">
+          <span class="vocab-tag">Equation</span>
+          <div class="vocab-term">Linear Demand Equation (Q = a + bP)</div>
+          <div class="th-text">สมการแสดงความสัมพันธ์ระหว่างปริมาณซื้อ (Q) กับราคา (P) โดย a คือค่าคงที่เมื่อ P=0 และ b คือความชัน (ติดลบ)</div>
+          <div class="en-text">Equation linking quantity demanded (Q) to price (P), where a is the intercept and b is the negative slope.</div>
+        </div>
+        
+        <div class="vocab-item">
+          <span class="vocab-tag">Statistics</span>
+          <div class="vocab-term">Point Estimation (การประมาณค่าแบบจุด)</div>
+          <div class="th-text">การใช้ค่าสถิติเพียงค่าเดียวจากกลุ่มตัวอย่าง (เช่น ค่าเฉลี่ยตัวอย่าง) เป็นตัวแทนค่าพารามิเตอร์ของประชากรทั้งตลาด</div>
+          <div class="en-text">Using a single sample statistic (such as sample mean) to estimate a population parameter.</div>
+        </div>
+        
+        <div class="vocab-item">
+          <span class="vocab-tag">Research Method</span>
+          <div class="vocab-term">Market Testing (การทดสอบตลาด)</div>
+          <div class="th-text">การทดลองขายสินค้าจริงในพื้นที่จำกัดโดยตั้งราคาต่างกันและควบคุมปัจจัยอื่นให้คงที่ เพื่อวัดพฤติกรรมซื้อจริง</div>
+          <div class="en-text">Testing real product sales in controlled locations at different prices while holding other variables constant.</div>
+        </div>
+        
+        <div class="vocab-item">
+          <span class="vocab-tag">Demand Types</span>
+          <div class="vocab-term">Cross Demand vs. Multifactorial Demand</div>
+          <div class="th-text">Cross Demand คืออุปสงค์ที่เปลี่ยนตามราคาสินค้าอื่นที่เกี่ยวข้อง ส่วน Multifactorial Demand เกิดจากหลายปัจจัยรวมกัน</div>
+          <div class="en-text">Cross demand responds to prices of related goods; multifactorial demand depends on multiple combined variables.</div>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    
+    
+    <section class="card" id="textbook-exercises">
+      <h2>
+        <span class="th-text">📖 แบบฝึกหัดท้ายบทที่ 4 จากชีทเรียนครบทุกข้อ (5 ข้อ + Workshop) พร้อมเฉลยละเอียด</span>
+        <div class="en-text" style="font-size:0.78em;">Original End-of-Chapter Exercises for Chapter 4 (All 5 Questions + Follow-up Workshop)</div>
+      </h2>
+      <div class="callout" style="margin-bottom:16px;">
+        <div class="th-text"><strong>📌 หมวดนี้รวมโจทย์จากท้ายบทเรียนและไฟล์แบบฝึกหัดครบทุกข้อ 100%</strong> โดยแยกออกจากข้อสอบปรนัย 30 ข้อด้านล่าง (ซึ่งเป็นโจทย์ใหม่ทั้งหมดไม่ซ้ำกัน) สามารถกดเปิด/ปิดเฉลยแต่ละข้อได้ทันที</div>
+        <div class="en-text"><strong>📌 Complete Original Textbook Exercises (100%):</strong> Separated from the 30 fresh practice MCQs below so you can master both the official end-of-chapter problems and new exam-style questions.</div>
+      </div>
+      
+        <div class="ex-item">
+          <div class="ex-header">
+            <span class="ex-badge">ข้อ 1</span>
+            <div>
+              <div class="th-text">การตั้งราคาเพื่อให้ได้ผลตอบแทนเป้าหมาย (Target Return Pricing) แตกต่างจากการตั้งราคาแบบบวกเพิ่ม (Markup Pricing) อย่างไร?</div>
+              <div class="en-text">1. How does target return pricing differ from markup pricing?</div>
+            </div>
+          </div>
+          <details class="ex-details" open>
+            <summary>💡 ดูแนวคำตอบและวิธีทำละเอียด / View Detailed Solution</summary>
+            <div class="ex-answer-body">
+              <div class="th-text">แม้ทั้งสองวิธีจะอยู่ในกลุ่ม Cost-Based Pricing และใช้ข้อมูลโครงสร้างต้นทุนเหมือนกัน แต่ต่างกันตรงที่:<br/>
+                • <strong>Markup Pricing:</strong> นำต้นทุนต่อหน่วยมาบวกกำไรเพิ่มเข้าไปโดยตรง โดย <em>ไม่ได้นำปริมาณความต้องการซื้อ (Demand) ที่เปลี่ยนไปตามราคา</em> มาคำนวณร่วมด้วย<br/>
+                • <strong>Target Return Pricing:</strong> พยากรณ์ปริมาณอุปสงค์ (Demand) ในแต่ละระดับราคา แล้วคำนวณรายได้รวม (TR) และต้นทุนรวม (TC) เพื่อดูว่าแต่ละระดับราคาจะให้ผลกำไรสุทธิเท่าใด จากนั้นจึงเลือกราคาที่ตอบโจทย์ผลตอบแทนหรือเป้าหมายธุรกิจมากที่สุด</div>
+              <div class="en-text" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">While both are cost-based methods using the same cost data, <strong>Markup Pricing</strong> simply adds a markup to unit cost without modeling demand changes, whereas <strong>Target Return Pricing</strong> forecasts demand across price points, computes Total Revenue (TR) and Total Cost (TC) at each level, and selects the price that meets the desired profit/return target.</div>
+            </div>
+          </details>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-header">
+            <span class="ex-badge">ข้อ 2</span>
+            <div>
+              <div class="th-text">สมการอุปสงค์ (Demand Equation) คืออะไร และมีบทบาทสำคัญอย่างไรในกระบวนการ Target Return Pricing?</div>
+              <div class="en-text">2. What is a demand equation, and what is its key role in the target return pricing process?</div>
+            </div>
+          </div>
+          <details class="ex-details" open>
+            <summary>💡 ดูแนวคำตอบและวิธีทำละเอียด / View Detailed Solution</summary>
+            <div class="ex-answer-body">
+              <div class="th-text">• <strong>ความหมาย:</strong> สมการทางคณิตศาสตร์ที่แสดงความสัมพันธ์ระหว่างปริมาณความต้องการซื้อสินค้า (Q) กับปัจจัยที่เกี่ยวข้อง โดยเฉพาะระดับราคา (P) ในรูปสมการเชิงเส้น <code>Demand (Q) = a + b × Price</code> (โดยค่าความชัน b มักเป็นลบ)<br/>
+                • <strong>บทบาทสำคัญ:</strong> ใช้เป็นเครื่องมือ <strong>พยากรณ์ปริมาณยอดขาย (Q) ณ ระดับราคาต่าง ๆ</strong> (แม้ในระดับราคาที่ไม่ได้เก็บข้อมูลโดยตรง) เพื่อนำไปคำนวณรายได้รวม (TR = P × Q) และต้นทุนผันแปรรวม (VC × Q) ในตารางวิเคราะห์กำไร</div>
+              <div class="en-text" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">• <strong>Definition:</strong> A mathematical equation (typically linear: <code>Q = a + bP</code>, with negative slope <code>b</code>) expressing how quantity demanded responds to price.<br/>
+                • <strong>Key Role:</strong> Predicts expected sales volume (Q) at any candidate price point so managers can compute Total Revenue (P × Q) and variable costs (VC × Q) to evaluate profitability.</div>
+            </div>
+          </details>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-header">
+            <span class="ex-badge">ข้อ 3</span>
+            <div>
+              <div class="th-text">จงระบุและอธิบายวิธีการเก็บรวบรวมข้อมูลหลัก 3 วิธีที่ใช้ในการสร้างสมการอุปสงค์</div>
+              <div class="en-text">3. Identify and explain the three main methods of data collection used to construct a demand equation.</div>
+            </div>
+          </div>
+          <details class="ex-details" open>
+            <summary>💡 ดูแนวคำตอบและวิธีทำละเอียด / View Detailed Solution</summary>
+            <div class="ex-answer-body">
+              <div class="th-text">1. <strong>การสำรวจและสัมภาษณ์ผู้บริโภค (Consumer Surveys / Interviews):</strong> สอบถามกลุ่มตัวอย่างว่าแต่ละระดับราคาจะซื้อกี่หน่วย แล้วใช้ <em>Point Estimation</em> (นำค่าเฉลี่ยตัวอย่างคูณจำนวนประชากรตลาด) — <em>ข้อดี:</em> ง่าย เร็ว ประหยัด / <em>ข้อจำกัด:</em> อาจตอบตามความรู้สึกไม่ตรงพฤติกรรมจริง<br/>
+                2. <strong>การทดสอบตลาด (Market Testing):</strong> ทดลองขายจริงในพื้นที่ต่างกันโดยตั้งราคาต่างกันและคุมปัจจัยอื่นให้คงที่ — <em>ข้อดี:</em> สะท้อนพฤติกรรมซื้อจริงแม่นยำที่สุด / <em>ข้อจำกัด:</em> ต้นทุนและเวลาสูง เสี่ยงเสียลูกค้าช่วงทดลองขึ้นราคา<br/>
+                3. <strong>การใช้ข้อมูลในอดีต (Historical Data):</strong> นำสถิติยอดขายและราคาในอดีตของบริษัทมาสร้างสมการ — <em>ข้อดี:</em> รวดเร็ว ไม่มีค่าใช้จ่ายเก็บข้อมูลใหม่ / <em>ข้อจำกัด:</em> ข้อมูลอาจล้าสมัยไม่ตรงกับสภาพตลาดปัจจุบัน</div>
+              <div class="en-text" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">1. <strong>Consumer Surveys / Interviews:</strong> Ask sample buyers how much they would purchase at each price and scale up via Point Estimation (fast & inexpensive, but stated intent may differ from real action).<br/>
+                2. <strong>Market Testing:</strong> Sell in controlled locations at different prices (most accurate real behavior, but costly, slow, and carries opportunity cost).<br/>
+                3. <strong>Historical Data:</strong> Analyze past company price-sales records (immediate & free, but potentially outdated).</div>
+            </div>
+          </details>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-header">
+            <span class="ex-badge">ข้อ 4</span>
+            <div>
+              <div class="th-text">จงสรุปขั้นตอนหลัก 5 ขั้นในกระบวนการคำนวณเพื่อตั้งราคาด้วยวิธี Target Return Pricing</div>
+              <div class="en-text">4. Summarize the five main steps in the calculation process for setting prices using target return pricing.</div>
+            </div>
+          </div>
+          <details class="ex-details" open>
+            <summary>💡 ดูแนวคำตอบและวิธีทำละเอียด / View Detailed Solution</summary>
+            <div class="ex-answer-body">
+              <div class="th-text">1. <strong>Step 1 (พยากรณ์อุปสงค์):</strong> แทนค่าระดับราคาต่าง ๆ ลงในสมการอุปสงค์ (<code>Q = a + bP</code>) เพื่อหาปริมาณขาย<br/>
+                2. <strong>Step 2 (คำนวณรายได้รวม):</strong> คูณราคาขายกับปริมาณอุปสงค์ในแต่ละระดับราคา (<code>Revenue = Price × Demand</code>)<br/>
+                3. <strong>Step 3 (คำนวณต้นทุนรวม):</strong> รวมต้นทุนคงที่และต้นทุนผันแปรตามปริมาณผลิต (<code>Cost = Fixed Cost + [Demand × Variable Cost]</code>)<br/>
+                4. <strong>Step 4 (คำนวณกำไร):</strong> นำรายได้รวมหักต้นทุนรวมในทุกระดับราคา (<code>Profit = Revenue - Cost</code>)<br/>
+                5. <strong>Step 5 (ตัดสินใจเลือกราคา):</strong> เลือกระดับราคาที่ให้ผลตอบแทนหรือบรรลุเป้าหมายทางธุรกิจที่ต้องการมากที่สุด</div>
+              <div class="en-text" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">1. <strong>Estimate Demand:</strong> Plug candidate prices into <code>Q = a + bP</code>.<br/>
+                2. <strong>Calculate Total Revenue:</strong> Compute <code>Price × Demand</code>.<br/>
+                3. <strong>Calculate Total Cost:</strong> Compute <code>Fixed Cost + (Demand × Variable Cost)</code>.<br/>
+                4. <strong>Calculate Profit:</strong> Compute <code>Revenue - Cost</code> at each price.<br/>
+                5. <strong>Select Optimal Price:</strong> Choose the price that best achieves the firm's target return or strategic goal.</div>
+            </div>
+          </details>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-header">
+            <span class="ex-badge">ข้อ 5</span>
+            <div>
+              <div class="th-text">เหตุใดธุรกิจจึงอาจตัดสินใจตั้งราคาที่ไม่ใช่ราคาที่ทำกำไรสูงสุด (Maximize Profit) เสมอไป? จงยกตัวอย่างเป้าหมายอื่นที่เป็นไปได้ตามเนื้อหาในบทเรียน</div>
+              <div class="en-text">5. Why might a business decide to set a price that does not always maximize profit? Provide examples of other possible objectives based on the material.</div>
+            </div>
+          </div>
+          <details class="ex-details" open>
+            <summary>💡 ดูแนวคำตอบและวิธีทำละเอียด / View Detailed Solution</summary>
+            <div class="ex-answer-body">
+              <div class="th-text">เพราะในแต่ละช่วงเวลาและสภาพการแข่งขัน ธุรกิจอาจมีกลยุทธ์สำคัญเร่งด่วนกว่ากำไรสูงสุดระยะสั้น ตัวอย่างเป้าหมายอื่นจาก Table 4.6:<br/>
+                • <strong>รายได้สูงสุด (Maximize Revenue):</strong> เช่น ตั้งราคา 19 บาท (ได้รายได้ 1,044.33 บาท) เพื่อสร้างกระแสเงินสดหมุนเวียนจำนวนมากในธุรกิจที่มีต้นทุนคงที่สูง<br/>
+                • <strong>ขยายส่วนแบ่งตลาด / เพิ่มจำนวนลูกค้าสูงสุดโดยไม่ขาดทุน (Market Share / Customer Growth):</strong> เช่น ตั้งราคาใกล้จุดคุ้มทุนล่าง (ประมาณ 12 บาทขึ้นไปเล็กน้อย) เพื่อดึงฐานลูกค้าให้กว้างที่สุด<br/>
+                • <strong>การอยู่รอดระยะสั้น (Survival) หรือการสร้างภาพลักษณ์หรูหรา (Brand Image):</strong> ตั้งราคาต่ำช่วงวิกฤตหรือตั้งราคาสูงช่วงเปิดตัว</div>
+              <div class="en-text" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">Because strategic priorities vary by market condition and life cycle. Examples from Table 4.6 include: (1) <strong>Maximizing Revenue</strong> (e.g., 19 Baht yielding 1,044.33 Baht for cash flow in high-fixed-cost industries); (2) <strong>Maximizing Market Share / Customer Base</strong> without losing money (pricing just above the 12 Baht break-even entry); and (3) short-term survival or prestige brand positioning.</div>
+            </div>
+          </details>
+        </div>
+        
+        <div class="ex-item">
+          <div class="ex-header">
+            <span class="ex-badge">Workshop</span>
+            <div>
+              <div class="th-text">Follow-up Workshop: แนวทางการประยุกต์ใช้ Target Return Pricing กับสินค้า 1 ชนิด</div>
+              <div class="en-text">Follow-up Workshop: Applying Target Return Pricing to a selected product.</div>
+            </div>
+          </div>
+          <details class="ex-details" open>
+            <summary>💡 ดูแนวคำตอบและวิธีทำละเอียด / View Detailed Solution</summary>
+            <div class="ex-answer-body">
+              <div class="th-text">1. แยกต้นทุนออกเป็น <strong>Fixed Cost</strong> และ <strong>Variable Cost ต่อหน่วย</strong> (พร้อมตรวจสอบว่าหากผลิตเกินกำลังการผลิตจุดใด FC และ VC จะขยับขึ้นแบบ Table 4.7)<br/>
+                2. สำรวจอุปสงค์ที่ 5–6 ระดับราคา แล้วใช้ <code>=SLOPE()</code> และ <code>=INTERCEPT()</code> ใน Excel สร้างสมการอุปสงค์<br/>
+                3. สร้างตารางคำนวณ Price, Demand, TR, TC และ Profit เพื่อเปรียบเทียบจุดทำกำไรสูงสุดกับจุดทำรายได้สูงสุดก่อนตัดสินใจเลือกราคาขาย</div>
+              <div class="en-text" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">(1) Separate FC and unit VC (noting capacity-tier jumps like Table 4.7); (2) survey demand across 5–6 price tiers and fit a linear equation in Excel; and (3) build a TR/TC/Profit schedule to compare profit-maximizing vs. revenue-maximizing prices.</div>
+            </div>
+          </details>
+        </div>
+        
+    </section>
+    
+<section class="card" id="quiz-section">
+      <h2>📝 แบบฝึกหัดทบทวน 30 ข้อ (5 ตัวเลือก) / 30-Question Multiple Choice Practice</h2>
+      <div class="quiz-header">
+        <div>
+          <div id="scoreDisplay" style="font-size:0.95rem;">ทำแล้ว <strong>0/30</strong> ข้อ</div>
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">เลือกโหมดการแสดงเฉลยได้ตลอดเวลา (ระบบบันทึกความคืบหน้าอัตโนมัติ)</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="mode-switch" role="group" aria-label="Explanation Mode">
+            <button type="button" class="mode-btn" data-exp-btn="simple" onclick="setExpMode('simple')">⚡ เฉลยสั้น / Quick Key</button>
+            <button type="button" class="mode-btn active" data-exp-btn="detailed" onclick="setExpMode('detailed')">🔍 เฉลยละเอียด + วิเคราะห์ข้อผิด</button>
+          </div>
+          <button type="button" class="btn" onclick="resetQuiz()">🔄 ล้างคำตอบ / Reset</button>
+        </div>
+      </div>
+      <div id="quizContainer"><div class="q-card" id="q-card-0">
+          <div class="q-title">
+            <span class="q-num">ข้อ 1</span>
+            <span class="th-text">Target Return Pricing แตกต่างจาก Markup Pricing อย่างไร ทั้งที่อยู่ในกลุ่ม Cost-Based Pricing เหมือนกัน?</span>
+            <div class="en-text">How does Target Return Pricing differ from Markup Pricing even though both are Cost-Based Pricing methods?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(0, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Target Return Pricing ใช้ได้เฉพาะสินค้าที่ไม่มีคู่แข่งในตลาดเท่านั้น</span>
+                <div class="en-text">Target Return Pricing only works when there are zero competitors</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Target Return Pricing ประเมินอุปสงค์ รายได้ และต้นทุนในแต่ละระดับราคาเพื่อเลือกจุดผลตอบแทนที่ต้องการ ไม่ได้บวก Markup ตรง ๆ</span>
+                <div class="en-text">Target Return Pricing estimates demand, revenue, and costs at each price level rather than adding a direct markup to unit cost</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Target Return Pricing ไม่ต้องคำนวณต้นทุนคงที่และต้นทุนผันแปรเลย</span>
+                <div class="en-text">Target Return Pricing completely ignores fixed and variable costs</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Target Return Pricing บังคับให้ทุกร้านตั้งราคาให้ได้กำไรสูงสุดเสมอ ห้ามตั้งราคาเพื่อส่วนแบ่งตลาด</span>
+                <div class="en-text">Target Return Pricing forces every firm to maximize profit and forbids market share goals</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(0, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Markup Pricing ต้องใช้สมการถดถอยพหุนามเสมอ ส่วน Target Return Pricing ใช้การเดา</span>
+                <div class="en-text">Markup Pricing always uses polynomial regression while Target Return guesses</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-0"></div>
+        </div>
+<div class="q-card" id="q-card-1">
+          <div class="q-title">
+            <span class="q-num">ข้อ 2</span>
+            <span class="th-text">ในกราฟ Figure 4.1 (เส้น TR และ TC) เหตุใดเส้นรายได้รวม (TR) จึงเริ่มต้นที่จุดกำเนิด (0,0) ในขณะที่เส้นต้นทุนรวม (TC) ไม่ได้เริ่มที่ (0,0)?</span>
+            <div class="en-text">In Figure 4.1, why does Total Revenue (TR) start at the origin (0,0) while Total Cost (TC) starts above zero?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(1, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพราะต้นทุนผันแปรเกิดขึ้นก่อนเปิดร้าน ส่วนรายได้เกิดหลังปิดร้าน</span>
+                <div class="en-text">Because variable costs occur before opening and revenue occurs after closing</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะเมื่อยอดขายเป็น 0 รายได้ย่อมเป็น 0 แต่ธุรกิจยังคงมีต้นทุนคงที่ (Fixed Cost) ที่ต้องจ่ายแม้ไม่ได้ผลิต</span>
+                <div class="en-text">Because zero sales yield zero revenue, whereas Fixed Costs are still incurred at zero output</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพราะเส้น TR เป็นเส้นตรงเสมอ ส่วนเส้น TC เป็นวงกลม</span>
+                <div class="en-text">Because TR is always a straight line and TC is a circle</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพราะราคาขายเริ่มต้นที่ 0 บาทเสมอ</span>
+                <div class="en-text">Because selling price always starts at 0 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(1, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพราะกฎหมายบัญชีห้ามเขียนเส้น TC เริ่มจากศูนย์</span>
+                <div class="en-text">Because accounting rules forbid starting TC at zero</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-1"></div>
+        </div>
+<div class="q-card" id="q-card-2">
+          <div class="q-title">
+            <span class="q-num">ข้อ 3</span>
+            <span class="th-text">จุด A, B และ C ในกราฟ Figure 4.1 มีความหมายทางธุรกิจตรงกับข้อใดตามลำดับ?</span>
+            <div class="en-text">What do Points A, B, and C in Figure 4.1 represent respectively?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(2, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">จุดเริ่มมีต้นทุนคงที่ → จุดรายได้สูงสุด → จุดยอดขายเป็นศูนย์</span>
+                <div class="en-text">Fixed cost start → Max revenue → Zero sales</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">จุดคุ้มทุนจุดแรก (Break-even) → จุดกำไรสูงสุด (Max Profit) → จุดคุ้มทุนจุดที่สอง (Break-even)</span>
+                <div class="en-text">First Break-even point → Maximum Profit point → Second Break-even point</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">จุดขาดทุนสูงสุด → จุดคุ้มทุน → จุดกำไรสูงสุด</span>
+                <div class="en-text">Maximum loss → Break-even → Maximum profit</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">จุดราคาต่ำสุด → จุดราคาเฉลี่ย → จุดราคาสูงสุด</span>
+                <div class="en-text">Minimum price → Average price → Maximum price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(2, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">จุดกำไรสูงสุด → จุดคุ้มทุน → จุดปิดกิจการ</span>
+                <div class="en-text">Maximum profit → Break-even → Shutdown point</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-2"></div>
+        </div>
+<div class="q-card" id="q-card-3">
+          <div class="q-title">
+            <span class="q-num">ข้อ 4</span>
+            <span class="th-text">ในสมการอุปสงค์เชิงเส้น Demand = a + b × Price ค่า 'b' มีความหมายอย่างไรและมักมีเครื่องหมายใด?</span>
+            <div class="en-text">In the linear demand equation Demand = a + b × Price, what does 'b' represent and what is its typical sign?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(3, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">อัตรากำไรสุทธิ และมีค่ามากกว่า 100 เสมอ</span>
+                <div class="en-text">Net profit margin, always greater than 100</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ต้นทุนคงที่ต่อเดือน และมีค่าเป็นศูนย์เสมอ</span>
+                <div class="en-text">Monthly fixed cost, always zero</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ความชันของเส้นอุปสงค์ (Slope) และมักมีค่าเป็นลบ (-) เพราะราคาสูงขึ้นทำให้ปริมาณซื้อลดลง</span>
+                <div class="en-text">The slope of the demand curve, typically negative (-) because higher prices reduce demand</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ปริมาณอุปสงค์สูงสุดเมื่อราคาเป็นศูนย์ และมีค่าเป็นบวก (+) เสมอ</span>
+                <div class="en-text">Maximum demand at zero price, always positive (+)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(3, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">จำนวนผู้ตอบแบบสอบถาม และมีค่าเป็นจำนวนเต็มบวกเสมอ</span>
+                <div class="en-text">Number of survey respondents, always a positive integer</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-3"></div>
+        </div>
+<div class="q-card" id="q-card-4">
+          <div class="q-title">
+            <span class="q-num">ข้อ 5</span>
+            <span class="th-text">ในการสำรวจผู้บริโภค 400 คน (Table 4.2–4.4) พบว่าที่ราคา 10 บาท ค่าเฉลี่ยความต้องการซื้อต่อคนคือ 5 หน่วย หากกลุ่มเป้าหมายในตลาดมี 100,000 คน การใช้ Point Estimation จะประมาณ Market Demand ได้เท่าใด?</span>
+            <div class="en-text">In a survey of 400 people (Tables 4.2–4.4), average demand at 10 Baht is 5 units/person. For a target market of 100,000 people, what is the estimated Market Demand using Point Estimation?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(4, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">800,000 หน่วย</span>
+                <div class="en-text">800,000 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">2,000 หน่วย</span>
+                <div class="en-text">2,000 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">200,000 หน่วย</span>
+                <div class="en-text">200,000 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">500,000 หน่วย</span>
+                <div class="en-text">500,000 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(4, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">100,000 หน่วย</span>
+                <div class="en-text">100,000 units</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-4"></div>
+        </div>
+<div class="q-card" id="q-card-5">
+          <div class="q-title">
+            <span class="q-num">ข้อ 6</span>
+            <span class="th-text">ข้อใดเป็นข้อจำกัดสำคัญของการเก็บข้อมูลสร้างสมการอุปสงค์ด้วยวิธี 'Market Testing' (การทดสอบตลาด)?</span>
+            <div class="en-text">What is a major limitation of collecting demand data via 'Market Testing'?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(5, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ใช้เวลาและค่าใช้จ่ายสูง รวมถึงมีต้นทุนค่าเสียโอกาสหากลูกค้ามองว่าสินค้าแพงเกินไปในช่วงทดลองขึ้นราคา</span>
+                <div class="en-text">High time and financial cost, plus opportunity costs if customers perceive test prices as too high and stop buying</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ใช้ได้เฉพาะกับสินค้าที่เลิกผลิตไปแล้วในอดีต</span>
+                <div class="en-text">Only works for discontinued past products</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ใช้เวลาเพียง 5 นาทีและไม่มีต้นทุนใด ๆ ทั้งสิ้น</span>
+                <div class="en-text">Takes only 5 minutes with zero cost</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ไม่สามารถวัดพฤติกรรมการซื้อจริงของลูกค้าได้เลย</span>
+                <div class="en-text">Cannot measure actual consumer purchasing behavior at all</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(5, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ห้ามควบคุมตัวแปรอื่น เช่น การจัดร้านหรือทำเลที่ตั้ง</span>
+                <div class="en-text">Forbids controlling other variables like store display or location</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-5"></div>
+        </div>
+<div class="q-card" id="q-card-6">
+          <div class="q-title">
+            <span class="q-num">ข้อ 7</span>
+            <span class="th-text">หากไม่มีสินค้าคู่แข่งโดยตรงในการกำหนดช่วงราคาสำหรับเก็บข้อมูลสมการอุปสงค์ (เช่น ต้องการศึกษาการเดินทางด้วยรถไฟ) ผู้เขียนแนะนำให้ใช้สิ่งใดเป็นตัวแทน (Proxy)?</span>
+            <div class="en-text">When no direct competitors exist to guide representative survey prices (e.g., studying train travel demand), what does the text suggest using as a proxy?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(6, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">อัตราเงินเฟ้อย้อนหลัง 50 ปี</span>
+                <div class="en-text">50-year historical inflation rates</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ต้นทุนคงที่ของโรงงานผลิตรถยนต์</span>
+                <div class="en-text">Fixed costs of an automobile factory</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ตั้งราคาสุ่มตั้งแต่ 1 บาทถึง 1 ล้านบาท</span>
+                <div class="en-text">Randomly pick prices from 1 Baht to 1 million Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เงินเดือนเฉลี่ยของผู้บริหารการรถไฟ</span>
+                <div class="en-text">Average salary of railway executives</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(6, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ราคาของสินค้าทดแทน (Substitute Products) เช่น ราคารถโดยสารประจำทางหรือเครื่องบิน</span>
+                <div class="en-text">Prices of substitute products, such as bus or airline fares</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-6"></div>
+        </div>
+<div class="q-card" id="q-card-7">
+          <div class="q-title">
+            <span class="q-num">ข้อ 8</span>
+            <span class="th-text">ฟังก์ชันใดใน Microsoft Excel ใช้หาค่าความชัน 'b' และค่าคงที่ 'a' ของสมการอุปสงค์เชิงเส้น Demand = a + b × Price (กำหนด X = ราคา, Y = ปริมาณอุปสงค์)?</span>
+            <div class="en-text">Which Microsoft Excel functions find the slope 'b' and intercept 'a' of Demand = a + b × Price (given X = Price, Y = Demand)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(7, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">=MAX(Y) สำหรับค่า b และ =MIN(X) สำหรับค่า a</span>
+                <div class="en-text">=MAX(Y) for b and =MIN(X) for a</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">=AVERAGE(X) สำหรับค่า b และ =SUM(Y) สำหรับค่า a</span>
+                <div class="en-text">=AVERAGE(X) for b and =SUM(Y) for a</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">=PMT(X, Y) สำหรับค่า b และ =IRR(Y) สำหรับค่า a</span>
+                <div class="en-text">=PMT for b and =IRR for a</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">=SLOPE(known_y's, known_x's) สำหรับค่า b และ =INTERCEPT(known_y's, known_x's) สำหรับค่า a</span>
+                <div class="en-text">=SLOPE(known_y's, known_x's) for b, and =INTERCEPT(known_y's, known_x's) for a</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(7, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">=COUNTIF(X, Y) สำหรับค่า b และ =VLOOKUP(X, Y) สำหรับค่า a</span>
+                <div class="en-text">=COUNTIF for b and =VLOOKUP for a</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-7"></div>
+        </div>
+<div class="q-card" id="q-card-8">
+          <div class="q-title">
+            <span class="q-num">ข้อ 9</span>
+            <span class="th-text">จากตัวอย่าง Table 4.6 (Demand = 107.473 - 2.7636 × Price, Fixed Cost = 500 บาท, Variable Cost = 5 บาท/หน่วย) หากธุรกิจต้องการ 'กำไรสูงสุด' (Maximize Profit) ควรตั้งราคาที่เท่าใด?</span>
+            <div class="en-text">In Table 4.6 (Demand = 107.473 - 2.7636 × Price, FC = 500 Baht, VC = 5 Baht/unit), which price maximizes profit?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(8, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">19 บาท (ได้กำไรสูงสุด 1,044.33 บาท)</span>
+                <div class="en-text">19 Baht (yields maximum profit of 1,044.33 Baht)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">12 บาท (ได้กำไรสูงสุด 20.17 บาท)</span>
+                <div class="en-text">12 Baht (yields maximum profit of 20.17 Baht)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">22 บาท (ได้กำไรสูงสุด 293.45 บาท)</span>
+                <div class="en-text">22 Baht (yields maximum profit of 293.45 Baht)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">10 บาท (ได้กำไรสูงสุด 798.37 บาท)</span>
+                <div class="en-text">10 Baht (yields maximum profit of 798.37 Baht)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(8, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">35 บาท (ได้กำไรสูงสุด 376.15 บาท)</span>
+                <div class="en-text">35 Baht (yields maximum profit of 376.15 Baht)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-8"></div>
+        </div>
+<div class="q-card" id="q-card-9">
+          <div class="q-title">
+            <span class="q-num">ข้อ 10</span>
+            <span class="th-text">ใน Table 4.7 เมื่อปรับต้นทุนให้สะท้อนความจริง (ผลิตเกิน 50 หน่วย ต้องซื้อเครื่องจักรเพิ่มทำให้ FC เพิ่มจาก 500 เป็น 750 บาท และ VC เพิ่มเป็น 6 บาท/หน่วย) เหตุใดราคาทำกำไรสูงสุดจึงเปลี่ยนจาก 22 บาท มาเป็น 21 บาท?</span>
+            <div class="en-text">In Table 4.7, when producing >50 units raises FC from 500 to 750 Baht and VC to 6 Baht/unit, why does the profit-maximizing price shift from 22 Baht to 21 Baht?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(9, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพราะที่ราคา 22 บาท ธุรกิจกลับมามียอดขายเกิน 50 หน่วย</span>
+                <div class="en-text">Because at 22 Baht, sales exceed 50 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะที่ราคา 21 บาท อุปสงค์เท่ากับ 49.44 หน่วย (ไม่เกิน 50 หน่วย) จึงไม่ต้องซื้อเครื่องจักรเพิ่มและได้ VC ต่ำเพียง 3 บาท/หน่วย</span>
+                <div class="en-text">Because at 21 Baht, demand is 49.44 units (≤50 units), avoiding extra equipment FC and keeping VC at 3 Baht/unit</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพราะราคา 20 บาท ให้กำไรสูงสุด 500 บาท</span>
+                <div class="en-text">Because 20 Baht yields 500 Baht profit</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพราะสมการอุปสงค์เปลี่ยนค่าความชันเป็นบวก</span>
+                <div class="en-text">Because the demand equation slope turned positive</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(9, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพราะที่ราคา 21 บาท อุปสงค์พุ่งสูงถึง 80 หน่วยทำให้ต้นทุนคงที่ลดลงเหลือศูนย์</span>
+                <div class="en-text">Because at 21 Baht, demand jumps to 80 units and reduces fixed cost to zero</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-9"></div>
+        </div>
+<div class="q-card" id="q-card-10">
+          <div class="q-title">
+            <span class="q-num">ข้อ 11</span>
+            <span class="th-text">หากสมการอุปสงค์คือ Demand = 200 - 4 × Price เมื่อตั้งราคาขาย 25 บาท ปริมาณอุปสงค์ (Demand) คือเท่าใด?</span>
+            <div class="en-text">If Demand = 200 - 4 × Price, what is Demand at Price = 25 Baht?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(10, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">125 หน่วย</span>
+                <div class="en-text">125 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">75 หน่วย</span>
+                <div class="en-text">75 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">200 หน่วย</span>
+                <div class="en-text">200 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">175 หน่วย</span>
+                <div class="en-text">175 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(10, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">100 หน่วย</span>
+                <div class="en-text">100 units</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-10"></div>
+        </div>
+<div class="q-card" id="q-card-11">
+          <div class="q-title">
+            <span class="q-num">ข้อ 12</span>
+            <span class="th-text">จากสมการ Demand = 200 - 4 × Price ที่ราคา 25 บาท รายได้รวม (Total Revenue) เท่ากับเท่าใด?</span>
+            <div class="en-text">From Demand = 200 - 4 × Price at Price = 25 Baht, what is Total Revenue?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(11, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">3,000 บาท</span>
+                <div class="en-text">3,000 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">1,000 บาท</span>
+                <div class="en-text">1,000 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">2,000 บาท</span>
+                <div class="en-text">2,000 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">5,000 บาท</span>
+                <div class="en-text">5,000 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(11, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">2,500 บาท</span>
+                <div class="en-text">2,500 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-11"></div>
+        </div>
+<div class="q-card" id="q-card-12">
+          <div class="q-title">
+            <span class="q-num">ข้อ 13</span>
+            <span class="th-text">หาก Fixed Cost = 1,000 บาท, Variable Cost = 10 บาท/หน่วย และ Demand = 100 หน่วย ต้นทุนรวม (Total Cost) คือเท่าใด?</span>
+            <div class="en-text">If FC = 1,000 Baht, VC = 10 Baht/unit, and Demand = 100 units, what is Total Cost?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(12, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">3,000 บาท</span>
+                <div class="en-text">3,000 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">2,000 บาท</span>
+                <div class="en-text">2,000 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">1,010 บาท</span>
+                <div class="en-text">1,010 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">1,000 บาท</span>
+                <div class="en-text">1,000 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(12, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">1,500 บาท</span>
+                <div class="en-text">1,500 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-12"></div>
+        </div>
+<div class="q-card" id="q-card-13">
+          <div class="q-title">
+            <span class="q-num">ข้อ 14</span>
+            <span class="th-text">จากสองข้อก่อนหน้า (TR = 2,500 บาท, TC = 2,000 บาท) กำไรสุทธิ ณ ระดับราคานี้คือเท่าใด?</span>
+            <div class="en-text">From the previous two items (TR = 2,500 Baht, TC = 2,000 Baht), what is Profit?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(13, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">0 บาท (คุ้มทุน)</span>
+                <div class="en-text">0 Baht (break-even)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">500 บาท</span>
+                <div class="en-text">500 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">-500 บาท</span>
+                <div class="en-text">-500 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">2,500 บาท</span>
+                <div class="en-text">2,500 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(13, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">4,500 บาท</span>
+                <div class="en-text">4,500 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-13"></div>
+        </div>
+<div class="q-card" id="q-card-14">
+          <div class="q-title">
+            <span class="q-num">ข้อ 15</span>
+            <span class="th-text">อุปสงค์ที่เปลี่ยนแปลงตามระดับรายได้ของผู้บริโภคเรียกว่าอะไร?</span>
+            <div class="en-text">Demand that changes as consumers' income levels change is called what?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(14, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Individual Demand</span>
+                <div class="en-text">Individual Demand</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Cross Demand</span>
+                <div class="en-text">Cross Demand</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Income Demand</span>
+                <div class="en-text">Income Demand</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Price Demand</span>
+                <div class="en-text">Price Demand</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(14, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Derived Demand</span>
+                <div class="en-text">Derived Demand</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-14"></div>
+        </div>
+<div class="q-card" id="q-card-15">
+          <div class="q-title">
+            <span class="q-num">ข้อ 16</span>
+            <span class="th-text">อุปสงค์ของกาแฟที่เปลี่ยนไปเมื่อราคาชา (สินค้าทดแทน) ปรับตัวสูงขึ้น จัดเป็นอุปสงค์ประเภทใด?</span>
+            <div class="en-text">Coffee demand changing when tea (a substitute) becomes more expensive is what type of demand?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(15, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Fixed Demand</span>
+                <div class="en-text">Fixed Demand</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Sunk Demand</span>
+                <div class="en-text">Sunk Demand</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Income Demand</span>
+                <div class="en-text">Income Demand</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">Zero Demand</span>
+                <div class="en-text">Zero Demand</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(15, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Cross Demand (อุปสงค์ไขว้)</span>
+                <div class="en-text">Cross Demand</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-15"></div>
+        </div>
+<div class="q-card" id="q-card-16">
+          <div class="q-title">
+            <span class="q-num">ข้อ 17</span>
+            <span class="th-text">Market Demand (อุปสงค์ตลาด) คำนวณได้อย่างไรจาก Individual Demand (อุปสงค์ส่วนบุคคล)?</span>
+            <div class="en-text">How is Market Demand obtained from Individual Demand?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(16, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">รวมปริมาณความต้องการซื้อของผู้บริโภคแต่ละคนในตลาดเข้าด้วยกัน ณ ระดับราคานั้น</span>
+                <div class="en-text">Aggregate the quantities demanded by all individual consumers in the market at each price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">คูณอุปสงค์ส่วนบุคคลด้วยต้นทุนคงที่</span>
+                <div class="en-text">Multiply individual demand by fixed cost</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">นำอุปสงค์ของคนที่ซื้อมากที่สุดลบด้วยคนที่ซื้อน้อยที่สุด</span>
+                <div class="en-text">Subtract the lowest individual demand from the highest</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เลือกเฉพาะผู้บริโภคที่ซื้อมากกว่า 100 หน่วย</span>
+                <div class="en-text">Include only buyers purchasing >100 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(16, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">หารอุปสงค์ของคนแรกด้วยราคาขาย</span>
+                <div class="en-text">Divide the first person's demand by price</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-16"></div>
+        </div>
+<div class="q-card" id="q-card-17">
+          <div class="q-title">
+            <span class="q-num">ข้อ 18</span>
+            <span class="th-text">ข้อจำกัดหลักของการใช้ 'Historical Data' (ข้อมูลในอดีต) เพื่อสร้างสมการอุปสงค์คืออะไร?</span>
+            <div class="en-text">What is the main limitation of using 'Historical Data' to build a demand equation?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(17, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ต้องเสียค่าใช้จ่ายในการสัมภาษณ์ลูกค้าใหม่ทั้งหมด</span>
+                <div class="en-text">Requires high survey interview costs</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ข้อมูลในอดีตอาจไม่สะท้อนสภาพตลาด พฤติกรรมผู้บริโภค และคู่แข่งในปัจจุบันที่เปลี่ยนไปแล้ว</span>
+                <div class="en-text">Past data may not reflect current market conditions, consumer behavior, or competitors</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ผิดหลักสถิติห้ามใช้ข้อมูลจริงของบริษัท</span>
+                <div class="en-text">Violates statistical rules against using company data</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ต้องเปิดร้านทดลองขายในหลายจังหวัดเป็นเวลา 1 ปี</span>
+                <div class="en-text">Requires running physical test stores for a year</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(17, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่สามารถคำนวณความชันของเส้นอุปสงค์ได้</span>
+                <div class="en-text">Cannot calculate the slope of the demand curve</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-17"></div>
+        </div>
+<div class="q-card" id="q-card-18">
+          <div class="q-title">
+            <span class="q-num">ข้อ 19</span>
+            <span class="th-text">ข้อจำกัดหลักของการใช้ 'Consumer Surveys / Interviews' เพื่อสร้างสมการอุปสงค์คืออะไร?</span>
+            <div class="en-text">What is the main limitation of 'Consumer Surveys / Interviews' for deriving a demand equation?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(18, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่สามารถคำนวณค่าเฉลี่ยตัวอย่างได้</span>
+                <div class="en-text">Cannot compute sample averages</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ใช้ได้เฉพาะธุรกิจขายส่งเท่านั้น</span>
+                <div class="en-text">Works only for wholesale businesses</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ผู้ตอบอาจตอบตามความรู้สึกในขณะนั้นมากกว่าพฤติกรรมซื้อจริง ทำให้ข้อมูลคลาดเคลื่อน</span>
+                <div class="en-text">Respondents may answer based on feelings rather than actual buying behavior</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ต้องใช้เครื่องจักรขนาดใหญ่ในการเก็บข้อมูล</span>
+                <div class="en-text">Requires heavy machinery for data collection</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(18, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ห้ามถามราคามากกว่า 1 ระดับ</span>
+                <div class="en-text">Cannot ask more than one price level</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-18"></div>
+        </div>
+<div class="q-card" id="q-card-19">
+          <div class="q-title">
+            <span class="q-num">ข้อ 20</span>
+            <span class="th-text">ในสมการ Demand = 107.473 - 2.7636 × Price ตัวเลข 107.473 หมายถึงอะไร?</span>
+            <div class="en-text">In Demand = 107.473 - 2.7636 × Price, what does 107.473 represent?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(19, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ความชันของเส้นอุปสงค์ (b)</span>
+                <div class="en-text">Slope of the demand curve (b)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">จำนวนคู่แข่งในตลาด</span>
+                <div class="en-text">Number of competitors</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ต้นทุนคงที่ต่อเดือน</span>
+                <div class="en-text">Monthly fixed cost</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ราคาขายที่ทำกำไรสูงสุด</span>
+                <div class="en-text">Profit-maximizing price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(19, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ค่าคงที่ (a) หรือปริมาณอุปสงค์สูงสุดเมื่อราคาเท่ากับ 0 บาท</span>
+                <div class="en-text">Constant (a), indicating theoretical maximum demand when price is zero</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-19"></div>
+        </div>
+<div class="q-card" id="q-card-20">
+          <div class="q-title">
+            <span class="q-num">ข้อ 21</span>
+            <span class="th-text">ในสมการ Demand = 107.473 - 2.7636 × Price ตัวเลข -2.7636 หมายถึงอะไร?</span>
+            <div class="en-text">In Demand = 107.473 - 2.7636 × Price, what does -2.7636 represent?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(20, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ต้นทุนผันแปรต่อหน่วย</span>
+                <div class="en-text">Variable cost per unit</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">จุดคุ้มทุนของกิจการ</span>
+                <div class="en-text">Break-even point</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เมื่อราคาเพิ่มขึ้น 1 บาท ปริมาณอุปสงค์จะเพิ่มขึ้น 2.7636 หน่วย</span>
+                <div class="en-text">For every 1 Baht increase, demand rises by 2.7636 units</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">กำไรสุทธิต่อหน่วย</span>
+                <div class="en-text">Net profit per unit</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(20, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เมื่อราคาเพิ่มขึ้น 1 บาท ปริมาณอุปสงค์จะลดลง 2.7636 หน่วย</span>
+                <div class="en-text">For every 1 Baht increase in price, quantity demanded decreases by 2.7636 units</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-20"></div>
+        </div>
+<div class="q-card" id="q-card-21">
+          <div class="q-title">
+            <span class="q-num">ข้อ 22</span>
+            <span class="th-text">เหตุใดในการสำรวจอุปสงค์ตัวอย่าง (Table 4.4) จึงต้องแปลงค่าเฉลี่ยต่อคนให้เป็น 'Market Demand' ก่อนนำไปคำนวณใน Target Return Pricing?</span>
+            <div class="en-text">Why must sample average demand (Table 4.4) be scaled up to 'Market Demand' before Target Return calculations?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(21, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพราะสมการเชิงเส้นใช้ได้เฉพาะตัวเลขหลักแสนขึ้นไป</span>
+                <div class="en-text">Because linear equations only accept numbers over 100,000</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพื่อหลีกเลี่ยงการคำนวณต้นทุนผันแปร</span>
+                <div class="en-text">To avoid calculating variable costs</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพราะโปรแกรม Excel ไม่สามารถคำนวณทศนิยมได้</span>
+                <div class="en-text">Because Excel cannot process decimals</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพื่อทำให้ราคาขายสูงขึ้น 100 เท่า</span>
+                <div class="en-text">To inflate the selling price 100-fold</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(21, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพราะต้นทุนคงที่และต้นทุนการดำเนินงานที่จะนำมาหักลบเป็นต้นทุนสำหรับทั้งตลาด ไม่ใช่เฉพาะกลุ่มตัวอย่าง 400 คน</span>
+                <div class="en-text">Because fixed and operating costs apply to the entire target market, not just the 400 survey respondents</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-21"></div>
+        </div>
+<div class="q-card" id="q-card-22">
+          <div class="q-title">
+            <span class="q-num">ข้อ 23</span>
+            <span class="th-text">จาก Table 4.6 หากธุรกิจมีเป้าหมาย 'รายได้สูงสุด' (Maximize Revenue) ควรตั้งราคาขายที่เท่าใด?</span>
+            <div class="en-text">In Table 4.6, if the business aims to 'Maximize Revenue', which price should it set?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(22, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">12 บาท (รายได้ 891.72 บาท)</span>
+                <div class="en-text">12 Baht (revenue 891.72 Baht)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">19 บาท (รายได้สูงสุด 1,044.33 บาท)</span>
+                <div class="en-text">19 Baht (max revenue 1,044.33 Baht)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">22 บาท (รายได้ 1,026.82 บาท)</span>
+                <div class="en-text">22 Baht (revenue 1,026.82 Baht)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">35 บาท (รายได้ 376.15 บาท)</span>
+                <div class="en-text">35 Baht (revenue 376.15 Baht)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(22, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">10 บาท (รายได้ 798.37 บาท)</span>
+                <div class="en-text">10 Baht (revenue 798.37 Baht)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-22"></div>
+        </div>
+<div class="q-card" id="q-card-23">
+          <div class="q-title">
+            <span class="q-num">ข้อ 24</span>
+            <span class="th-text">จาก Table 4.6 หากธุรกิจต้องการ 'ส่วนแบ่งตลาดหรือจำนวนลูกค้ามากที่สุดโดยไม่ขาดทุน' ควรพิจารณาตั้งราคาใกล้เคียงระดับใด?</span>
+            <div class="en-text">In Table 4.6, if the goal is maximizing customers/market share without incurring a loss, which price range is appropriate?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(23, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">32 บาท</span>
+                <div class="en-text">32 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">28 บาท</span>
+                <div class="en-text">28 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ประมาณ 12 บาทขึ้นไปเล็กน้อย (เป็นราคาต่ำสุดที่ยังทำกำไรได้)</span>
+                <div class="en-text">Slightly above 12 Baht (the lowest profitable price point)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">10 บาท (ราคาต่ำสุดในตาราง)</span>
+                <div class="en-text">10 Baht (lowest price in table)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(23, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">35 บาท (ราคาสูงสุดในตาราง)</span>
+                <div class="en-text">35 Baht (highest price in table)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-23"></div>
+        </div>
+<div class="q-card" id="q-card-24">
+          <div class="q-title">
+            <span class="q-num">ข้อ 25</span>
+            <span class="th-text">ช่วงราคาใดใน Table 4.6 ที่ธุรกิจมีกำไรเป็นบวก (อยู่ระหว่างจุด A และจุด C)?</span>
+            <div class="en-text">Which price range in Table 4.6 generates positive profit (between Points A and C)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(24, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">10 บาท ถึง 11 บาท</span>
+                <div class="en-text">10 Baht to 11 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">12 บาท ถึง 32 บาท</span>
+                <div class="en-text">12 Baht to 32 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">33 บาท ถึง 35 บาท</span>
+                <div class="en-text">33 Baht to 35 Baht</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เฉพาะราคา 22 บาทเท่านั้น</span>
+                <div class="en-text">22 Baht only</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(24, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">10 บาท ถึง 35 บาท</span>
+                <div class="en-text">10 Baht to 35 Baht</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-24"></div>
+        </div>
+<div class="q-card" id="q-card-25">
+          <div class="q-title">
+            <span class="q-num">ข้อ 26</span>
+            <span class="th-text">เหตุใดในการเก็บข้อมูลเพื่อสร้างสมการอุปสงค์ (เช่น ตลาดน้ำหอมที่มีราคา 500–30,000 บาท) จึงไม่จำเป็นต้องสอบถามครบทุกบาททุกสตางค์?</span>
+            <div class="en-text">When collecting data for a demand equation (e.g., perfumes priced 500–30,000 Baht), why is it unnecessary to survey every single price point?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(25, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพราะกฎหมายห้ามถามเกิน 6 ข้อ</span>
+                <div class="en-text">Because laws prohibit asking more than 6 questions</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะผู้บริโภคจำราคาได้ไม่เกิน 2 ตัวเลข</span>
+                <div class="en-text">Because consumers cannot remember more than two numbers</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพราะสมการอุปสงค์ใช้ได้เฉพาะตัวเลขลงท้ายด้วยศูนย์</span>
+                <div class="en-text">Because demand equations only work with numbers ending in zero</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(25, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพราะสามารถเลือกช่วงราคาตัวแทน (เช่น 6 ระดับราคา) เพื่อสร้างสมการ แล้วใช้สมการพยากรณ์อุปสงค์ที่ราคาใดก็ได้</span>
+                <div class="en-text">Because selecting representative price points (e.g., 6 tiers) allows deriving an equation to estimate demand at any price</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-25"></div>
+        </div>
+<div class="q-card" id="q-card-26">
+          <div class="q-title">
+            <span class="q-num">ข้อ 27</span>
+            <span class="th-text">สมการต้นทุนแบบพหุนาม (Polynomial Cost Equation) ที่ผู้เขียนกล่าวถึงในบทที่ 4.3 มีรูปแบบอย่างไร?</span>
+            <div class="en-text">What is the form of the polynomial cost equation mentioned in Section 4.3?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(26, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">Cost = a + b × Price</span>
+                <div class="en-text">Cost = a + b × Price</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">Price = Cost / (1 - Markup)</span>
+                <div class="en-text">Price = Cost / (1 - Markup)</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">Profit = Revenue - Tax</span>
+                <div class="en-text">Profit = Revenue - Tax</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">TR = Price × Quantity</span>
+                <div class="en-text">TR = Price × Quantity</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(26, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">Cost = ax³ + ax² + ax + a</span>
+                <div class="en-text">Cost = ax³ + ax² + ax + a</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-26"></div>
+        </div>
+<div class="q-card" id="q-card-27">
+          <div class="q-title">
+            <span class="q-num">ข้อ 28</span>
+            <span class="th-text">ใน Table 4.7 เหตุใดต้นทุนผันแปรต่อหน่วยในช่วงผลิต 26–50 หน่วย (3 บาท/หน่วย) จึงต่ำกว่าช่วง 0–25 หน่วย (5 บาท/หน่วย)?</span>
+            <div class="en-text">In Table 4.7, why is unit variable cost lower in the 26–50 unit tier (3 Baht) than in the 0–25 unit tier (5 Baht)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(27, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">เพราะต้นทุนคงที่หายไปในช่วงนี้</span>
+                <div class="en-text">Because fixed costs vanish in this tier</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพราะวัตถุดิบหมดอายุจึงได้ส่วนลด</span>
+                <div class="en-text">Because expired raw materials are discounted</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพราะไม่ต้องจ่ายค่าแรงพนักงานในช่วง 26–50 หน่วย</span>
+                <div class="en-text">Because workers are unpaid in the 26-50 tier</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(27, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">เพราะประสิทธิภาพการผลิตและการใช้ทรัพยากรดีขึ้นเมื่อปริมาณผลิตเพิ่มขึ้นในระดับที่เหมาะสม</span>
+                <div class="en-text">Because production efficiency and resource utilization improve at higher moderate volumes</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-27"></div>
+        </div>
+<div class="q-card" id="q-card-28">
+          <div class="q-title">
+            <span class="q-num">ข้อ 29</span>
+            <span class="th-text">ใน Table 4.7 เมื่อปริมาณผลิตเกิน 50 หน่วย เหตุใดต้นทุนจึงพุ่งสูงขึ้นอย่างมาก (FC = 750, VC = 6)?</span>
+            <div class="en-text">In Table 4.7, why do costs jump sharply above 50 units (FC = 750, VC = 6)?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(28, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">เพราะภาษีสรรพสามิตเพิ่มขึ้น 500%</span>
+                <div class="en-text">Because excise tax jumps 500%</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">เพราะราคาขายลดลงเหลือ 0 บาท</span>
+                <div class="en-text">Because selling price drops to zero</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">เพราะลูกค้าขอคืนสินค้าทั้งหมด</span>
+                <div class="en-text">Because customers return all items</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(28, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ต้องซื้ออุปกรณ์การผลิตเพิ่ม (FC เพิ่ม 250 บาท) และเกิดความสูญเสีย/ควบคุมการผลิตได้ยากขึ้น (VC เพิ่มเป็น 6 บาท)</span>
+                <div class="en-text">Requires purchasing extra equipment (+250 Baht FC) and causes higher waste/inefficiency (6 Baht VC)</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-28"></div>
+        </div>
+<div class="q-card" id="q-card-29">
+          <div class="q-title">
+            <span class="q-num">ข้อ 30</span>
+            <span class="th-text">ข้อสรุปสำคัญของบทที่ 4 เกี่ยวกับการตั้งราคาด้วยวิธี Target Return Pricing คือข้อใด?</span>
+            <div class="en-text">What is the key takeaway of Chapter 4 regarding Target Return Pricing?</div>
+          </div>
+          <div class="options-list">
+            <button type="button" class="opt-btn" onclick="selectOption(29, 0)">
+              <span class="opt-letter">A</span>
+              <span>
+                <span class="th-text">ควรตั้งราคาให้ต่ำกว่าต้นทุนผันแปรเสมอเพื่อชนะคู่แข่ง</span>
+                <div class="en-text">Always price below variable cost to beat rivals</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 1)">
+              <span class="opt-letter">B</span>
+              <span>
+                <span class="th-text">สมการอุปสงค์ไม่มีประโยชน์ต่อการตัดสินใจตั้งราคา</span>
+                <div class="en-text">Demand equations are useless for pricing decisions</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 2)">
+              <span class="opt-letter">C</span>
+              <span>
+                <span class="th-text">ราคาที่สูงที่สุดไม่ได้ให้กำไรสูงสุดเสมอไป แต่ละเป้าหมายธุรกิจมีจุดราคาที่เหมาะสมแตกต่างกัน</span>
+                <div class="en-text">The highest price does not always yield the highest profit; each business objective has its own optimal price point</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 3)">
+              <span class="opt-letter">D</span>
+              <span>
+                <span class="th-text">ควรตั้งราคาให้สูงที่สุดเท่าที่จะทำได้ในทุกสถานการณ์</span>
+                <div class="en-text">Always set the highest possible price in every situation</div>
+              </span>
+            </button><button type="button" class="opt-btn" onclick="selectOption(29, 4)">
+              <span class="opt-letter">E</span>
+              <span>
+                <span class="th-text">ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม</span>
+                <div class="en-text">Exclude all data and price randomly</div>
+              </span>
+            </button>
+          </div>
+          <div class="feedback-box" id="fb-29"></div>
+        </div></div>
+    </section>
+    <script>window.QUIZ_DATA = [{"q_th": "ในกระบวนการ Target Return Pricing หากบริษัทพยากรณ์ปริมาณขาย (Demand) ในแต่ละระดับราคาได้แม่นยำ แต่ประมาณการต้นทุนคงที่ (Fixed Cost) ต่ำกว่าความเป็นจริง ผลกระทบที่จะเกิดขึ้นคือข้อใด?", "q_en": "In Target Return Pricing, if demand forecasts are accurate but Fixed Cost is underestimated, what will happen?", "opts": [{"th": "เส้นรายได้รวม (TR) จะเปลี่ยนความชันเป็นบวก", "en": "Total Revenue slope becomes positive"}, {"th": "กำไรจริงที่เกิดขึ้นจะต่ำกว่าตัวเลขที่คำนวณไว้ และจุดคุ้มทุน (Break-Even Point) จะขยับสูงขึ้น", "en": "Actual profit will fall short of projections and the true Break-Even Point will require higher sales volume"}, {"th": "ไม่ต้องคำนวณต้นทุนผันแปรอีกต่อไป", "en": "Variable costs become irrelevant"}, {"th": "กำไรจริงจะพุ่งสูงกว่าที่คาดการณ์ไว้ 2 เท่า", "en": "Actual profit will double above forecast"}, {"th": "ปริมาณอุปสงค์ของลูกค้าจะเพิ่มขึ้นอัตโนมัติ", "en": "Customer demand automatically rises"}], "ans": 1, "short_th": "กำไรจริงจะต่ำกว่าที่พยากรณ์ และต้องขายมากขึ้นจึงจะคุ้มทุน", "short_en": "Actual profit will be lower than projected, requiring more volume to break even.", "why_th": "เพราะ Profit = TR - (FC + VC) เมื่อ FC จริงสูงกว่าที่ประมาณการ เส้น TC จะขยับสูงขึ้น ทำให้จุดตัด A เลื่อนไปทางขวาและกำไรสุทธิลดลง", "why_en": "Since Profit = TR - (FC + VC), higher actual FC shifts TC upward, moving break-even Point A rightward and lowering profit.", "wrong_th": {"0": "Fixed Cost ไม่ได้เปลี่ยนสมการรายได้รวม", "2": "ยังคงต้องรวมต้นทุนผันแปรตามปริมาณขายจริง", "3": "ต้นทุนที่สูงกว่าคาดย่อมทำให้กำไรลดลง", "4": "ต้นทุนภายในไม่เพิ่มอุปสงค์ผู้บริโภค"}, "wrong_en": {"0": "Fixed Cost does not alter the Total Revenue curve.", "2": "Variable costs still scale with actual volume.", "3": "Higher actual costs reduce profit.", "4": "Internal costs do not boost customer demand."}}, {"q_th": "ในกราฟ Figure 4.1 (เส้น TR และ TC) เหตุใดเส้นรายได้รวม (TR) จึงเริ่มต้นที่จุดกำเนิด (0,0) ในขณะที่เส้นต้นทุนรวม (TC) ไม่ได้เริ่มที่ (0,0)?", "q_en": "In Figure 4.1, why does Total Revenue (TR) start at the origin (0,0) while Total Cost (TC) starts above zero?", "opts": [{"th": "เพราะต้นทุนผันแปรเกิดขึ้นก่อนเปิดร้าน ส่วนรายได้เกิดหลังปิดร้าน", "en": "Because variable costs occur before opening and revenue occurs after closing"}, {"th": "เพราะเมื่อยอดขายเป็น 0 รายได้ย่อมเป็น 0 แต่ธุรกิจยังคงมีต้นทุนคงที่ (Fixed Cost) ที่ต้องจ่ายแม้ไม่ได้ผลิต", "en": "Because zero sales yield zero revenue, whereas Fixed Costs are still incurred at zero output"}, {"th": "เพราะเส้น TR เป็นเส้นตรงเสมอ ส่วนเส้น TC เป็นวงกลม", "en": "Because TR is always a straight line and TC is a circle"}, {"th": "เพราะราคาขายเริ่มต้นที่ 0 บาทเสมอ", "en": "Because selling price always starts at 0 Baht"}, {"th": "เพราะกฎหมายบัญชีห้ามเขียนเส้น TC เริ่มจากศูนย์", "en": "Because accounting rules forbid starting TC at zero"}], "ans": 1, "short_th": "ไม่ขายรายได้เป็น 0 แต่ไม่ผลิตก็ยังต้องจ่าย Fixed Cost (เช่น ค่าเช่า เงินเดือนประจำ)", "short_en": "Zero sales means zero revenue, but Fixed Costs still exist at zero production.", "why_th": "TR = P × Q เมื่อ Q = 0 จะได้ TR = 0 ส่วน TC = FC + VC เมื่อ Q = 0 จะเหลือ TC = FC (ต้นทุนคงที่)", "why_en": "TR = P × Q = 0 when Q = 0, whereas TC = FC + VC = FC (Fixed Cost) when Q = 0.", "wrong_th": {"0": "ต้นทุนผันแปรเป็น 0 เมื่อผลิต 0 หน่วย ต้นทุนที่เกิดขึ้นคือ Fixed Cost", "2": "เส้น TR มักโค้งลงเมื่อต้องลดราคาเพื่อเพิ่มยอดขาย", "3": "TR = 0 เพราะปริมาณขาย (Q) เป็น 0", "4": "ไม่เกี่ยวกับกฎหมายบัญชี แต่เป็นหลักเศรษฐศาสตร์การผลิต"}, "wrong_en": {"0": "Variable costs are zero at zero output; the intercept is Fixed Cost.", "2": "TR curves downward as price drops to boost volume.", "3": "TR = 0 because quantity sold (Q) is zero.", "4": "It is an economic principle of fixed costs, not a legal rule."}}, {"q_th": "จุด A, B และ C ในกราฟ Figure 4.1 มีความหมายทางธุรกิจตรงกับข้อใดตามลำดับ?", "q_en": "What do Points A, B, and C in Figure 4.1 represent respectively?", "opts": [{"th": "จุดเริ่มมีต้นทุนคงที่ → จุดรายได้สูงสุด → จุดยอดขายเป็นศูนย์", "en": "Fixed cost start → Max revenue → Zero sales"}, {"th": "จุดคุ้มทุนจุดแรก (Break-even) → จุดกำไรสูงสุด (Max Profit) → จุดคุ้มทุนจุดที่สอง (Break-even)", "en": "First Break-even point → Maximum Profit point → Second Break-even point"}, {"th": "จุดขาดทุนสูงสุด → จุดคุ้มทุน → จุดกำไรสูงสุด", "en": "Maximum loss → Break-even → Maximum profit"}, {"th": "จุดราคาต่ำสุด → จุดราคาเฉลี่ย → จุดราคาสูงสุด", "en": "Minimum price → Average price → Maximum price"}, {"th": "จุดกำไรสูงสุด → จุดคุ้มทุน → จุดปิดกิจการ", "en": "Maximum profit → Break-even → Shutdown point"}], "ans": 1, "short_th": "A = คุ้มทุนจุดแรก, B = กำไรสูงสุด (TR - TC กว้างสุด), C = คุ้มทุนจุดที่สอง (เกิน C จะขาดทุน)", "short_en": "A = First Break-even, B = Max Profit, C = Second Break-even (losses occur beyond C).", "why_th": "จาก Figure 4.1: จุด A คือ TR=TC ครั้งแรก, จุด B คือระยะห่าง TR > TC มากที่สุด (กำไรสูงสุด), และจุด C คือ TR=TC ครั้งที่สองซึ่งหากขายเกินจุดนี้ต้นทุนแฝงจะพุ่งจนขาดทุน", "why_en": "In Figure 4.1, Point A is first break-even, Point B maximizes TR - TC (profit), and Point C is the upper break-even where rising costs eliminate profit.", "wrong_th": {"0": "ไม่ตรงกับความหมายของจุดตัดใน Figure 4.1", "2": "จุด B คือจุดกำไรสูงสุด และจุด C คือจุดที่ต้นทุนไล่ทันรายได้จนกำไรกลับมาเป็น 0", "3": "แกนนอนคือปริมาณขาย/ผลิต ไม่ใช่จุดราคาทั้งสาม", "4": "จุด A คือจุดคุ้มทุนแรก ก่อนจะถึงจุดกำไรสูงสุด B"}, "wrong_en": {"0": "Does not match the intersections in Figure 4.1.", "2": "Point B is max profit and Point C is the upper break-even point.", "3": "The horizontal axis measures sales/production quantity.", "4": "Point A is the initial break-even point before reaching max profit at B."}}, {"q_th": "หากสมการอุปสงค์ของสินค้าชนิดหนึ่งคือ Q = 500 - 10P จงหาว่าที่ราคาขายเท่าใด ปริมาณอุปสงค์ (Q) จึงจะลดลงเหลือ 0 หน่วย?", "q_en": "Given the linear demand equation Q = 500 - 10P, at what price (P) does quantity demanded (Q) drop to zero?", "opts": [{"th": "100 บาท", "en": "100 Baht"}, {"th": "50 บาท", "en": "50 Baht"}, {"th": "500 บาท", "en": "500 Baht"}, {"th": "10 บาท", "en": "10 Baht"}, {"th": "25 บาท", "en": "25 Baht"}], "ans": 1, "short_th": "500 - 10(50) = 0 หน่วย (ราคา 50 บาท)", "short_en": "500 - 10(50) = 0 units (Price = 50 Baht).", "why_th": "แทนค่า Q = 0 ลงในสมการ: 0 = 500 - 10P → 10P = 500 → P = 50 บาท", "why_en": "Setting Q = 0: 0 = 500 - 10P → 10P = 500 → P = 50 Baht.", "wrong_th": {"0": "ที่ราคา 100 บาท ค่า Q จะติดลบ (-500)", "2": "500 คือปริมาณอุปสงค์เมื่อราคาเป็น 0 บาท (Intercept)", "3": "ที่ราคา 10 บาท จะได้ Q = 500 - 100 = 400 หน่วย", "4": "ที่ราคา 25 บาท จะได้ Q = 500 - 250 = 250 หน่วย"}, "wrong_en": {"0": "At P = 100, Q becomes negative (-500).", "2": "500 is the quantity demanded when P = 0.", "3": "At P = 10, Q = 400 units.", "4": "At P = 25, Q = 250 units."}}, {"q_th": "ในการสำรวจผู้บริโภค 400 คน (Table 4.2–4.4) พบว่าที่ราคา 10 บาท ค่าเฉลี่ยความต้องการซื้อต่อคนคือ 5 หน่วย หากกลุ่มเป้าหมายในตลาดมี 100,000 คน การใช้ Point Estimation จะประมาณ Market Demand ได้เท่าใด?", "q_en": "In a survey of 400 people (Tables 4.2–4.4), average demand at 10 Baht is 5 units/person. For a target market of 100,000 people, what is the estimated Market Demand using Point Estimation?", "opts": [{"th": "800,000 หน่วย", "en": "800,000 units"}, {"th": "2,000 หน่วย", "en": "2,000 units"}, {"th": "200,000 หน่วย", "en": "200,000 units"}, {"th": "500,000 หน่วย", "en": "500,000 units"}, {"th": "100,000 หน่วย", "en": "100,000 units"}], "ans": 3, "short_th": "5 หน่วย/คน × 100,000 คน = 500,000 หน่วย", "short_en": "5 units/person × 100,000 people = 500,000 units.", "why_th": "Point Estimation ใช้ค่าเฉลี่ยตัวอย่าง (5 หน่วย) แทนค่าเฉลี่ยประชากร แล้วคูณขนาดตลาดเป้าหมาย (100,000 คน) ได้ 500,000 หน่วย", "why_en": "Point estimation uses the sample mean (5 units) as the population mean, multiplying by 100,000 target consumers = 500,000 units.", "wrong_th": {"0": "800,000 หน่วย เป็น Market Demand ที่ราคา 5 บาท (8 × 100,000)", "1": "เกิดจากการคูณกลุ่มตัวอย่าง 400 คน แทนที่จะคูณประชากรตลาด 100,000 คน", "2": "200,000 หน่วย เป็น Market Demand ที่ราคา 15 บาท (2 × 100,000)", "4": "ลืมคูณค่าเฉลี่ย 5 หน่วยต่อคน"}, "wrong_en": {"0": "800,000 units is Market Demand at 5 Baht (8 × 100,000).", "1": "Multiplies sample size (400) instead of market size (100,000).", "2": "200,000 units is Market Demand at 15 Baht (2 × 100,000).", "4": "Forgot to multiply by the 5-unit sample mean."}}, {"q_th": "ในการเปรียบเทียบวิธีเก็บข้อมูลสร้างสมการอุปสงค์ทั้ง 3 วิธี วิธีใดประหยัดงบประมาณและได้ผลลัพธ์รวดเร็วที่สุดเพราะใช้ข้อมูลที่บริษัทมีบันทึกอยู่แล้ว?", "q_en": "Among the three demand data collection methods, which is fastest and lowest-cost because it relies on existing company sales records?", "opts": [{"th": "Historical Data (ข้อมูลยอดขายในอดีต)", "en": "Historical Data"}, {"th": "Focus Group ระดับประเทศ", "en": "Nationwide Focus Groups"}, {"th": "Consumer Surveys / Interviews (การสำรวจและสัมภาษณ์)", "en": "Consumer Surveys / Interviews"}, {"th": "Market Testing (การทดสอบตลาดจริง)", "en": "Market Testing"}, {"th": "การทดลองในห้องปฏิบัติการ 6 เดือน", "en": "6-Month Lab Experiment"}], "ans": 0, "short_th": "Historical Data (ใช้ข้อมูลในอดีตที่มีอยู่แล้ว)", "short_en": "Historical Data (uses existing past records).", "why_th": "Historical Data ไม่ต้องเสียค่าใช้จ่ายและเวลาในการเก็บข้อมูลภาคสนามใหม่ แต่มีข้อจำกัดเรื่องความล้าสมัยของสภาพตลาด", "why_en": "Historical Data requires zero new field collection cost/time, though past market conditions may be outdated.", "wrong_th": {"1": "มีค่าใช้จ่ายและใช้เวลาจัดกลุ่มสนทนา", "2": "ต้องออกแบบแบบสอบถามและเก็บข้อมูลจากกลุ่มตัวอย่างใหม่", "3": "Market Testing ใช้เวลาและงบประมาณสูงที่สุด", "4": "ใช้เวลานานและมีค่าใช้จ่ายสูง"}, "wrong_en": {"1": "Incurs recruitment and moderation costs.", "2": "Requires designing and fielding new questionnaires.", "3": "Market Testing is the slowest and most expensive method.", "4": "Slow and costly."}}, {"q_th": "หากไม่มีสินค้าคู่แข่งโดยตรงในการกำหนดช่วงราคาสำหรับเก็บข้อมูลสมการอุปสงค์ (เช่น ต้องการศึกษาการเดินทางด้วยรถไฟ) ผู้เขียนแนะนำให้ใช้สิ่งใดเป็นตัวแทน (Proxy)?", "q_en": "When no direct competitors exist to guide representative survey prices (e.g., studying train travel demand), what does the text suggest using as a proxy?", "opts": [{"th": "อัตราเงินเฟ้อย้อนหลัง 50 ปี", "en": "50-year historical inflation rates"}, {"th": "ต้นทุนคงที่ของโรงงานผลิตรถยนต์", "en": "Fixed costs of an automobile factory"}, {"th": "ตั้งราคาสุ่มตั้งแต่ 1 บาทถึง 1 ล้านบาท", "en": "Randomly pick prices from 1 Baht to 1 million Baht"}, {"th": "เงินเดือนเฉลี่ยของผู้บริหารการรถไฟ", "en": "Average salary of railway executives"}, {"th": "ราคาของสินค้าทดแทน (Substitute Products) เช่น ราคารถโดยสารประจำทางหรือเครื่องบิน", "en": "Prices of substitute products, such as bus or airline fares"}], "ans": 4, "short_th": "ใช้ราคาสินค้าทดแทน (Substitute Products) เช่น รถทัวร์หรือเครื่องบิน", "short_en": "Use substitute product prices, such as bus or air travel fares.", "why_th": "บทที่ 4.2 ระบุว่าหากไม่มีคู่แข่งโดยตรง สามารถใช้ราคาสินค้าทดแทน (Proxy) เช่น ค่ารถบัสหรือค่าเครื่องบินในการศึกษาอุปสงค์การเดินทางด้วยรถไฟ", "why_en": "Section 4.2 states that substitute products (e.g., bus or air fares for train travel) can serve as price proxies.", "wrong_th": {"0": "ไม่ใช้เป็นตัวแทนราคาสินค้าทดแทน", "1": "ไม่เกี่ยวข้องกับราคาที่ผู้บริโภคเปรียบเทียบ", "2": "ควรอิงช่วงราคาที่มีความสมเหตุสมผลในตลาด", "3": "ไม่เกี่ยวข้อง"}, "wrong_en": {"0": "Not used as a substitute price proxy.", "1": "Unrelated to consumer price comparisons.", "2": "Prices should reflect realistic market tiers.", "3": "Irrelevant."}}, {"q_th": "ฟังก์ชันใดใน Microsoft Excel ใช้หาค่าความชัน 'b' และค่าคงที่ 'a' ของสมการอุปสงค์เชิงเส้น Demand = a + b × Price (กำหนด X = ราคา, Y = ปริมาณอุปสงค์)?", "q_en": "Which Microsoft Excel functions find the slope 'b' and intercept 'a' of Demand = a + b × Price (given X = Price, Y = Demand)?", "opts": [{"th": "=MAX(Y) สำหรับค่า b และ =MIN(X) สำหรับค่า a", "en": "=MAX(Y) for b and =MIN(X) for a"}, {"th": "=AVERAGE(X) สำหรับค่า b และ =SUM(Y) สำหรับค่า a", "en": "=AVERAGE(X) for b and =SUM(Y) for a"}, {"th": "=PMT(X, Y) สำหรับค่า b และ =IRR(Y) สำหรับค่า a", "en": "=PMT for b and =IRR for a"}, {"th": "=SLOPE(known_y's, known_x's) สำหรับค่า b และ =INTERCEPT(known_y's, known_x's) สำหรับค่า a", "en": "=SLOPE(known_y's, known_x's) for b, and =INTERCEPT(known_y's, known_x's) for a"}, {"th": "=COUNTIF(X, Y) สำหรับค่า b และ =VLOOKUP(X, Y) สำหรับค่า a", "en": "=COUNTIF for b and =VLOOKUP for a"}], "ans": 3, "short_th": "ใช้ =SLOPE สำหรับความชัน b และ =INTERCEPT สำหรับค่าคงที่ a", "short_en": "Use =SLOPE for slope b and =INTERCEPT for constant a.", "why_th": "ใน Excel (หน้า 10 บทที่ 4) ใช้ =INTERCEPT(Y, X) หาค่า a และ =SLOPE(Y, X) หาค่า b ของสมการ Demand = a + b*Price", "why_en": "In Excel (Ch.4 p.10), =INTERCEPT(Y, X) returns a and =SLOPE(Y, X) returns b for Demand = a + b*Price.", "wrong_th": {"0": "MAX และ MIN หาค่าสูงสุด/ต่ำสุดเท่านั้น", "1": "AVERAGE และ SUM ไม่ใช่ฟังก์ชันหาสมการถดถอยเชิงเส้น", "2": "PMT และ IRR เป็นฟังก์ชันการเงิน ไม่ใช่สมการอุปสงค์", "4": "COUNTIF ใช้ในบทที่ 8 (Van Westendorp) ไม่ใช่สมการอุปสงค์"}, "wrong_en": {"0": "MAX and MIN only find extremes.", "1": "AVERAGE and SUM do not compute linear regression parameters.", "2": "PMT and IRR are financial functions.", "4": "COUNTIF is used in Ch.8 frequency counting."}}, {"q_th": "จากตัวอย่าง Table 4.6 (Demand = 107.473 - 2.7636 × Price, Fixed Cost = 500 บาท, Variable Cost = 5 บาท/หน่วย) หากธุรกิจต้องการ 'กำไรสูงสุด' (Maximize Profit) ควรตั้งราคาที่เท่าใด?", "q_en": "In Table 4.6 (Demand = 107.473 - 2.7636 × Price, FC = 500 Baht, VC = 5 Baht/unit), which price maximizes profit?", "opts": [{"th": "19 บาท (ได้กำไรสูงสุด 1,044.33 บาท)", "en": "19 Baht (yields maximum profit of 1,044.33 Baht)"}, {"th": "12 บาท (ได้กำไรสูงสุด 20.17 บาท)", "en": "12 Baht (yields maximum profit of 20.17 Baht)"}, {"th": "22 บาท (ได้กำไรสูงสุด 293.45 บาท)", "en": "22 Baht (yields maximum profit of 293.45 Baht)"}, {"th": "10 บาท (ได้กำไรสูงสุด 798.37 บาท)", "en": "10 Baht (yields maximum profit of 798.37 Baht)"}, {"th": "35 บาท (ได้กำไรสูงสุด 376.15 บาท)", "en": "35 Baht (yields maximum profit of 376.15 Baht)"}], "ans": 2, "short_th": "ราคา 22 บาท ให้กำไรสูงสุด 293.45 บาท (ส่วน 19 บาท ให้รายได้สูงสุด)", "short_en": "22 Baht maximizes profit at 293.45 Baht (while 19 Baht maximizes revenue).", "why_th": "จาก Table 4.6 กำไรเพิ่มขึ้นเรื่อย ๆ ตั้งแต่ราคา 12 บาท จนถึงจุดสูงสุดที่ราคา 22 บาท (กำไร 293.4546 บาท) แล้วค่อย ๆ ลดลงจนขาดทุนที่ราคา 33 บาท", "why_en": "In Table 4.6, profit peaks at 22 Baht (293.4546 Baht), whereas revenue peaks at 19 Baht (1,044.3274 Baht).", "wrong_th": {"0": "19 บาท เป็นจุดที่ให้ 'รายได้สูงสุด' (Max Revenue = 1,044.33 บาท) แต่กำไรอยู่ที่ 269.50 บาท", "1": "12 บาท เป็นจุดเริ่มต้นที่มีกำไร (คล้ายจุด A) แต่ยังไม่สูงสุด", "3": "ที่ราคา 10 บาท ธุรกิจขาดทุน -100.82 บาท (รายได้ 798.37 - ต้นทุน 899.19)", "4": "ที่ราคา 35 บาท ยอดขายต่ำมากจนขาดทุน -177.59 บาท"}, "wrong_en": {"0": "19 Baht maximizes Revenue (1,044.33 Baht), whereas profit is 269.50 Baht.", "1": "12 Baht is the entry profitable point, not maximum profit.", "3": "At 10 Baht, the firm incurs a loss of -100.82 Baht.", "4": "At 35 Baht, low volume causes a -177.59 Baht loss."}}, {"q_th": "ใน Table 4.7 เมื่อปรับต้นทุนให้สะท้อนความจริง (ผลิตเกิน 50 หน่วย ต้องซื้อเครื่องจักรเพิ่มทำให้ FC เพิ่มจาก 500 เป็น 750 บาท และ VC เพิ่มเป็น 6 บาท/หน่วย) เหตุใดราคาทำกำไรสูงสุดจึงเปลี่ยนจาก 22 บาท มาเป็น 21 บาท?", "q_en": "In Table 4.7, when producing >50 units raises FC from 500 to 750 Baht and VC to 6 Baht/unit, why does the profit-maximizing price shift from 22 Baht to 21 Baht?", "opts": [{"th": "เพราะที่ราคา 22 บาท ธุรกิจกลับมามียอดขายเกิน 50 หน่วย", "en": "Because at 22 Baht, sales exceed 50 units"}, {"th": "เพราะที่ราคา 21 บาท อุปสงค์เท่ากับ 49.44 หน่วย (ไม่เกิน 50 หน่วย) จึงไม่ต้องซื้อเครื่องจักรเพิ่มและได้ VC ต่ำเพียง 3 บาท/หน่วย", "en": "Because at 21 Baht, demand is 49.44 units (≤50 units), avoiding extra equipment FC and keeping VC at 3 Baht/unit"}, {"th": "เพราะราคา 20 บาท ให้กำไรสูงสุด 500 บาท", "en": "Because 20 Baht yields 500 Baht profit"}, {"th": "เพราะสมการอุปสงค์เปลี่ยนค่าความชันเป็นบวก", "en": "Because the demand equation slope turned positive"}, {"th": "เพราะที่ราคา 21 บาท อุปสงค์พุ่งสูงถึง 80 หน่วยทำให้ต้นทุนคงที่ลดลงเหลือศูนย์", "en": "Because at 21 Baht, demand jumps to 80 units and reduces fixed cost to zero"}], "ans": 1, "short_th": "21 บาท มียอดขาย 49.44 หน่วย (อยู่เพดานสูงสุดของช่วง 26–50 หน่วยที่ต้นทุนต่ำสุด) ทำกำไร 389.87 บาท", "short_en": "21 Baht yields 49.44 units—just under the 50-unit capacity jump—maximizing profit at 389.87 Baht.", "why_th": "ที่ราคา 21 บาท ยอดขายอยู่ที่ 49.4374 หน่วย (ไม่เกินเพดาน 50 หน่วย) จึงใช้ FC 500 บาท และ VC 3 บาท/หน่วย ทำกำไรได้สูงสุด 389.8732 บาท แต่ถ้าลดราคาเหลือ 20 บาท ยอดขายจะทะลุ 50 หน่วยเป็น 52.201 หน่วย จนต้นทุนกระโดดและขาดทุนทันที", "why_en": "At 21 Baht, demand (49.44 units) stays just below the 50-unit threshold, avoiding the 250 Baht FC jump and higher VC, yielding 389.87 Baht profit.", "wrong_th": {"0": "ที่ราคา 22 บาท อุปสงค์คือ 46.67 หน่วย (กำไร 386.80 บาท ซึ่งน้อยกว่ากำไร 389.87 บาท ที่ราคา 21 บาท)", "2": "ที่ราคา 20 บาท อุปสงค์คือ 52.20 หน่วย (เกิน 50 หน่วย) ทำให้ต้นทุนพุ่งจนขาดทุน -19.19 บาท", "3": "สมการอุปสงค์ยังคงเดิม เปลี่ยนเฉพาะโครงสร้างต้นทุน", "4": "ที่ราคา 21 บาท อุปสงค์คือ 49.4374 หน่วย ไม่ใช่ 80 หน่วย"}, "wrong_en": {"0": "At 22 Baht, demand is 46.67 units (386.80 Baht profit < 389.87 Baht at 21 Baht).", "2": "At 20 Baht, demand is 52.20 units (>50), causing a -19.19 Baht loss.", "3": "The demand equation remained unchanged; only cost tiers changed.", "4": "Demand at 21 Baht is 49.4374 units, not 80."}}, {"q_th": "หากสมการอุปสงค์คือ Demand = 200 - 4 × Price เมื่อตั้งราคาขาย 25 บาท ปริมาณอุปสงค์ (Demand) คือเท่าใด?", "q_en": "If Demand = 200 - 4 × Price, what is Demand at Price = 25 Baht?", "opts": [{"th": "125 หน่วย", "en": "125 units"}, {"th": "75 หน่วย", "en": "75 units"}, {"th": "200 หน่วย", "en": "200 units"}, {"th": "175 หน่วย", "en": "175 units"}, {"th": "100 หน่วย", "en": "100 units"}], "ans": 4, "short_th": "200 - (4 × 25) = 100 หน่วย", "short_en": "200 - 100 = 100 units.", "why_th": "200 - (4 × 25) = 100 หน่วย", "why_en": "200 - 100 = 100 units.", "wrong_th": {"0": "ตัวเลือก 125 หน่วย ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "1": "ตัวเลือก 75 หน่วย ไม่ถูกต้องตามสมการ Target Return Pricing", "2": "ตัวเลือก 200 หน่วย ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก 175 หน่วย คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "125 units does not match Chapter 4 calculations or concepts.", "1": "75 units is inconsistent with Target Return Pricing.", "2": "200 units is incorrect.", "3": "175 units deviates from the given values."}}, {"q_th": "จากสมการ Demand = 200 - 4 × Price ที่ราคา 25 บาท รายได้รวม (Total Revenue) เท่ากับเท่าใด?", "q_en": "From Demand = 200 - 4 × Price at Price = 25 Baht, what is Total Revenue?", "opts": [{"th": "3,000 บาท", "en": "3,000 Baht"}, {"th": "1,000 บาท", "en": "1,000 Baht"}, {"th": "2,000 บาท", "en": "2,000 Baht"}, {"th": "5,000 บาท", "en": "5,000 Baht"}, {"th": "2,500 บาท", "en": "2,500 Baht"}], "ans": 4, "short_th": "Price 25 × Demand 100 = 2,500 บาท", "short_en": "25 × 100 = 2,500 Baht.", "why_th": "Price 25 × Demand 100 = 2,500 บาท", "why_en": "25 × 100 = 2,500 Baht.", "wrong_th": {"0": "ตัวเลือก 3,000 บาท ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 1,000 บาท ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "2": "ตัวเลือก 2,000 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก 5,000 บาท คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "3,000 Baht is incorrect.", "1": "1,000 Baht does not match Chapter 4 calculations or concepts.", "2": "2,000 Baht is inconsistent with Target Return Pricing.", "3": "5,000 Baht deviates from the given values."}}, {"q_th": "หาก Fixed Cost = 1,000 บาท, Variable Cost = 10 บาท/หน่วย และ Demand = 100 หน่วย ต้นทุนรวม (Total Cost) คือเท่าใด?", "q_en": "If FC = 1,000 Baht, VC = 10 Baht/unit, and Demand = 100 units, what is Total Cost?", "opts": [{"th": "3,000 บาท", "en": "3,000 Baht"}, {"th": "2,000 บาท", "en": "2,000 Baht"}, {"th": "1,010 บาท", "en": "1,010 Baht"}, {"th": "1,000 บาท", "en": "1,000 Baht"}, {"th": "1,500 บาท", "en": "1,500 Baht"}], "ans": 1, "short_th": "1,000 + (100 × 10) = 2,000 บาท", "short_en": "1,000 + 1,000 = 2,000 Baht.", "why_th": "1,000 + (100 × 10) = 2,000 บาท", "why_en": "1,000 + 1,000 = 2,000 Baht.", "wrong_th": {"0": "ตัวเลือก 3,000 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "2": "ตัวเลือก 1,010 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก 1,000 บาท ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "4": "ตัวเลือก 1,500 บาท ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "3,000 Baht is inconsistent with Target Return Pricing.", "2": "1,010 Baht deviates from the given values.", "3": "1,000 Baht does not match Chapter 4 calculations or concepts.", "4": "1,500 Baht is incorrect."}}, {"q_th": "จากสองข้อก่อนหน้า (TR = 2,500 บาท, TC = 2,000 บาท) กำไรสุทธิ ณ ระดับราคานี้คือเท่าใด?", "q_en": "From the previous two items (TR = 2,500 Baht, TC = 2,000 Baht), what is Profit?", "opts": [{"th": "0 บาท (คุ้มทุน)", "en": "0 Baht (break-even)"}, {"th": "500 บาท", "en": "500 Baht"}, {"th": "-500 บาท", "en": "-500 Baht"}, {"th": "2,500 บาท", "en": "2,500 Baht"}, {"th": "4,500 บาท", "en": "4,500 Baht"}], "ans": 1, "short_th": "TR 2,500 - TC 2,000 = 500 บาท", "short_en": "2,500 - 2,000 = 500 Baht.", "why_th": "TR 2,500 - TC 2,000 = 500 บาท", "why_en": "2,500 - 2,000 = 500 Baht.", "wrong_th": {"0": "ตัวเลือก 0 บาท (คุ้มทุน) ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก -500 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก 2,500 บาท ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "4": "ตัวเลือก 4,500 บาท ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "0 Baht (break-even) is incorrect.", "2": "-500 Baht deviates from the given values.", "3": "2,500 Baht does not match Chapter 4 calculations or concepts.", "4": "4,500 Baht is inconsistent with Target Return Pricing."}}, {"q_th": "อุปสงค์ที่เปลี่ยนแปลงตามระดับรายได้ของผู้บริโภคเรียกว่าอะไร?", "q_en": "Demand that changes as consumers' income levels change is called what?", "opts": [{"th": "Individual Demand", "en": "Individual Demand"}, {"th": "Cross Demand", "en": "Cross Demand"}, {"th": "Income Demand", "en": "Income Demand"}, {"th": "Price Demand", "en": "Price Demand"}, {"th": "Derived Demand", "en": "Derived Demand"}], "ans": 2, "short_th": "Income Demand คืออุปสงค์ที่แปรผันตามรายได้ผู้บริโภค", "short_en": "Income Demand varies with consumer income.", "why_th": "Income Demand คืออุปสงค์ที่แปรผันตามรายได้ผู้บริโภค", "why_en": "Income Demand varies with consumer income.", "wrong_th": {"0": "ตัวเลือก Individual Demand ไม่ถูกต้องตามสมการ Target Return Pricing", "1": "ตัวเลือก Cross Demand คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก Price Demand ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "4": "ตัวเลือก Derived Demand ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Individual Demand is inconsistent with Target Return Pricing.", "1": "Cross Demand deviates from the given values.", "3": "Price Demand does not match Chapter 4 calculations or concepts.", "4": "Derived Demand is incorrect."}}, {"q_th": "อุปสงค์ของกาแฟที่เปลี่ยนไปเมื่อราคาชา (สินค้าทดแทน) ปรับตัวสูงขึ้น จัดเป็นอุปสงค์ประเภทใด?", "q_en": "Coffee demand changing when tea (a substitute) becomes more expensive is what type of demand?", "opts": [{"th": "Fixed Demand", "en": "Fixed Demand"}, {"th": "Sunk Demand", "en": "Sunk Demand"}, {"th": "Income Demand", "en": "Income Demand"}, {"th": "Zero Demand", "en": "Zero Demand"}, {"th": "Cross Demand (อุปสงค์ไขว้)", "en": "Cross Demand"}], "ans": 4, "short_th": "Cross Demand ตอบสนองต่อราคาสินค้าอื่นที่เกี่ยวข้อง (ทดแทน/ประกอบกัน)", "short_en": "Cross Demand responds to prices of related goods.", "why_th": "Cross Demand ตอบสนองต่อราคาสินค้าอื่นที่เกี่ยวข้อง (ทดแทน/ประกอบกัน)", "why_en": "Cross Demand responds to prices of related goods.", "wrong_th": {"0": "ตัวเลือก Fixed Demand คลาดเคลื่อนจากข้อมูลโจทย์", "1": "ตัวเลือก Sunk Demand ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก Income Demand ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก Zero Demand ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "Fixed Demand deviates from the given values.", "1": "Sunk Demand is incorrect.", "2": "Income Demand does not match Chapter 4 calculations or concepts.", "3": "Zero Demand is inconsistent with Target Return Pricing."}}, {"q_th": "Market Demand (อุปสงค์ตลาด) คำนวณได้อย่างไรจาก Individual Demand (อุปสงค์ส่วนบุคคล)?", "q_en": "How is Market Demand obtained from Individual Demand?", "opts": [{"th": "รวมปริมาณความต้องการซื้อของผู้บริโภคแต่ละคนในตลาดเข้าด้วยกัน ณ ระดับราคานั้น", "en": "Aggregate the quantities demanded by all individual consumers in the market at each price"}, {"th": "คูณอุปสงค์ส่วนบุคคลด้วยต้นทุนคงที่", "en": "Multiply individual demand by fixed cost"}, {"th": "นำอุปสงค์ของคนที่ซื้อมากที่สุดลบด้วยคนที่ซื้อน้อยที่สุด", "en": "Subtract the lowest individual demand from the highest"}, {"th": "เลือกเฉพาะผู้บริโภคที่ซื้อมากกว่า 100 หน่วย", "en": "Include only buyers purchasing >100 units"}, {"th": "หารอุปสงค์ของคนแรกด้วยราคาขาย", "en": "Divide the first person's demand by price"}], "ans": 0, "short_th": "Market Demand คือผลรวมของ Individual Demand ทั้งตลาด", "short_en": "Market Demand sums all individual demands.", "why_th": "Market Demand คือผลรวมของ Individual Demand ทั้งตลาด", "why_en": "Market Demand sums all individual demands.", "wrong_th": {"1": "ตัวเลือก คูณอุปสงค์ส่วนบุคคลด้วยต้นทุนคงที่ ไม่ถูกต้องตามสมการ Target Return Pricing", "2": "ตัวเลือก นำอุปสงค์ของคนที่ซื้อมากที่สุดลบด้วยคนที่ซื้อน้อยที่สุด ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก เลือกเฉพาะผู้บริโภคที่ซื้อมากกว่า 100 หน่วย ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก หารอุปสงค์ของคนแรกด้วยราคาขาย คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"1": "Multiply individual demand by fixed cost is inconsistent with Target Return Pricing.", "2": "Subtract the lowest individual demand from the highest does not match Chapter 4 calculations or concepts.", "3": "Include only buyers purchasing >100 units is incorrect.", "4": "Divide the first person's demand by price deviates from the given values."}}, {"q_th": "ข้อจำกัดหลักของการใช้ 'Historical Data' (ข้อมูลในอดีต) เพื่อสร้างสมการอุปสงค์คืออะไร?", "q_en": "What is the main limitation of using 'Historical Data' to build a demand equation?", "opts": [{"th": "ต้องเสียค่าใช้จ่ายในการสัมภาษณ์ลูกค้าใหม่ทั้งหมด", "en": "Requires high survey interview costs"}, {"th": "ข้อมูลในอดีตอาจไม่สะท้อนสภาพตลาด พฤติกรรมผู้บริโภค และคู่แข่งในปัจจุบันที่เปลี่ยนไปแล้ว", "en": "Past data may not reflect current market conditions, consumer behavior, or competitors"}, {"th": "ผิดหลักสถิติห้ามใช้ข้อมูลจริงของบริษัท", "en": "Violates statistical rules against using company data"}, {"th": "ต้องเปิดร้านทดลองขายในหลายจังหวัดเป็นเวลา 1 ปี", "en": "Requires running physical test stores for a year"}, {"th": "ไม่สามารถคำนวณความชันของเส้นอุปสงค์ได้", "en": "Cannot calculate the slope of the demand curve"}], "ans": 1, "short_th": "รวดเร็วและฟรี แต่อาจล้าสมัย", "short_en": "Fast and free, but potentially outdated.", "why_th": "รวดเร็วและฟรี แต่อาจล้าสมัย", "why_en": "Fast and free, but potentially outdated.", "wrong_th": {"0": "ตัวเลือก ต้องเสียค่าใช้จ่ายในการสัมภาษณ์ลูกค้าใหม่ทั้งหมด ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "2": "ตัวเลือก ผิดหลักสถิติห้ามใช้ข้อมูลจริงของบริษัท ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก ต้องเปิดร้านทดลองขายในหลายจังหวัดเป็นเวลา 1 ปี คลาดเคลื่อนจากข้อมูลโจทย์", "4": "ตัวเลือก ไม่สามารถคำนวณความชันของเส้นอุปสงค์ได้ ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "Requires high survey interview costs does not match Chapter 4 calculations or concepts.", "2": "Violates statistical rules against using company data is incorrect.", "3": "Requires running physical test stores for a year deviates from the given values.", "4": "Cannot calculate the slope of the demand curve is inconsistent with Target Return Pricing."}}, {"q_th": "ข้อจำกัดหลักของการใช้ 'Consumer Surveys / Interviews' เพื่อสร้างสมการอุปสงค์คืออะไร?", "q_en": "What is the main limitation of 'Consumer Surveys / Interviews' for deriving a demand equation?", "opts": [{"th": "ไม่สามารถคำนวณค่าเฉลี่ยตัวอย่างได้", "en": "Cannot compute sample averages"}, {"th": "ใช้ได้เฉพาะธุรกิจขายส่งเท่านั้น", "en": "Works only for wholesale businesses"}, {"th": "ผู้ตอบอาจตอบตามความรู้สึกในขณะนั้นมากกว่าพฤติกรรมซื้อจริง ทำให้ข้อมูลคลาดเคลื่อน", "en": "Respondents may answer based on feelings rather than actual buying behavior"}, {"th": "ต้องใช้เครื่องจักรขนาดใหญ่ในการเก็บข้อมูล", "en": "Requires heavy machinery for data collection"}, {"th": "ห้ามถามราคามากกว่า 1 ระดับ", "en": "Cannot ask more than one price level"}], "ans": 2, "short_th": "คำตอบเชิงความรู้สึกอาจต่างจากพฤติกรรมซื้อจริง", "short_en": "Stated intentions may diverge from actual purchases.", "why_th": "คำตอบเชิงความรู้สึกอาจต่างจากพฤติกรรมซื้อจริง", "why_en": "Stated intentions may diverge from actual purchases.", "wrong_th": {"0": "ตัวเลือก ไม่สามารถคำนวณค่าเฉลี่ยตัวอย่างได้ คลาดเคลื่อนจากข้อมูลโจทย์", "1": "ตัวเลือก ใช้ได้เฉพาะธุรกิจขายส่งเท่านั้น ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก ต้องใช้เครื่องจักรขนาดใหญ่ในการเก็บข้อมูล ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "4": "ตัวเลือก ห้ามถามราคามากกว่า 1 ระดับ ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Cannot compute sample averages deviates from the given values.", "1": "Works only for wholesale businesses is inconsistent with Target Return Pricing.", "3": "Requires heavy machinery for data collection does not match Chapter 4 calculations or concepts.", "4": "Cannot ask more than one price level is incorrect."}}, {"q_th": "ในสมการ Demand = 107.473 - 2.7636 × Price ตัวเลข 107.473 หมายถึงอะไร?", "q_en": "In Demand = 107.473 - 2.7636 × Price, what does 107.473 represent?", "opts": [{"th": "ความชันของเส้นอุปสงค์ (b)", "en": "Slope of the demand curve (b)"}, {"th": "จำนวนคู่แข่งในตลาด", "en": "Number of competitors"}, {"th": "ต้นทุนคงที่ต่อเดือน", "en": "Monthly fixed cost"}, {"th": "ราคาขายที่ทำกำไรสูงสุด", "en": "Profit-maximizing price"}, {"th": "ค่าคงที่ (a) หรือปริมาณอุปสงค์สูงสุดเมื่อราคาเท่ากับ 0 บาท", "en": "Constant (a), indicating theoretical maximum demand when price is zero"}], "ans": 4, "short_th": "a คือจุดตัดแกนปริมาณซื้อเมื่อ Price = 0", "short_en": "a is the intercept when Price = 0.", "why_th": "a คือจุดตัดแกนปริมาณซื้อเมื่อ Price = 0", "why_en": "a is the intercept when Price = 0.", "wrong_th": {"0": "ตัวเลือก ความชันของเส้นอุปสงค์ (b) ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "1": "ตัวเลือก จำนวนคู่แข่งในตลาด ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก ต้นทุนคงที่ต่อเดือน คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก ราคาขายที่ทำกำไรสูงสุด ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "Slope of the demand curve (b) does not match Chapter 4 calculations or concepts.", "1": "Number of competitors is incorrect.", "2": "Monthly fixed cost deviates from the given values.", "3": "Profit-maximizing price is inconsistent with Target Return Pricing."}}, {"q_th": "ในสมการ Demand = 107.473 - 2.7636 × Price ตัวเลข -2.7636 หมายถึงอะไร?", "q_en": "In Demand = 107.473 - 2.7636 × Price, what does -2.7636 represent?", "opts": [{"th": "ต้นทุนผันแปรต่อหน่วย", "en": "Variable cost per unit"}, {"th": "จุดคุ้มทุนของกิจการ", "en": "Break-even point"}, {"th": "เมื่อราคาเพิ่มขึ้น 1 บาท ปริมาณอุปสงค์จะเพิ่มขึ้น 2.7636 หน่วย", "en": "For every 1 Baht increase, demand rises by 2.7636 units"}, {"th": "กำไรสุทธิต่อหน่วย", "en": "Net profit per unit"}, {"th": "เมื่อราคาเพิ่มขึ้น 1 บาท ปริมาณอุปสงค์จะลดลง 2.7636 หน่วย", "en": "For every 1 Baht increase in price, quantity demanded decreases by 2.7636 units"}], "ans": 4, "short_th": "ความชัน b = -2.7636 แสดงความสัมพันธ์ผกผันระหว่างราคากับปริมาณซื้อ", "short_en": "Slope b = -2.7636 shows demand drops by 2.7636 units per 1 Baht price hike.", "why_th": "ความชัน b = -2.7636 แสดงความสัมพันธ์ผกผันระหว่างราคากับปริมาณซื้อ", "why_en": "Slope b = -2.7636 shows demand drops by 2.7636 units per 1 Baht price hike.", "wrong_th": {"0": "ตัวเลือก ต้นทุนผันแปรต่อหน่วย ไม่ถูกต้องตามสมการ Target Return Pricing", "1": "ตัวเลือก จุดคุ้มทุนของกิจการ ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก เมื่อราคาเพิ่มขึ้น 1 บาท ปริมาณอุปสงค์จะเพิ่มขึ้น 2.7636 หน่วย ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก กำไรสุทธิต่อหน่วย คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "Variable cost per unit is inconsistent with Target Return Pricing.", "1": "Break-even point is incorrect.", "2": "For every 1 Baht increase, demand rises by 2.7636 units does not match Chapter 4 calculations or concepts.", "3": "Net profit per unit deviates from the given values."}}, {"q_th": "เหตุใดในการสำรวจอุปสงค์ตัวอย่าง (Table 4.4) จึงต้องแปลงค่าเฉลี่ยต่อคนให้เป็น 'Market Demand' ก่อนนำไปคำนวณใน Target Return Pricing?", "q_en": "Why must sample average demand (Table 4.4) be scaled up to 'Market Demand' before Target Return calculations?", "opts": [{"th": "เพราะสมการเชิงเส้นใช้ได้เฉพาะตัวเลขหลักแสนขึ้นไป", "en": "Because linear equations only accept numbers over 100,000"}, {"th": "เพื่อหลีกเลี่ยงการคำนวณต้นทุนผันแปร", "en": "To avoid calculating variable costs"}, {"th": "เพราะโปรแกรม Excel ไม่สามารถคำนวณทศนิยมได้", "en": "Because Excel cannot process decimals"}, {"th": "เพื่อทำให้ราคาขายสูงขึ้น 100 เท่า", "en": "To inflate the selling price 100-fold"}, {"th": "เพราะต้นทุนคงที่และต้นทุนการดำเนินงานที่จะนำมาหักลบเป็นต้นทุนสำหรับทั้งตลาด ไม่ใช่เฉพาะกลุ่มตัวอย่าง 400 คน", "en": "Because fixed and operating costs apply to the entire target market, not just the 400 survey respondents"}], "ans": 4, "short_th": "ต้นทุนรวมของบริษัทเกิดขึ้นเพื่อรองรับตลาดทั้งหมด", "short_en": "Company fixed/operating costs serve the whole market.", "why_th": "ต้นทุนรวมของบริษัทเกิดขึ้นเพื่อรองรับตลาดทั้งหมด", "why_en": "Company fixed/operating costs serve the whole market.", "wrong_th": {"0": "ตัวเลือก เพราะสมการเชิงเส้นใช้ได้เฉพาะตัวเลขหลักแสนขึ้นไป ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "1": "ตัวเลือก เพื่อหลีกเลี่ยงการคำนวณต้นทุนผันแปร ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก เพราะโปรแกรม Excel ไม่สามารถคำนวณทศนิยมได้ ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก เพื่อทำให้ราคาขายสูงขึ้น 100 เท่า คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "Because linear equations only accept numbers over 100,000 does not match Chapter 4 calculations or concepts.", "1": "To avoid calculating variable costs is incorrect.", "2": "Because Excel cannot process decimals is inconsistent with Target Return Pricing.", "3": "To inflate the selling price 100-fold deviates from the given values."}}, {"q_th": "จาก Table 4.6 หากธุรกิจมีเป้าหมาย 'รายได้สูงสุด' (Maximize Revenue) ควรตั้งราคาขายที่เท่าใด?", "q_en": "In Table 4.6, if the business aims to 'Maximize Revenue', which price should it set?", "opts": [{"th": "12 บาท (รายได้ 891.72 บาท)", "en": "12 Baht (revenue 891.72 Baht)"}, {"th": "19 บาท (รายได้สูงสุด 1,044.33 บาท)", "en": "19 Baht (max revenue 1,044.33 Baht)"}, {"th": "22 บาท (รายได้ 1,026.82 บาท)", "en": "22 Baht (revenue 1,026.82 Baht)"}, {"th": "35 บาท (รายได้ 376.15 บาท)", "en": "35 Baht (revenue 376.15 Baht)"}, {"th": "10 บาท (รายได้ 798.37 บาท)", "en": "10 Baht (revenue 798.37 Baht)"}], "ans": 1, "short_th": "19 บาท ให้รายได้สูงสุด 1,044.3274 บาท", "short_en": "19 Baht yields maximum revenue of 1,044.3274 Baht.", "why_th": "19 บาท ให้รายได้สูงสุด 1,044.3274 บาท", "why_en": "19 Baht yields maximum revenue of 1,044.3274 Baht.", "wrong_th": {"0": "ตัวเลือก 12 บาท (รายได้ 891.72 บาท) ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก 22 บาท (รายได้ 1,026.82 บาท) ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก 35 บาท (รายได้ 376.15 บาท) ไม่ถูกต้องตามสมการ Target Return Pricing", "4": "ตัวเลือก 10 บาท (รายได้ 798.37 บาท) คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "12 Baht (revenue 891.72 Baht) is incorrect.", "2": "22 Baht (revenue 1,026.82 Baht) does not match Chapter 4 calculations or concepts.", "3": "35 Baht (revenue 376.15 Baht) is inconsistent with Target Return Pricing.", "4": "10 Baht (revenue 798.37 Baht) deviates from the given values."}}, {"q_th": "จาก Table 4.6 หากธุรกิจต้องการ 'ส่วนแบ่งตลาดหรือจำนวนลูกค้ามากที่สุดโดยไม่ขาดทุน' ควรพิจารณาตั้งราคาใกล้เคียงระดับใด?", "q_en": "In Table 4.6, if the goal is maximizing customers/market share without incurring a loss, which price range is appropriate?", "opts": [{"th": "32 บาท", "en": "32 Baht"}, {"th": "28 บาท", "en": "28 Baht"}, {"th": "ประมาณ 12 บาทขึ้นไปเล็กน้อย (เป็นราคาต่ำสุดที่ยังทำกำไรได้)", "en": "Slightly above 12 Baht (the lowest profitable price point)"}, {"th": "10 บาท (ราคาต่ำสุดในตาราง)", "en": "10 Baht (lowest price in table)"}, {"th": "35 บาท (ราคาสูงสุดในตาราง)", "en": "35 Baht (highest price in table)"}], "ans": 2, "short_th": "12 บาทเป็นจุดเริ่มทำกำไร (20.17 บาท) และมีปริมาณซื้อสูงถึง 74.31 หน่วย", "short_en": "12 Baht is the lowest profitable price (20.17 Baht profit) with high demand (74.31 units).", "why_th": "12 บาทเป็นจุดเริ่มทำกำไร (20.17 บาท) และมีปริมาณซื้อสูงถึง 74.31 หน่วย", "why_en": "12 Baht is the lowest profitable price (20.17 Baht profit) with high demand (74.31 units).", "wrong_th": {"0": "ตัวเลือก 32 บาท ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 28 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก 10 บาท (ราคาต่ำสุดในตาราง) คลาดเคลื่อนจากข้อมูลโจทย์", "4": "ตัวเลือก 35 บาท (ราคาสูงสุดในตาราง) ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4"}, "wrong_en": {"0": "32 Baht is incorrect.", "1": "28 Baht is inconsistent with Target Return Pricing.", "3": "10 Baht (lowest price in table) deviates from the given values.", "4": "35 Baht (highest price in table) does not match Chapter 4 calculations or concepts."}}, {"q_th": "ช่วงราคาใดใน Table 4.6 ที่ธุรกิจมีกำไรเป็นบวก (อยู่ระหว่างจุด A และจุด C)?", "q_en": "Which price range in Table 4.6 generates positive profit (between Points A and C)?", "opts": [{"th": "10 บาท ถึง 11 บาท", "en": "10 Baht to 11 Baht"}, {"th": "12 บาท ถึง 32 บาท", "en": "12 Baht to 32 Baht"}, {"th": "33 บาท ถึง 35 บาท", "en": "33 Baht to 35 Baht"}, {"th": "เฉพาะราคา 22 บาทเท่านั้น", "en": "22 Baht only"}, {"th": "10 บาท ถึง 35 บาท", "en": "10 Baht to 35 Baht"}], "ans": 1, "short_th": "12 บาท (กำไร 20.17) ถึง 32 บาท (กำไร 14.02) ส่วน 10-11 และ 33-35 ขาดทุน", "short_en": "12 to 32 Baht is profitable; 10-11 and 33-35 incur losses.", "why_th": "12 บาท (กำไร 20.17) ถึง 32 บาท (กำไร 14.02) ส่วน 10-11 และ 33-35 ขาดทุน", "why_en": "12 to 32 Baht is profitable; 10-11 and 33-35 incur losses.", "wrong_th": {"0": "ตัวเลือก 10 บาท ถึง 11 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "2": "ตัวเลือก 33 บาท ถึง 35 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก เฉพาะราคา 22 บาทเท่านั้น ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก 10 บาท ถึง 35 บาท ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4"}, "wrong_en": {"0": "10 Baht to 11 Baht deviates from the given values.", "2": "33 Baht to 35 Baht is inconsistent with Target Return Pricing.", "3": "22 Baht only is incorrect.", "4": "10 Baht to 35 Baht does not match Chapter 4 calculations or concepts."}}, {"q_th": "เหตุใดในการเก็บข้อมูลเพื่อสร้างสมการอุปสงค์ (เช่น ตลาดน้ำหอมที่มีราคา 500–30,000 บาท) จึงไม่จำเป็นต้องสอบถามครบทุกบาททุกสตางค์?", "q_en": "When collecting data for a demand equation (e.g., perfumes priced 500–30,000 Baht), why is it unnecessary to survey every single price point?", "opts": [{"th": "เพราะกฎหมายห้ามถามเกิน 6 ข้อ", "en": "Because laws prohibit asking more than 6 questions"}, {"th": "เพราะผู้บริโภคจำราคาได้ไม่เกิน 2 ตัวเลข", "en": "Because consumers cannot remember more than two numbers"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะสมการอุปสงค์ใช้ได้เฉพาะตัวเลขลงท้ายด้วยศูนย์", "en": "Because demand equations only work with numbers ending in zero"}, {"th": "เพราะสามารถเลือกช่วงราคาตัวแทน (เช่น 6 ระดับราคา) เพื่อสร้างสมการ แล้วใช้สมการพยากรณ์อุปสงค์ที่ราคาใดก็ได้", "en": "Because selecting representative price points (e.g., 6 tiers) allows deriving an equation to estimate demand at any price"}], "ans": 4, "short_th": "เมื่อได้สมการแล้ว สามารถแทนค่า Price ใด ๆ เพื่อหา Demand ได้ทันที", "short_en": "Once derived, the equation predicts demand at any price.", "why_th": "เมื่อได้สมการแล้ว สามารถแทนค่า Price ใด ๆ เพื่อหา Demand ได้ทันที", "why_en": "Once derived, the equation predicts demand at any price.", "wrong_th": {"0": "ตัวเลือก เพราะกฎหมายห้ามถามเกิน 6 ข้อ ไม่ถูกต้องตามสมการ Target Return Pricing", "1": "ตัวเลือก เพราะผู้บริโภคจำราคาได้ไม่เกิน 2 ตัวเลข ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก เพราะสมการอุปสงค์ใช้ได้เฉพาะตัวเลขลงท้ายด้วยศูนย์ คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "Because laws prohibit asking more than 6 questions is inconsistent with Target Return Pricing.", "1": "Because consumers cannot remember more than two numbers does not match Chapter 4 calculations or concepts.", "2": "Exclude all data and price randomly is incorrect.", "3": "Because demand equations only work with numbers ending in zero deviates from the given values."}}, {"q_th": "สมการต้นทุนแบบพหุนาม (Polynomial Cost Equation) ที่ผู้เขียนกล่าวถึงในบทที่ 4.3 มีรูปแบบอย่างไร?", "q_en": "What is the form of the polynomial cost equation mentioned in Section 4.3?", "opts": [{"th": "Cost = a + b × Price", "en": "Cost = a + b × Price"}, {"th": "Price = Cost / (1 - Markup)", "en": "Price = Cost / (1 - Markup)"}, {"th": "Profit = Revenue - Tax", "en": "Profit = Revenue - Tax"}, {"th": "TR = Price × Quantity", "en": "TR = Price × Quantity"}, {"th": "Cost = ax³ + ax² + ax + a", "en": "Cost = ax³ + ax² + ax + a"}], "ans": 4, "short_th": "สมการพหุนามกำลังสามสะท้อนต้นทุนที่เปลี่ยนตามระดับการผลิตจริง", "short_en": "Cubic polynomial reflects non-linear real-world cost behavior.", "why_th": "สมการพหุนามกำลังสามสะท้อนต้นทุนที่เปลี่ยนตามระดับการผลิตจริง", "why_en": "Cubic polynomial reflects non-linear real-world cost behavior.", "wrong_th": {"0": "ตัวเลือก Cost = a + b × Price ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "1": "ตัวเลือก Price = Cost / (1 - Markup) คลาดเคลื่อนจากข้อมูลโจทย์", "2": "ตัวเลือก Profit = Revenue - Tax ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก TR = Price × Quantity ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "Cost = a + b × Price does not match Chapter 4 calculations or concepts.", "1": "Price = Cost / (1 - Markup) deviates from the given values.", "2": "Profit = Revenue - Tax is incorrect.", "3": "TR = Price × Quantity is inconsistent with Target Return Pricing."}}, {"q_th": "ใน Table 4.7 เหตุใดต้นทุนผันแปรต่อหน่วยในช่วงผลิต 26–50 หน่วย (3 บาท/หน่วย) จึงต่ำกว่าช่วง 0–25 หน่วย (5 บาท/หน่วย)?", "q_en": "In Table 4.7, why is unit variable cost lower in the 26–50 unit tier (3 Baht) than in the 0–25 unit tier (5 Baht)?", "opts": [{"th": "เพราะต้นทุนคงที่หายไปในช่วงนี้", "en": "Because fixed costs vanish in this tier"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะวัตถุดิบหมดอายุจึงได้ส่วนลด", "en": "Because expired raw materials are discounted"}, {"th": "เพราะไม่ต้องจ่ายค่าแรงพนักงานในช่วง 26–50 หน่วย", "en": "Because workers are unpaid in the 26-50 tier"}, {"th": "เพราะประสิทธิภาพการผลิตและการใช้ทรัพยากรดีขึ้นเมื่อปริมาณผลิตเพิ่มขึ้นในระดับที่เหมาะสม", "en": "Because production efficiency and resource utilization improve at higher moderate volumes"}], "ans": 4, "short_th": "เกิดการประหยัดและประสิทธิภาพการผลิตที่ดีขึ้นก่อนถึงขีดจำกัดเครื่องจักร", "short_en": "Improved production efficiency before hitting capacity limits.", "why_th": "เกิดการประหยัดและประสิทธิภาพการผลิตที่ดีขึ้นก่อนถึงขีดจำกัดเครื่องจักร", "why_en": "Improved production efficiency before hitting capacity limits.", "wrong_th": {"0": "ตัวเลือก เพราะต้นทุนคงที่หายไปในช่วงนี้ ไม่ถูกต้องตามสมการ Target Return Pricing", "1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก เพราะวัตถุดิบหมดอายุจึงได้ส่วนลด ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก เพราะไม่ต้องจ่ายค่าแรงพนักงานในช่วง 26–50 หน่วย คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "Because fixed costs vanish in this tier is inconsistent with Target Return Pricing.", "1": "Exclude all data and price randomly is incorrect.", "2": "Because expired raw materials are discounted does not match Chapter 4 calculations or concepts.", "3": "Because workers are unpaid in the 26-50 tier deviates from the given values."}}, {"q_th": "ใน Table 4.7 เมื่อปริมาณผลิตเกิน 50 หน่วย เหตุใดต้นทุนจึงพุ่งสูงขึ้นอย่างมาก (FC = 750, VC = 6)?", "q_en": "In Table 4.7, why do costs jump sharply above 50 units (FC = 750, VC = 6)?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะภาษีสรรพสามิตเพิ่มขึ้น 500%", "en": "Because excise tax jumps 500%"}, {"th": "เพราะราคาขายลดลงเหลือ 0 บาท", "en": "Because selling price drops to zero"}, {"th": "เพราะลูกค้าขอคืนสินค้าทั้งหมด", "en": "Because customers return all items"}, {"th": "ต้องซื้ออุปกรณ์การผลิตเพิ่ม (FC เพิ่ม 250 บาท) และเกิดความสูญเสีย/ควบคุมการผลิตได้ยากขึ้น (VC เพิ่มเป็น 6 บาท)", "en": "Requires purchasing extra equipment (+250 Baht FC) and causes higher waste/inefficiency (6 Baht VC)"}], "ans": 4, "short_th": "กำลังการผลิตเดิมรองรับได้ถึง 50 หน่วย เกินกว่านั้นต้องลงทุนเพิ่มและมีของเสียมากขึ้น", "short_en": "Existing capacity caps at 50 units; exceeding it adds equipment FC and waste VC.", "why_th": "กำลังการผลิตเดิมรองรับได้ถึง 50 หน่วย เกินกว่านั้นต้องลงทุนเพิ่มและมีของเสียมากขึ้น", "why_en": "Existing capacity caps at 50 units; exceeding it adds equipment FC and waste VC.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก เพราะภาษีสรรพสามิตเพิ่มขึ้น 500% คลาดเคลื่อนจากข้อมูลโจทย์", "2": "ตัวเลือก เพราะราคาขายลดลงเหลือ 0 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก เพราะลูกค้าขอคืนสินค้าทั้งหมด ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Because excise tax jumps 500% deviates from the given values.", "2": "Because selling price drops to zero is inconsistent with Target Return Pricing.", "3": "Because customers return all items does not match Chapter 4 calculations or concepts."}}, {"q_th": "ธุรกิจสายการบินหรือโรงแรมที่มีต้นทุนคงที่สูงมาก (High Fixed-Cost Industry) มักเลือกราคาในตาราง Target Return Pricing ตามเป้าหมายข้อใดในระยะสั้น?", "q_en": "Airlines and hotels—which have very high fixed costs—often select a price in Target Return Pricing aimed at which objective?", "opts": [{"th": "ตั้งราคาสูงสุดที่ขายได้เพียง 1 ที่นั่งต่อเที่ยวบิน", "en": "Set the highest price selling only 1 seat per flight"}, {"th": "ไม่คำนวณสมการอุปสงค์และตั้งราคาเท่ากันทุกฤดูกาล", "en": "Ignore demand and keep prices rigid year-round"}, {"th": "ขายต่ำกว่าต้นทุนผันแปรทุกที่นั่งตลอดทั้งปี", "en": "Sell below variable cost year-round"}, {"th": "Maximize Revenue (รายได้สูงสุด) เพื่อสร้างกระแสเงินสดหมุนเวียนมาครอบคลุมต้นทุนคงที่ก้อนใหญ่", "en": "Maximize Revenue to generate strong cash inflows covering heavy fixed overhead"}, {"th": "ตั้งราคาเท่ากับต้นทุนผันแปร 0 บาท", "en": "Price at 0 Baht variable cost"}], "ans": 3, "short_th": "Maximize Revenue (รายได้สูงสุด) เพื่อรองรับภาระต้นทุนคงที่สูง", "short_en": "Maximize Revenue to cover heavy fixed-cost structures.", "why_th": "ตามที่เชื่อมโยงกับบทที่ 2 และ 4 อุตสาหกรรมที่มีต้นทุนคงที่สูงมักเน้นจุดราคาที่ทำรายได้รวมสูงสุด (TR Peak เช่น 19 บาทใน Table 4.6) เพื่อนำเงินสดมาหมุนเวียน", "why_en": "High-fixed-cost industries often prioritize the revenue-maximizing price (TR peak, e.g., 19 Baht in Table 4.6) to maximize cash inflow.", "wrong_th": {"0": "ยอดขายน้อยเกินไปจนไม่คุ้มต้นทุนคงที่มหาศาล", "1": "ธุรกิจที่มีต้นทุนคงที่สูงต้องบริหารรายได้ตามดีมานด์", "2": "ทำให้ขาดทุนเงินสดทุกเที่ยวบิน", "4": "ไม่สมเหตุสมผลทางธุรกิจ"}, "wrong_en": {"0": "Far too little volume to cover massive fixed overhead.", "1": "High-fixed-cost firms actively manage revenue across demand tiers.", "2": "Causes cash losses on every flight.", "4": "Financially unviable."}}];</script>
+    
+  </main>
+
+  
+    <div class="quick-dock">
+      <a class="dock-btn" href="#top">⬆️ บนสุด</a>
+      <a class="dock-btn" href="#vocab-section">📚 คำศัพท์</a>
+      <a class="dock-btn" href="#textbook-exercises">📖 โจทย์ท้ายบท</a>
+      <a class="dock-btn" href="#quiz-section">📝 ข้อสอบติว (30 ข้อ)</a>
+    </div>
+    
+  <script>/* Interactive Bilingual Pricing Study & Quiz Engine */
+(function() {
+  function initApp() {
+    const chapterId = (document.body && document.body.dataset.chapter) || 'hub';
+    const STORAGE_THEME = 'pricing_guide_theme';
+    const STORAGE_LANG = 'pricing_guide_lang';
+    const STORAGE_MODE = 'pricing_guide_exp_mode';
+    const STORAGE_ANS = 'pricing_guide_answers_' + chapterId;
+
+    // Safe Storage Wrapper (works even in strict file:// or private browsing modes)
+    const memStore = {};
+    function getStore(key) {
+      try { return localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
+    }
+    function setStore(key, val) {
+      memStore[key] = val;
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+    function delStore(key) {
+      delete memStore[key];
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
+
+    // Theme Initialization
+    const savedTheme = getStore(STORAGE_THEME) || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeBtn(savedTheme);
+
+    window.toggleTheme = function() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      setStore(STORAGE_THEME, next);
+      updateThemeBtn(next);
+    };
+
+    function updateThemeBtn(theme) {
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+
+    // Language Toggle (Both / TH / EN)
+    window.setLang = function(mode, save = true) {
+      document.body.classList.remove('lang-th', 'lang-en');
+      if (mode === 'th') document.body.classList.add('lang-th');
+      if (mode === 'en') document.body.classList.add('lang-en');
+      if (save) setStore(STORAGE_LANG, mode);
+      document.querySelectorAll('[data-lang-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.langBtn === mode);
+      });
+    };
+    const savedLang = getStore(STORAGE_LANG) || 'both';
+    window.setLang(savedLang, false);
+
+    // Explanation Mode Toggle (Simple Key vs Detailed Breakdown)
+    let expMode = getStore(STORAGE_MODE) || 'detailed';
+    window.setExpMode = function(mode) {
+      expMode = mode;
+      setStore(STORAGE_MODE, mode);
+      document.querySelectorAll('[data-exp-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.expBtn === mode);
+      });
+      if (window.QUIZ_DATA) {
+        const saved = getSavedAnswers();
+        Object.keys(saved).forEach(idx => {
+          renderFeedback(parseInt(idx, 10), saved[idx]);
+        });
+      }
+    };
+
+    function getSavedAnswers() {
+      try {
+        return JSON.parse(getStore(STORAGE_ANS) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAnswer(qIdx, optIdx) {
+      const saved = getSavedAnswers();
+      saved[qIdx] = optIdx;
+      setStore(STORAGE_ANS, JSON.stringify(saved));
+      updateScoreBoard();
+    }
+
+    window.resetQuiz = function() {
+      if (!confirm('ล้างคำตอบทั้งหมดของบทนี้ใช่ไหม? / Reset all answers for this chapter?')) return;
+      delStore(STORAGE_ANS);
+      window.renderQuiz();
+      updateScoreBoard();
+    };
+
+    function updateScoreBoard() {
+      if (!window.QUIZ_DATA) return;
+      const saved = getSavedAnswers();
+      const total = window.QUIZ_DATA.length;
+      let answered = 0;
+      let correct = 0;
+      Object.keys(saved).forEach(k => {
+        const idx = parseInt(k, 10);
+        if (window.QUIZ_DATA[idx]) {
+          answered++;
+          if (saved[k] === window.QUIZ_DATA[idx].ans) correct++;
+        }
+      });
+      const el = document.getElementById('scoreDisplay');
+      if (el) {
+        el.innerHTML = `ทำแล้ว <strong>${answered}/${total}</strong> ข้อ &bull; ถูก <strong>${correct}</strong> ข้อ (${answered ? Math.round((correct/answered)*100) : 0}%)`;
+      }
+      try {
+        const hubProg = JSON.parse(getStore('pricing_hub_progress') || '{}');
+        hubProg[chapterId] = { answered, correct, total };
+        setStore('pricing_hub_progress', JSON.stringify(hubProg));
+      } catch(e) {}
+    }
+
+    window.selectOption = function(qIdx, optIdx) {
+      saveAnswer(qIdx, optIdx);
+      const q = window.QUIZ_DATA[qIdx];
+      const card = document.getElementById('q-card-' + qIdx);
+      if (!card) return;
+      const buttons = card.querySelectorAll('.opt-btn');
+      buttons.forEach((btn, i) => {
+        btn.classList.remove('correct', 'wrong');
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === optIdx && optIdx !== q.ans) btn.classList.add('wrong');
+      });
+      card.classList.remove('answered-correct', 'answered-wrong');
+      card.classList.add(optIdx === q.ans ? 'answered-correct' : 'answered-wrong');
+      renderFeedback(qIdx, optIdx);
+    };
+
+    function renderFeedback(qIdx, selectedIdx) {
+      const q = window.QUIZ_DATA[qIdx];
+      const fb = document.getElementById('fb-' + qIdx);
+      if (!fb || !q) return;
+      const isCorrect = selectedIdx === q.ans;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      let html = `<div class="fb-status ${isCorrect ? 'ok' : 'no'}">
+        ${isCorrect ? '✅ ถูกต้อง! / Correct!' : `❌ ยังไม่ถูก (คุณเลือก ${letters[selectedIdx]}) — คำตอบที่ถูกคือข้อ ${letters[q.ans]}`}
+      </div>`;
+
+      if (expMode === 'simple') {
+        html += `<div>
+          <div class="th-text"><strong>เฉลยสั้น:</strong> ข้อ <strong>${letters[q.ans]}</strong> — ${q.short_th}</div>
+          <div class="en-text"><strong>Quick Answer:</strong> Option <strong>${letters[q.ans]}</strong> — ${q.short_en}</div>
+        </div>`;
+      } else {
+        html += `<div>
+          <div class="th-text"><strong>💡 ทำไมข้อ ${letters[q.ans]} จึงถูก:</strong> ${q.why_th}</div>
+          <div class="en-text"><strong>💡 Why ${letters[q.ans]} is correct:</strong> ${q.why_en}</div>
+        </div>`;
+        html += `<div class="wrong-breakdown">
+          <div class="th-text"><strong>🔍 วิเคราะห์ตัวเลือกที่ผิด (ทำไมข้ออื่นถึงไม่ใช่):</strong></div>
+          <div class="en-text"><strong>🔍 Why the other options are incorrect:</strong></div>
+          <ul>`;
+        q.opts.forEach((opt, i) => {
+          if (i !== q.ans) {
+            const reasonTh = (q.wrong_th && q.wrong_th[i]) || 'ไม่ตรงกับหลักการหรือเงื่อนไขของโจทย์ข้อนี้';
+            const reasonEn = (q.wrong_en && q.wrong_en[i]) || 'Does not match the principle or condition in this question.';
+            html += `<li>
+              <strong>ข้อ ${letters[i]}:</strong>
+              <span class="th-text">${reasonTh}</span>
+              <span class="en-text">${reasonEn}</span>
+            </li>`;
+          }
+        });
+        html += `</ul></div>`;
+      }
+
+      fb.innerHTML = html;
+      fb.classList.add('show');
+    }
+
+    window.renderQuiz = function() {
+      const container = document.getElementById('quizContainer');
+      if (!container || !window.QUIZ_DATA) return;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const saved = getSavedAnswers();
+
+      document.querySelectorAll('[data-exp-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.expBtn === expMode);
+      });
+
+      container.innerHTML = window.QUIZ_DATA.map((q, idx) => {
+        const userAns = saved[idx];
+        const hasAns = userAns !== undefined;
+        const cardClass = hasAns ? (userAns === q.ans ? 'answered-correct' : 'answered-wrong') : '';
+        return `<div class="q-card ${cardClass}" id="q-card-${idx}">
+          <div class="q-title">
+            <span class="q-num">ข้อ ${idx + 1}</span>
+            <span class="th-text">${q.q_th}</span>
+            <div class="en-text">${q.q_en}</div>
+          </div>
+          <div class="options-list">
+            ${q.opts.map((o, oIdx) => {
+              let cls = 'opt-btn';
+              if (hasAns) {
+                if (oIdx === q.ans) cls += ' correct';
+                else if (oIdx === userAns) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" onclick="selectOption(${idx}, ${oIdx})">
+                <span class="opt-letter">${letters[oIdx]}</span>
+                <span>
+                  <span class="th-text">${o.th}</span>
+                  <div class="en-text">${o.en}</div>
+                </span>
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="feedback-box" id="fb-${idx}"></div>
+        </div>`;
+      }).join('');
+
+      Object.keys(saved).forEach(k => {
+        renderFeedback(parseInt(k, 10), saved[k]);
+      });
+      updateScoreBoard();
+    };
+
+    if (window.QUIZ_DATA) {
+      window.renderQuiz();
+    }
+
+    if (chapterId === 'hub') {
+      try {
+        const hubProg = JSON.parse(getStore('pricing_hub_progress') || '{}');
+        Object.keys(hubProg).forEach(ch => {
+          const el = document.getElementById('prog-' + ch);
+          if (el) {
+            const p = hubProg[ch];
+            el.textContent = `ทำแล้ว ${p.answered}/${p.total} ข้อ (ถูก ${p.correct})`;
+          }
+        });
+      } catch(e) {}
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
 </body>
 </html>
