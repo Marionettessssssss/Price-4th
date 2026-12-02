@@ -447,3 +447,86 @@ ul.clean-list li { margin-bottom: 6px; }
   .hero h1 { font-size: 1.4rem; }
   .card { padding: 18px; }
 }
+
+
+/* Visual Diagram Containers */
+.diagram-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+  text-align: center;
+}
+.diagram-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.diagram-caption {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+.diagram-box svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+
+/* Original Textbook Exercises Section */
+.ex-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.ex-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--text);
+}
+.ex-badge {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 7px;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.ex-details {
+  margin-top: 10px;
+}
+.ex-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+  user-select: none;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: inline-block;
+}
+.ex-details summary:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.ex-answer-body {
+  margin-top: 10px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-left: 4px solid var(--success);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.94rem;
+}
