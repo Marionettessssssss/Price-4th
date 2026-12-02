@@ -530,3 +530,199 @@ ul.clean-list li { margin-bottom: 6px; }
   border-radius: 0 10px 10px 0;
   font-size: 0.94rem;
 }
+
+
+/* === GoodNotes Annotation Layer (Added on top of v4) === */
+body {
+  position: relative;
+}
+#gn-fab-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10001;
+  background: #1e293b;
+  color: #fff;
+  border: 2px solid #3b82f6;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s, background 0.15s;
+}
+#gn-fab-toggle:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+#gn-toolbar {
+  position: fixed;
+  bottom: 72px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  max-width: calc(100vw - 40px);
+}
+#gn-toolbar.gn-hidden {
+  display: none;
+}
+.gn-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+.gn-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.gn-btn.active {
+  background: #3b82f6;
+  border-color: #93c5fd;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+}
+.gn-btn.danger:hover {
+  background: #dc2626;
+  border-color: #fca5a5;
+}
+.gn-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 0 2px;
+}
+.gn-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 0;
+}
+.gn-swatch.active {
+  transform: scale(1.18);
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+#gn-size {
+  width: 64px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+#gn-status {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+#gn-draw-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9990;
+  pointer-events: none;
+  touch-action: none;
+}
+#gn-draw-canvas.gn-active {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+#gn-sticker-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9992;
+  pointer-events: none;
+  overflow: hidden;
+}
+.gn-sticker {
+  position: absolute;
+  pointer-events: auto;
+  border: 2px dashed transparent;
+  border-radius: 8px;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+.gn-sticker:active {
+  cursor: grabbing;
+}
+.gn-sticker:hover,
+.gn-sticker.selected {
+  border-color: #3b82f6;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+}
+.gn-sticker img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.gn-sticker-del {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  border: 2px solid #fff;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  display: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.gn-sticker-resize {
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 13px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: nwse-resize;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.gn-sticker:hover .gn-sticker-del,
+.gn-sticker.selected .gn-sticker-del {
+  display: block;
+}
+.gn-sticker:hover .gn-sticker-resize,
+.gn-sticker.selected .gn-sticker-resize {
+  display: flex;
+}

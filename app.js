@@ -243,3 +243,479 @@
     initApp();
   }
 })();
+
+
+/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
+(function() {
+  function initGoodNotes() {
+    if (document.getElementById('gn-toolbar')) return;
+
+    const PAGE_ID = (document.body && document.body.dataset.chapter)
+      ? 'pricing_v4_' + document.body.dataset.chapter
+      : 'pricing_v4_' + location.pathname;
+    const DB_NAME = 'PricingV4GoodNotesDB';
+    const STORE_NAME = 'annotations';
+    let db = null;
+
+    let mode = 'scroll'; // 'scroll' | 'pen' | 'highlighter' | 'eraser'
+    let color = '#ef4444';
+    let size = 4;
+    let isDrawing = false;
+    let currentStroke = null;
+    let strokes = [];
+    let stickers = [];
+
+    // Inject UI elements
+    const fab = document.createElement('button');
+    fab.id = 'gn-fab-toggle';
+    fab.type = 'button';
+    fab.innerHTML = '✏️ โน้ต / ไฮไลต์';
+    fab.title = 'เปิด/ปิดแถบเครื่องมือเขียน ไฮไลต์ และแปะรูป';
+    document.body.appendChild(fab);
+
+    const toolbar = document.createElement('div');
+    toolbar.id = 'gn-toolbar';
+    toolbar.setAttribute('role', 'toolbar');
+    toolbar.setAttribute('aria-label', 'GoodNotes Annotation Tools');
+    toolbar.innerHTML = `
+      <button type="button" class="gn-btn active" data-gn-tool="scroll" title="โหมดเลื่อนอ่านและกดทำข้อสอบ">👆 เลื่อน/กด</button>
+      <button type="button" class="gn-btn" data-gn-tool="pen" title="ปากกาเขียนอิสระ">✏️ ปากกา</button>
+      <button type="button" class="gn-btn" data-gn-tool="highlighter" title="ปากกาไฮไลต์โปร่งแสง">🖍️ ไฮไลต์</button>
+      <button type="button" class="gn-btn" data-gn-tool="eraser" title="ยางลบเส้น">🧹 ยางลบ</button>
+      <div class="gn-sep"></div>
+      <button type="button" class="gn-swatch active" data-gn-color="#ef4444" style="background:#ef4444" title="สีแดง"></button>
+      <button type="button" class="gn-swatch" data-gn-color="#2563eb" style="background:#2563eb" title="สีน้ำเงิน"></button>
+      <button type="button" class="gn-swatch" data-gn-color="#16a34a" style="background:#16a34a" title="สีเขียว"></button>
+      <button type="button" class="gn-swatch" data-gn-color="#facc15" style="background:#facc15" title="สีเหลืองไฮไลต์"></button>
+      <button type="button" class="gn-swatch" data-gn-color="#a855f7" style="background:#a855f7" title="สีม่วง"></button>
+      <button type="button" class="gn-swatch" data-gn-color="#0f172a" style="background:#0f172a" title="สีดำ"></button>
+      <input id="gn-size" type="range" min="2" max="16" value="4" title="ขนาดหัวปากกา/ไฮไลต์">
+      <div class="gn-sep"></div>
+      <button type="button" class="gn-btn" id="gn-add-img" title="เลือกรูปภาพ (หรือกด Ctrl+V / ลากรูปมาวางบนหน้าเว็บได้เลย)">🖼️ แปะรูป</button>
+      <input id="gn-img-input" type="file" accept="image/*" style="display:none">
+      <button type="button" class="gn-btn" id="gn-undo" title="ย้อนกลับ 1 เส้น">↩️ Undo</button>
+      <button type="button" class="gn-btn danger" id="gn-clear" title="ล้างเส้นเขียนและรูปทั้งหมดในหน้านี้">🗑️ ล้างหน้านี้</button>
+      <span id="gn-status">Ready</span>
+    `;
+    document.body.appendChild(toolbar);
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'gn-draw-canvas';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    const stickerLayer = document.createElement('div');
+    stickerLayer.id = 'gn-sticker-layer';
+    document.body.appendChild(stickerLayer);
+
+    const statusEl = document.getElementById('gn-status');
+    const imgInput = document.getElementById('gn-img-input');
+
+    function setStatus(msg) {
+      if (statusEl) statusEl.textContent = msg;
+    }
+
+    fab.addEventListener('click', () => {
+      toolbar.classList.toggle('gn-hidden');
+    });
+
+    // IndexedDB + localStorage persistence per device
+    function openDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_NAME)) {
+            d.createObjectStore(STORE_NAME, { keyPath: 'pageId' });
+          }
+        };
+        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function saveState() {
+      const payload = { pageId: PAGE_ID, strokes, stickers, updatedAt: Date.now() };
+      setStatus('Saving...');
+      try {
+        if (db) {
+          await new Promise((res, rej) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(payload);
+            tx.oncomplete = () => res();
+            tx.onerror = () => rej();
+          });
+        }
+        try {
+          localStorage.setItem('gn_backup_' + PAGE_ID, JSON.stringify(payload));
+        } catch (_) {}
+        setStatus('Saved ✓');
+      } catch (err) {
+        setStatus('Save error');
+      }
+    }
+
+    async function loadState() {
+      let data = null;
+      if (db) {
+        data = await new Promise((res) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(PAGE_ID);
+          req.onsuccess = () => res(req.result || null);
+          req.onerror = () => res(null);
+        });
+      }
+      if (!data) {
+        try {
+          const raw = localStorage.getItem('gn_backup_' + PAGE_ID);
+          if (raw) data = JSON.parse(raw);
+        } catch (_) {}
+      }
+      if (data) {
+        strokes = Array.isArray(data.strokes) ? data.strokes : [];
+        stickers = Array.isArray(data.stickers) ? data.stickers : [];
+      }
+      renderStickers();
+      resizeCanvas();
+      setStatus(data ? 'Loaded ✓' : 'Ready');
+    }
+
+    function getDocSize() {
+      const w = Math.max(
+        document.documentElement.scrollWidth,
+        document.body.scrollWidth,
+        window.innerWidth
+      );
+      const h = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight,
+        window.innerHeight
+      );
+      return { w, h };
+    }
+
+    function resizeCanvas() {
+      const { w, h } = getDocSize();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      stickerLayer.style.width = w + 'px';
+      stickerLayer.style.height = h + 'px';
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAll();
+    }
+
+    function drawStroke(s) {
+      if (!s.points || s.points.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (s.tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = s.size * 3.8;
+      } else if (s.tool === 'highlighter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 0.34;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size * 4.5;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1.0;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size;
+      }
+      ctx.beginPath();
+      ctx.moveTo(s.points[0].x, s.points[0].y);
+      for (let i = 1; i < s.points.length; i++) {
+        ctx.lineTo(s.points[i].x, s.points[i].y);
+      }
+      if (s.points.length === 1) {
+        ctx.lineTo(s.points[0].x + 0.1, s.points[0].y + 0.1);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function redrawAll() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of strokes) drawStroke(s);
+      if (currentStroke) drawStroke(currentStroke);
+    }
+
+    function getDocPoint(e) {
+      return {
+        x: e.pageX,
+        y: e.pageY
+      };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (mode === 'scroll') return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      currentStroke = { tool: mode, color, size: Number(size), points: [getDocPoint(e)] };
+      redrawAll();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || !currentStroke) return;
+      e.preventDefault();
+      currentStroke.points.push(getDocPoint(e));
+      redrawAll();
+    });
+
+    function finishStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (currentStroke) {
+        strokes.push(currentStroke);
+        currentStroke = null;
+        redrawAll();
+        saveState();
+      }
+    }
+    canvas.addEventListener('pointerup', finishStroke);
+    canvas.addEventListener('pointercancel', finishStroke);
+
+    // Image Sticker System (File picker, Ctrl+V paste, Drag & Drop)
+    function addImageSticker(dataUrl, x, y) {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 340;
+        const ratio = img.width > maxW ? maxW / img.width : 1;
+        const w = Math.max(80, Math.round(img.width * ratio));
+        const h = Math.max(60, Math.round(img.height * ratio));
+        const posX = x ?? Math.max(24, Math.round((window.innerWidth - w) / 2 + window.scrollX));
+        const posY = y ?? Math.round(window.scrollY + 140);
+        stickers.push({
+          id: 'stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          src: dataUrl,
+          x: posX,
+          y: posY,
+          w,
+          h
+        });
+        renderStickers();
+        saveState();
+        resizeCanvas();
+      };
+      img.src = dataUrl;
+    }
+
+    function handleImageFile(file, x, y) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          const maxDim = 1280;
+          let w = tempImg.width, h = tempImg.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          c.getContext('2d').drawImage(tempImg, 0, 0, w, h);
+          addImageSticker(c.toDataURL('image/webp', 0.86), x, y);
+        };
+        tempImg.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderStickers() {
+      stickerLayer.innerHTML = '';
+      stickers.forEach((stk) => {
+        const el = document.createElement('div');
+        el.className = 'gn-sticker';
+        el.style.left = stk.x + 'px';
+        el.style.top = stk.y + 'px';
+        el.style.width = stk.w + 'px';
+        el.style.height = stk.h + 'px';
+
+        const img = document.createElement('img');
+        img.src = stk.src;
+        el.appendChild(img);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'gn-sticker-del';
+        delBtn.textContent = '×';
+        delBtn.title = 'ลบรูปภาพนี้';
+        delBtn.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          stickers = stickers.filter(s => s.id !== stk.id);
+          renderStickers();
+          saveState();
+        });
+        el.appendChild(delBtn);
+
+        const resBtn = document.createElement('div');
+        resBtn.className = 'gn-sticker-resize';
+        resBtn.textContent = '↘';
+        resBtn.title = 'ลากเพื่อย่อ/ขยาย';
+        el.appendChild(resBtn);
+
+        // Drag move
+        el.addEventListener('pointerdown', (e) => {
+          if (e.target === resBtn || e.target === delBtn) return;
+          e.stopPropagation();
+          document.querySelectorAll('.gn-sticker').forEach(n => n.classList.remove('selected'));
+          el.classList.add('selected');
+          const startX = e.clientX, startY = e.clientY;
+          const origX = stk.x, origY = stk.y;
+          el.setPointerCapture(e.pointerId);
+
+          const onMove = (mv) => {
+            stk.x = Math.max(0, origX + (mv.clientX - startX));
+            stk.y = Math.max(0, origY + (mv.clientY - startY));
+            el.style.left = stk.x + 'px';
+            el.style.top = stk.y + 'px';
+          };
+          const onUp = () => {
+            el.removeEventListener('pointermove', onMove);
+            el.removeEventListener('pointerup', onUp);
+            saveState();
+            resizeCanvas();
+          };
+          el.addEventListener('pointermove', onMove);
+          el.addEventListener('pointerup', onUp);
+        });
+
+        // Drag resize
+        resBtn.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          const startX = e.clientX;
+          const origW = stk.w, origH = stk.h;
+          const aspect = origW / origH;
+          resBtn.setPointerCapture(e.pointerId);
+
+          const onMove = (mv) => {
+            const newW = Math.max(60, origW + (mv.clientX - startX));
+            stk.w = Math.round(newW);
+            stk.h = Math.round(newW / aspect);
+            el.style.width = stk.w + 'px';
+            el.style.height = stk.h + 'px';
+          };
+          const onUp = () => {
+            resBtn.removeEventListener('pointermove', onMove);
+            resBtn.removeEventListener('pointerup', onUp);
+            saveState();
+            resizeCanvas();
+          };
+          resBtn.addEventListener('pointermove', onMove);
+          resBtn.addEventListener('pointerup', onUp);
+        });
+
+        stickerLayer.appendChild(el);
+      });
+    }
+
+    // Clipboard Paste (Ctrl+V / iPad Paste)
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          handleImageFile(item.getAsFile());
+        }
+      }
+    });
+
+    // Drag and Drop image onto page
+    document.addEventListener('dragover', (e) => e.preventDefault());
+    document.addEventListener('drop', (e) => {
+      if (e.dataTransfer?.files?.length) {
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+          e.preventDefault();
+          handleImageFile(file, e.pageX, e.pageY);
+        }
+      }
+    });
+
+    function setMode(newMode) {
+      mode = newMode;
+      toolbar.querySelectorAll('[data-gn-tool]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.gnTool === mode);
+      });
+      if (mode === 'scroll') {
+        canvas.classList.remove('gn-active');
+      } else {
+        canvas.classList.add('gn-active');
+      }
+    }
+
+    toolbar.querySelectorAll('[data-gn-tool]').forEach(btn => {
+      btn.addEventListener('click', () => setMode(btn.dataset.gnTool));
+    });
+
+    toolbar.querySelectorAll('.gn-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        color = sw.dataset.gnColor;
+        toolbar.querySelectorAll('.gn-swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        if (mode === 'scroll' || mode === 'eraser') setMode('pen');
+      });
+    });
+
+    document.getElementById('gn-size').addEventListener('input', (e) => {
+      size = e.target.value;
+    });
+
+    document.getElementById('gn-undo').addEventListener('click', () => {
+      if (strokes.length > 0) {
+        strokes.pop();
+        redrawAll();
+        saveState();
+      }
+    });
+
+    document.getElementById('gn-clear').addEventListener('click', () => {
+      if (confirm('ล้างเส้นเขียนและรูปภาพทั้งหมดในหน้านี้ใช่ไหม? (เฉพาะเครื่องนี้)')) {
+        strokes = [];
+        stickers = [];
+        renderStickers();
+        redrawAll();
+        saveState();
+      }
+    });
+
+    document.getElementById('gn-add-img').addEventListener('click', () => imgInput.click());
+    imgInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (file) handleImageFile(file);
+      imgInput.value = '';
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!e.target.closest('.gn-sticker')) {
+        document.querySelectorAll('.gn-sticker').forEach(n => n.classList.remove('selected'));
+      }
+    });
+
+    // Keep canvas aligned when sections/answers expand or collapse
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => resizeCanvas());
+      ro.observe(document.body);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    setTimeout(resizeCanvas, 400);
+
+    openDB().then(() => loadState());
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGoodNotes);
+  } else {
+    initGoodNotes();
+  }
+})();
