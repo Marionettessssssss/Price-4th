@@ -745,9 +745,9 @@ body {
       <span>Bilingual Study &amp; Exam Hub</span>
     </a>
     <div class="controls">
-      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇹🇭+🇬🇧 2 ภาษา</button>
-      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
+      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇬🇧+🇹🇭 Bilingual</button>
       <button type="button" class="btn" data-lang-btn="en" onclick="setLang('en')">🇬🇧 EN</button>
+      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
       <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
     </div>
   </header>
@@ -2373,6 +2373,7 @@ body {
           <div class="feedback-box" id="fb-29"></div>
         </div></div>
     </section>
+    <script src="../fill-blank-data.js"></script>
     <script>window.QUIZ_DATA = [{"q_th": "ในกระบวนการ Target Return Pricing หากบริษัทพยากรณ์ปริมาณขาย (Demand) ในแต่ละระดับราคาได้แม่นยำ แต่ประมาณการต้นทุนคงที่ (Fixed Cost) ต่ำกว่าความเป็นจริง ผลกระทบที่จะเกิดขึ้นคือข้อใด?", "q_en": "In Target Return Pricing, if demand forecasts are accurate but Fixed Cost is underestimated, what will happen?", "opts": [{"th": "เส้นรายได้รวม (TR) จะเปลี่ยนความชันเป็นบวก", "en": "Total Revenue slope becomes positive"}, {"th": "กำไรจริงที่เกิดขึ้นจะต่ำกว่าตัวเลขที่คำนวณไว้ และจุดคุ้มทุน (Break-Even Point) จะขยับสูงขึ้น", "en": "Actual profit will fall short of projections and the true Break-Even Point will require higher sales volume"}, {"th": "ไม่ต้องคำนวณต้นทุนผันแปรอีกต่อไป", "en": "Variable costs become irrelevant"}, {"th": "กำไรจริงจะพุ่งสูงกว่าที่คาดการณ์ไว้ 2 เท่า", "en": "Actual profit will double above forecast"}, {"th": "ปริมาณอุปสงค์ของลูกค้าจะเพิ่มขึ้นอัตโนมัติ", "en": "Customer demand automatically rises"}], "ans": 1, "short_th": "กำไรจริงจะต่ำกว่าที่พยากรณ์ และต้องขายมากขึ้นจึงจะคุ้มทุน", "short_en": "Actual profit will be lower than projected, requiring more volume to break even.", "why_th": "เพราะ Profit = TR - (FC + VC) เมื่อ FC จริงสูงกว่าที่ประมาณการ เส้น TC จะขยับสูงขึ้น ทำให้จุดตัด A เลื่อนไปทางขวาและกำไรสุทธิลดลง", "why_en": "Since Profit = TR - (FC + VC), higher actual FC shifts TC upward, moving break-even Point A rightward and lowering profit.", "wrong_th": {"0": "Fixed Cost ไม่ได้เปลี่ยนสมการรายได้รวม", "2": "ยังคงต้องรวมต้นทุนผันแปรตามปริมาณขายจริง", "3": "ต้นทุนที่สูงกว่าคาดย่อมทำให้กำไรลดลง", "4": "ต้นทุนภายในไม่เพิ่มอุปสงค์ผู้บริโภค"}, "wrong_en": {"0": "Fixed Cost does not alter the Total Revenue curve.", "2": "Variable costs still scale with actual volume.", "3": "Higher actual costs reduce profit.", "4": "Internal costs do not boost customer demand."}}, {"q_th": "ในกราฟ Figure 4.1 (เส้น TR และ TC) เหตุใดเส้นรายได้รวม (TR) จึงเริ่มต้นที่จุดกำเนิด (0,0) ในขณะที่เส้นต้นทุนรวม (TC) ไม่ได้เริ่มที่ (0,0)?", "q_en": "In Figure 4.1, why does Total Revenue (TR) start at the origin (0,0) while Total Cost (TC) starts above zero?", "opts": [{"th": "เพราะต้นทุนผันแปรเกิดขึ้นก่อนเปิดร้าน ส่วนรายได้เกิดหลังปิดร้าน", "en": "Because variable costs occur before opening and revenue occurs after closing"}, {"th": "เพราะเมื่อยอดขายเป็น 0 รายได้ย่อมเป็น 0 แต่ธุรกิจยังคงมีต้นทุนคงที่ (Fixed Cost) ที่ต้องจ่ายแม้ไม่ได้ผลิต", "en": "Because zero sales yield zero revenue, whereas Fixed Costs are still incurred at zero output"}, {"th": "เพราะเส้น TR เป็นเส้นตรงเสมอ ส่วนเส้น TC เป็นวงกลม", "en": "Because TR is always a straight line and TC is a circle"}, {"th": "เพราะราคาขายเริ่มต้นที่ 0 บาทเสมอ", "en": "Because selling price always starts at 0 Baht"}, {"th": "เพราะกฎหมายบัญชีห้ามเขียนเส้น TC เริ่มจากศูนย์", "en": "Because accounting rules forbid starting TC at zero"}], "ans": 1, "short_th": "ไม่ขายรายได้เป็น 0 แต่ไม่ผลิตก็ยังต้องจ่าย Fixed Cost (เช่น ค่าเช่า เงินเดือนประจำ)", "short_en": "Zero sales means zero revenue, but Fixed Costs still exist at zero production.", "why_th": "TR = P × Q เมื่อ Q = 0 จะได้ TR = 0 ส่วน TC = FC + VC เมื่อ Q = 0 จะเหลือ TC = FC (ต้นทุนคงที่)", "why_en": "TR = P × Q = 0 when Q = 0, whereas TC = FC + VC = FC (Fixed Cost) when Q = 0.", "wrong_th": {"0": "ต้นทุนผันแปรเป็น 0 เมื่อผลิต 0 หน่วย ต้นทุนที่เกิดขึ้นคือ Fixed Cost", "2": "เส้น TR มักโค้งลงเมื่อต้องลดราคาเพื่อเพิ่มยอดขาย", "3": "TR = 0 เพราะปริมาณขาย (Q) เป็น 0", "4": "ไม่เกี่ยวกับกฎหมายบัญชี แต่เป็นหลักเศรษฐศาสตร์การผลิต"}, "wrong_en": {"0": "Variable costs are zero at zero output; the intercept is Fixed Cost.", "2": "TR curves downward as price drops to boost volume.", "3": "TR = 0 because quantity sold (Q) is zero.", "4": "It is an economic principle of fixed costs, not a legal rule."}}, {"q_th": "จุด A, B และ C ในกราฟ Figure 4.1 มีความหมายทางธุรกิจตรงกับข้อใดตามลำดับ?", "q_en": "What do Points A, B, and C in Figure 4.1 represent respectively?", "opts": [{"th": "จุดเริ่มมีต้นทุนคงที่ → จุดรายได้สูงสุด → จุดยอดขายเป็นศูนย์", "en": "Fixed cost start → Max revenue → Zero sales"}, {"th": "จุดคุ้มทุนจุดแรก (Break-even) → จุดกำไรสูงสุด (Max Profit) → จุดคุ้มทุนจุดที่สอง (Break-even)", "en": "First Break-even point → Maximum Profit point → Second Break-even point"}, {"th": "จุดขาดทุนสูงสุด → จุดคุ้มทุน → จุดกำไรสูงสุด", "en": "Maximum loss → Break-even → Maximum profit"}, {"th": "จุดราคาต่ำสุด → จุดราคาเฉลี่ย → จุดราคาสูงสุด", "en": "Minimum price → Average price → Maximum price"}, {"th": "จุดกำไรสูงสุด → จุดคุ้มทุน → จุดปิดกิจการ", "en": "Maximum profit → Break-even → Shutdown point"}], "ans": 1, "short_th": "A = คุ้มทุนจุดแรก, B = กำไรสูงสุด (TR - TC กว้างสุด), C = คุ้มทุนจุดที่สอง (เกิน C จะขาดทุน)", "short_en": "A = First Break-even, B = Max Profit, C = Second Break-even (losses occur beyond C).", "why_th": "จาก Figure 4.1: จุด A คือ TR=TC ครั้งแรก, จุด B คือระยะห่าง TR > TC มากที่สุด (กำไรสูงสุด), และจุด C คือ TR=TC ครั้งที่สองซึ่งหากขายเกินจุดนี้ต้นทุนแฝงจะพุ่งจนขาดทุน", "why_en": "In Figure 4.1, Point A is first break-even, Point B maximizes TR - TC (profit), and Point C is the upper break-even where rising costs eliminate profit.", "wrong_th": {"0": "ไม่ตรงกับความหมายของจุดตัดใน Figure 4.1", "2": "จุด B คือจุดกำไรสูงสุด และจุด C คือจุดที่ต้นทุนไล่ทันรายได้จนกำไรกลับมาเป็น 0", "3": "แกนนอนคือปริมาณขาย/ผลิต ไม่ใช่จุดราคาทั้งสาม", "4": "จุด A คือจุดคุ้มทุนแรก ก่อนจะถึงจุดกำไรสูงสุด B"}, "wrong_en": {"0": "Does not match the intersections in Figure 4.1.", "2": "Point B is max profit and Point C is the upper break-even point.", "3": "The horizontal axis measures sales/production quantity.", "4": "Point A is the initial break-even point before reaching max profit at B."}}, {"q_th": "หากสมการอุปสงค์ของสินค้าชนิดหนึ่งคือ Q = 500 - 10P จงหาว่าที่ราคาขายเท่าใด ปริมาณอุปสงค์ (Q) จึงจะลดลงเหลือ 0 หน่วย?", "q_en": "Given the linear demand equation Q = 500 - 10P, at what price (P) does quantity demanded (Q) drop to zero?", "opts": [{"th": "100 บาท", "en": "100 Baht"}, {"th": "50 บาท", "en": "50 Baht"}, {"th": "500 บาท", "en": "500 Baht"}, {"th": "10 บาท", "en": "10 Baht"}, {"th": "25 บาท", "en": "25 Baht"}], "ans": 1, "short_th": "500 - 10(50) = 0 หน่วย (ราคา 50 บาท)", "short_en": "500 - 10(50) = 0 units (Price = 50 Baht).", "why_th": "แทนค่า Q = 0 ลงในสมการ: 0 = 500 - 10P → 10P = 500 → P = 50 บาท", "why_en": "Setting Q = 0: 0 = 500 - 10P → 10P = 500 → P = 50 Baht.", "wrong_th": {"0": "ที่ราคา 100 บาท ค่า Q จะติดลบ (-500)", "2": "500 คือปริมาณอุปสงค์เมื่อราคาเป็น 0 บาท (Intercept)", "3": "ที่ราคา 10 บาท จะได้ Q = 500 - 100 = 400 หน่วย", "4": "ที่ราคา 25 บาท จะได้ Q = 500 - 250 = 250 หน่วย"}, "wrong_en": {"0": "At P = 100, Q becomes negative (-500).", "2": "500 is the quantity demanded when P = 0.", "3": "At P = 10, Q = 400 units.", "4": "At P = 25, Q = 250 units."}}, {"q_th": "ในการสำรวจผู้บริโภค 400 คน (Table 4.2–4.4) พบว่าที่ราคา 10 บาท ค่าเฉลี่ยความต้องการซื้อต่อคนคือ 5 หน่วย หากกลุ่มเป้าหมายในตลาดมี 100,000 คน การใช้ Point Estimation จะประมาณ Market Demand ได้เท่าใด?", "q_en": "In a survey of 400 people (Tables 4.2–4.4), average demand at 10 Baht is 5 units/person. For a target market of 100,000 people, what is the estimated Market Demand using Point Estimation?", "opts": [{"th": "800,000 หน่วย", "en": "800,000 units"}, {"th": "2,000 หน่วย", "en": "2,000 units"}, {"th": "200,000 หน่วย", "en": "200,000 units"}, {"th": "500,000 หน่วย", "en": "500,000 units"}, {"th": "100,000 หน่วย", "en": "100,000 units"}], "ans": 3, "short_th": "5 หน่วย/คน × 100,000 คน = 500,000 หน่วย", "short_en": "5 units/person × 100,000 people = 500,000 units.", "why_th": "Point Estimation ใช้ค่าเฉลี่ยตัวอย่าง (5 หน่วย) แทนค่าเฉลี่ยประชากร แล้วคูณขนาดตลาดเป้าหมาย (100,000 คน) ได้ 500,000 หน่วย", "why_en": "Point estimation uses the sample mean (5 units) as the population mean, multiplying by 100,000 target consumers = 500,000 units.", "wrong_th": {"0": "800,000 หน่วย เป็น Market Demand ที่ราคา 5 บาท (8 × 100,000)", "1": "เกิดจากการคูณกลุ่มตัวอย่าง 400 คน แทนที่จะคูณประชากรตลาด 100,000 คน", "2": "200,000 หน่วย เป็น Market Demand ที่ราคา 15 บาท (2 × 100,000)", "4": "ลืมคูณค่าเฉลี่ย 5 หน่วยต่อคน"}, "wrong_en": {"0": "800,000 units is Market Demand at 5 Baht (8 × 100,000).", "1": "Multiplies sample size (400) instead of market size (100,000).", "2": "200,000 units is Market Demand at 15 Baht (2 × 100,000).", "4": "Forgot to multiply by the 5-unit sample mean."}}, {"q_th": "ในการเปรียบเทียบวิธีเก็บข้อมูลสร้างสมการอุปสงค์ทั้ง 3 วิธี วิธีใดประหยัดงบประมาณและได้ผลลัพธ์รวดเร็วที่สุดเพราะใช้ข้อมูลที่บริษัทมีบันทึกอยู่แล้ว?", "q_en": "Among the three demand data collection methods, which is fastest and lowest-cost because it relies on existing company sales records?", "opts": [{"th": "Historical Data (ข้อมูลยอดขายในอดีต)", "en": "Historical Data"}, {"th": "Focus Group ระดับประเทศ", "en": "Nationwide Focus Groups"}, {"th": "Consumer Surveys / Interviews (การสำรวจและสัมภาษณ์)", "en": "Consumer Surveys / Interviews"}, {"th": "Market Testing (การทดสอบตลาดจริง)", "en": "Market Testing"}, {"th": "การทดลองในห้องปฏิบัติการ 6 เดือน", "en": "6-Month Lab Experiment"}], "ans": 0, "short_th": "Historical Data (ใช้ข้อมูลในอดีตที่มีอยู่แล้ว)", "short_en": "Historical Data (uses existing past records).", "why_th": "Historical Data ไม่ต้องเสียค่าใช้จ่ายและเวลาในการเก็บข้อมูลภาคสนามใหม่ แต่มีข้อจำกัดเรื่องความล้าสมัยของสภาพตลาด", "why_en": "Historical Data requires zero new field collection cost/time, though past market conditions may be outdated.", "wrong_th": {"1": "มีค่าใช้จ่ายและใช้เวลาจัดกลุ่มสนทนา", "2": "ต้องออกแบบแบบสอบถามและเก็บข้อมูลจากกลุ่มตัวอย่างใหม่", "3": "Market Testing ใช้เวลาและงบประมาณสูงที่สุด", "4": "ใช้เวลานานและมีค่าใช้จ่ายสูง"}, "wrong_en": {"1": "Incurs recruitment and moderation costs.", "2": "Requires designing and fielding new questionnaires.", "3": "Market Testing is the slowest and most expensive method.", "4": "Slow and costly."}}, {"q_th": "หากไม่มีสินค้าคู่แข่งโดยตรงในการกำหนดช่วงราคาสำหรับเก็บข้อมูลสมการอุปสงค์ (เช่น ต้องการศึกษาการเดินทางด้วยรถไฟ) ผู้เขียนแนะนำให้ใช้สิ่งใดเป็นตัวแทน (Proxy)?", "q_en": "When no direct competitors exist to guide representative survey prices (e.g., studying train travel demand), what does the text suggest using as a proxy?", "opts": [{"th": "อัตราเงินเฟ้อย้อนหลัง 50 ปี", "en": "50-year historical inflation rates"}, {"th": "ต้นทุนคงที่ของโรงงานผลิตรถยนต์", "en": "Fixed costs of an automobile factory"}, {"th": "ตั้งราคาสุ่มตั้งแต่ 1 บาทถึง 1 ล้านบาท", "en": "Randomly pick prices from 1 Baht to 1 million Baht"}, {"th": "เงินเดือนเฉลี่ยของผู้บริหารการรถไฟ", "en": "Average salary of railway executives"}, {"th": "ราคาของสินค้าทดแทน (Substitute Products) เช่น ราคารถโดยสารประจำทางหรือเครื่องบิน", "en": "Prices of substitute products, such as bus or airline fares"}], "ans": 4, "short_th": "ใช้ราคาสินค้าทดแทน (Substitute Products) เช่น รถทัวร์หรือเครื่องบิน", "short_en": "Use substitute product prices, such as bus or air travel fares.", "why_th": "บทที่ 4.2 ระบุว่าหากไม่มีคู่แข่งโดยตรง สามารถใช้ราคาสินค้าทดแทน (Proxy) เช่น ค่ารถบัสหรือค่าเครื่องบินในการศึกษาอุปสงค์การเดินทางด้วยรถไฟ", "why_en": "Section 4.2 states that substitute products (e.g., bus or air fares for train travel) can serve as price proxies.", "wrong_th": {"0": "ไม่ใช้เป็นตัวแทนราคาสินค้าทดแทน", "1": "ไม่เกี่ยวข้องกับราคาที่ผู้บริโภคเปรียบเทียบ", "2": "ควรอิงช่วงราคาที่มีความสมเหตุสมผลในตลาด", "3": "ไม่เกี่ยวข้อง"}, "wrong_en": {"0": "Not used as a substitute price proxy.", "1": "Unrelated to consumer price comparisons.", "2": "Prices should reflect realistic market tiers.", "3": "Irrelevant."}}, {"q_th": "ฟังก์ชันใดใน Microsoft Excel ใช้หาค่าความชัน 'b' และค่าคงที่ 'a' ของสมการอุปสงค์เชิงเส้น Demand = a + b × Price (กำหนด X = ราคา, Y = ปริมาณอุปสงค์)?", "q_en": "Which Microsoft Excel functions find the slope 'b' and intercept 'a' of Demand = a + b × Price (given X = Price, Y = Demand)?", "opts": [{"th": "=MAX(Y) สำหรับค่า b และ =MIN(X) สำหรับค่า a", "en": "=MAX(Y) for b and =MIN(X) for a"}, {"th": "=AVERAGE(X) สำหรับค่า b และ =SUM(Y) สำหรับค่า a", "en": "=AVERAGE(X) for b and =SUM(Y) for a"}, {"th": "=PMT(X, Y) สำหรับค่า b และ =IRR(Y) สำหรับค่า a", "en": "=PMT for b and =IRR for a"}, {"th": "=SLOPE(known_y's, known_x's) สำหรับค่า b และ =INTERCEPT(known_y's, known_x's) สำหรับค่า a", "en": "=SLOPE(known_y's, known_x's) for b, and =INTERCEPT(known_y's, known_x's) for a"}, {"th": "=COUNTIF(X, Y) สำหรับค่า b และ =VLOOKUP(X, Y) สำหรับค่า a", "en": "=COUNTIF for b and =VLOOKUP for a"}], "ans": 3, "short_th": "ใช้ =SLOPE สำหรับความชัน b และ =INTERCEPT สำหรับค่าคงที่ a", "short_en": "Use =SLOPE for slope b and =INTERCEPT for constant a.", "why_th": "ใน Excel (หน้า 10 บทที่ 4) ใช้ =INTERCEPT(Y, X) หาค่า a และ =SLOPE(Y, X) หาค่า b ของสมการ Demand = a + b*Price", "why_en": "In Excel (Ch.4 p.10), =INTERCEPT(Y, X) returns a and =SLOPE(Y, X) returns b for Demand = a + b*Price.", "wrong_th": {"0": "MAX และ MIN หาค่าสูงสุด/ต่ำสุดเท่านั้น", "1": "AVERAGE และ SUM ไม่ใช่ฟังก์ชันหาสมการถดถอยเชิงเส้น", "2": "PMT และ IRR เป็นฟังก์ชันการเงิน ไม่ใช่สมการอุปสงค์", "4": "COUNTIF ใช้ในบทที่ 8 (Van Westendorp) ไม่ใช่สมการอุปสงค์"}, "wrong_en": {"0": "MAX and MIN only find extremes.", "1": "AVERAGE and SUM do not compute linear regression parameters.", "2": "PMT and IRR are financial functions.", "4": "COUNTIF is used in Ch.8 frequency counting."}}, {"q_th": "จากตัวอย่าง Table 4.6 (Demand = 107.473 - 2.7636 × Price, Fixed Cost = 500 บาท, Variable Cost = 5 บาท/หน่วย) หากธุรกิจต้องการ 'กำไรสูงสุด' (Maximize Profit) ควรตั้งราคาที่เท่าใด?", "q_en": "In Table 4.6 (Demand = 107.473 - 2.7636 × Price, FC = 500 Baht, VC = 5 Baht/unit), which price maximizes profit?", "opts": [{"th": "19 บาท (ได้กำไรสูงสุด 1,044.33 บาท)", "en": "19 Baht (yields maximum profit of 1,044.33 Baht)"}, {"th": "12 บาท (ได้กำไรสูงสุด 20.17 บาท)", "en": "12 Baht (yields maximum profit of 20.17 Baht)"}, {"th": "22 บาท (ได้กำไรสูงสุด 293.45 บาท)", "en": "22 Baht (yields maximum profit of 293.45 Baht)"}, {"th": "10 บาท (ได้กำไรสูงสุด 798.37 บาท)", "en": "10 Baht (yields maximum profit of 798.37 Baht)"}, {"th": "35 บาท (ได้กำไรสูงสุด 376.15 บาท)", "en": "35 Baht (yields maximum profit of 376.15 Baht)"}], "ans": 2, "short_th": "ราคา 22 บาท ให้กำไรสูงสุด 293.45 บาท (ส่วน 19 บาท ให้รายได้สูงสุด)", "short_en": "22 Baht maximizes profit at 293.45 Baht (while 19 Baht maximizes revenue).", "why_th": "จาก Table 4.6 กำไรเพิ่มขึ้นเรื่อย ๆ ตั้งแต่ราคา 12 บาท จนถึงจุดสูงสุดที่ราคา 22 บาท (กำไร 293.4546 บาท) แล้วค่อย ๆ ลดลงจนขาดทุนที่ราคา 33 บาท", "why_en": "In Table 4.6, profit peaks at 22 Baht (293.4546 Baht), whereas revenue peaks at 19 Baht (1,044.3274 Baht).", "wrong_th": {"0": "19 บาท เป็นจุดที่ให้ 'รายได้สูงสุด' (Max Revenue = 1,044.33 บาท) แต่กำไรอยู่ที่ 269.50 บาท", "1": "12 บาท เป็นจุดเริ่มต้นที่มีกำไร (คล้ายจุด A) แต่ยังไม่สูงสุด", "3": "ที่ราคา 10 บาท ธุรกิจขาดทุน -100.82 บาท (รายได้ 798.37 - ต้นทุน 899.19)", "4": "ที่ราคา 35 บาท ยอดขายต่ำมากจนขาดทุน -177.59 บาท"}, "wrong_en": {"0": "19 Baht maximizes Revenue (1,044.33 Baht), whereas profit is 269.50 Baht.", "1": "12 Baht is the entry profitable point, not maximum profit.", "3": "At 10 Baht, the firm incurs a loss of -100.82 Baht.", "4": "At 35 Baht, low volume causes a -177.59 Baht loss."}}, {"q_th": "ใน Table 4.7 เมื่อปรับต้นทุนให้สะท้อนความจริง (ผลิตเกิน 50 หน่วย ต้องซื้อเครื่องจักรเพิ่มทำให้ FC เพิ่มจาก 500 เป็น 750 บาท และ VC เพิ่มเป็น 6 บาท/หน่วย) เหตุใดราคาทำกำไรสูงสุดจึงเปลี่ยนจาก 22 บาท มาเป็น 21 บาท?", "q_en": "In Table 4.7, when producing >50 units raises FC from 500 to 750 Baht and VC to 6 Baht/unit, why does the profit-maximizing price shift from 22 Baht to 21 Baht?", "opts": [{"th": "เพราะที่ราคา 22 บาท ธุรกิจกลับมามียอดขายเกิน 50 หน่วย", "en": "Because at 22 Baht, sales exceed 50 units"}, {"th": "เพราะที่ราคา 21 บาท อุปสงค์เท่ากับ 49.44 หน่วย (ไม่เกิน 50 หน่วย) จึงไม่ต้องซื้อเครื่องจักรเพิ่มและได้ VC ต่ำเพียง 3 บาท/หน่วย", "en": "Because at 21 Baht, demand is 49.44 units (≤50 units), avoiding extra equipment FC and keeping VC at 3 Baht/unit"}, {"th": "เพราะราคา 20 บาท ให้กำไรสูงสุด 500 บาท", "en": "Because 20 Baht yields 500 Baht profit"}, {"th": "เพราะสมการอุปสงค์เปลี่ยนค่าความชันเป็นบวก", "en": "Because the demand equation slope turned positive"}, {"th": "เพราะที่ราคา 21 บาท อุปสงค์พุ่งสูงถึง 80 หน่วยทำให้ต้นทุนคงที่ลดลงเหลือศูนย์", "en": "Because at 21 Baht, demand jumps to 80 units and reduces fixed cost to zero"}], "ans": 1, "short_th": "21 บาท มียอดขาย 49.44 หน่วย (อยู่เพดานสูงสุดของช่วง 26–50 หน่วยที่ต้นทุนต่ำสุด) ทำกำไร 389.87 บาท", "short_en": "21 Baht yields 49.44 units—just under the 50-unit capacity jump—maximizing profit at 389.87 Baht.", "why_th": "ที่ราคา 21 บาท ยอดขายอยู่ที่ 49.4374 หน่วย (ไม่เกินเพดาน 50 หน่วย) จึงใช้ FC 500 บาท และ VC 3 บาท/หน่วย ทำกำไรได้สูงสุด 389.8732 บาท แต่ถ้าลดราคาเหลือ 20 บาท ยอดขายจะทะลุ 50 หน่วยเป็น 52.201 หน่วย จนต้นทุนกระโดดและขาดทุนทันที", "why_en": "At 21 Baht, demand (49.44 units) stays just below the 50-unit threshold, avoiding the 250 Baht FC jump and higher VC, yielding 389.87 Baht profit.", "wrong_th": {"0": "ที่ราคา 22 บาท อุปสงค์คือ 46.67 หน่วย (กำไร 386.80 บาท ซึ่งน้อยกว่ากำไร 389.87 บาท ที่ราคา 21 บาท)", "2": "ที่ราคา 20 บาท อุปสงค์คือ 52.20 หน่วย (เกิน 50 หน่วย) ทำให้ต้นทุนพุ่งจนขาดทุน -19.19 บาท", "3": "สมการอุปสงค์ยังคงเดิม เปลี่ยนเฉพาะโครงสร้างต้นทุน", "4": "ที่ราคา 21 บาท อุปสงค์คือ 49.4374 หน่วย ไม่ใช่ 80 หน่วย"}, "wrong_en": {"0": "At 22 Baht, demand is 46.67 units (386.80 Baht profit < 389.87 Baht at 21 Baht).", "2": "At 20 Baht, demand is 52.20 units (>50), causing a -19.19 Baht loss.", "3": "The demand equation remained unchanged; only cost tiers changed.", "4": "Demand at 21 Baht is 49.4374 units, not 80."}}, {"q_th": "หากสมการอุปสงค์คือ Demand = 200 - 4 × Price เมื่อตั้งราคาขาย 25 บาท ปริมาณอุปสงค์ (Demand) คือเท่าใด?", "q_en": "If Demand = 200 - 4 × Price, what is Demand at Price = 25 Baht?", "opts": [{"th": "125 หน่วย", "en": "125 units"}, {"th": "75 หน่วย", "en": "75 units"}, {"th": "200 หน่วย", "en": "200 units"}, {"th": "175 หน่วย", "en": "175 units"}, {"th": "100 หน่วย", "en": "100 units"}], "ans": 4, "short_th": "200 - (4 × 25) = 100 หน่วย", "short_en": "200 - 100 = 100 units.", "why_th": "200 - (4 × 25) = 100 หน่วย", "why_en": "200 - 100 = 100 units.", "wrong_th": {"0": "ตัวเลือก 125 หน่วย ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "1": "ตัวเลือก 75 หน่วย ไม่ถูกต้องตามสมการ Target Return Pricing", "2": "ตัวเลือก 200 หน่วย ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก 175 หน่วย คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "125 units does not match Chapter 4 calculations or concepts.", "1": "75 units is inconsistent with Target Return Pricing.", "2": "200 units is incorrect.", "3": "175 units deviates from the given values."}}, {"q_th": "จากสมการ Demand = 200 - 4 × Price ที่ราคา 25 บาท รายได้รวม (Total Revenue) เท่ากับเท่าใด?", "q_en": "From Demand = 200 - 4 × Price at Price = 25 Baht, what is Total Revenue?", "opts": [{"th": "3,000 บาท", "en": "3,000 Baht"}, {"th": "1,000 บาท", "en": "1,000 Baht"}, {"th": "2,000 บาท", "en": "2,000 Baht"}, {"th": "5,000 บาท", "en": "5,000 Baht"}, {"th": "2,500 บาท", "en": "2,500 Baht"}], "ans": 4, "short_th": "Price 25 × Demand 100 = 2,500 บาท", "short_en": "25 × 100 = 2,500 Baht.", "why_th": "Price 25 × Demand 100 = 2,500 บาท", "why_en": "25 × 100 = 2,500 Baht.", "wrong_th": {"0": "ตัวเลือก 3,000 บาท ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 1,000 บาท ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "2": "ตัวเลือก 2,000 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก 5,000 บาท คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "3,000 Baht is incorrect.", "1": "1,000 Baht does not match Chapter 4 calculations or concepts.", "2": "2,000 Baht is inconsistent with Target Return Pricing.", "3": "5,000 Baht deviates from the given values."}}, {"q_th": "หาก Fixed Cost = 1,000 บาท, Variable Cost = 10 บาท/หน่วย และ Demand = 100 หน่วย ต้นทุนรวม (Total Cost) คือเท่าใด?", "q_en": "If FC = 1,000 Baht, VC = 10 Baht/unit, and Demand = 100 units, what is Total Cost?", "opts": [{"th": "3,000 บาท", "en": "3,000 Baht"}, {"th": "2,000 บาท", "en": "2,000 Baht"}, {"th": "1,010 บาท", "en": "1,010 Baht"}, {"th": "1,000 บาท", "en": "1,000 Baht"}, {"th": "1,500 บาท", "en": "1,500 Baht"}], "ans": 1, "short_th": "1,000 + (100 × 10) = 2,000 บาท", "short_en": "1,000 + 1,000 = 2,000 Baht.", "why_th": "1,000 + (100 × 10) = 2,000 บาท", "why_en": "1,000 + 1,000 = 2,000 Baht.", "wrong_th": {"0": "ตัวเลือก 3,000 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "2": "ตัวเลือก 1,010 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก 1,000 บาท ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "4": "ตัวเลือก 1,500 บาท ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "3,000 Baht is inconsistent with Target Return Pricing.", "2": "1,010 Baht deviates from the given values.", "3": "1,000 Baht does not match Chapter 4 calculations or concepts.", "4": "1,500 Baht is incorrect."}}, {"q_th": "จากสองข้อก่อนหน้า (TR = 2,500 บาท, TC = 2,000 บาท) กำไรสุทธิ ณ ระดับราคานี้คือเท่าใด?", "q_en": "From the previous two items (TR = 2,500 Baht, TC = 2,000 Baht), what is Profit?", "opts": [{"th": "0 บาท (คุ้มทุน)", "en": "0 Baht (break-even)"}, {"th": "500 บาท", "en": "500 Baht"}, {"th": "-500 บาท", "en": "-500 Baht"}, {"th": "2,500 บาท", "en": "2,500 Baht"}, {"th": "4,500 บาท", "en": "4,500 Baht"}], "ans": 1, "short_th": "TR 2,500 - TC 2,000 = 500 บาท", "short_en": "2,500 - 2,000 = 500 Baht.", "why_th": "TR 2,500 - TC 2,000 = 500 บาท", "why_en": "2,500 - 2,000 = 500 Baht.", "wrong_th": {"0": "ตัวเลือก 0 บาท (คุ้มทุน) ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก -500 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก 2,500 บาท ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "4": "ตัวเลือก 4,500 บาท ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "0 Baht (break-even) is incorrect.", "2": "-500 Baht deviates from the given values.", "3": "2,500 Baht does not match Chapter 4 calculations or concepts.", "4": "4,500 Baht is inconsistent with Target Return Pricing."}}, {"q_th": "อุปสงค์ที่เปลี่ยนแปลงตามระดับรายได้ของผู้บริโภคเรียกว่าอะไร?", "q_en": "Demand that changes as consumers' income levels change is called what?", "opts": [{"th": "Individual Demand", "en": "Individual Demand"}, {"th": "Cross Demand", "en": "Cross Demand"}, {"th": "Income Demand", "en": "Income Demand"}, {"th": "Price Demand", "en": "Price Demand"}, {"th": "Derived Demand", "en": "Derived Demand"}], "ans": 2, "short_th": "Income Demand คืออุปสงค์ที่แปรผันตามรายได้ผู้บริโภค", "short_en": "Income Demand varies with consumer income.", "why_th": "Income Demand คืออุปสงค์ที่แปรผันตามรายได้ผู้บริโภค", "why_en": "Income Demand varies with consumer income.", "wrong_th": {"0": "ตัวเลือก Individual Demand ไม่ถูกต้องตามสมการ Target Return Pricing", "1": "ตัวเลือก Cross Demand คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก Price Demand ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "4": "ตัวเลือก Derived Demand ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Individual Demand is inconsistent with Target Return Pricing.", "1": "Cross Demand deviates from the given values.", "3": "Price Demand does not match Chapter 4 calculations or concepts.", "4": "Derived Demand is incorrect."}}, {"q_th": "อุปสงค์ของกาแฟที่เปลี่ยนไปเมื่อราคาชา (สินค้าทดแทน) ปรับตัวสูงขึ้น จัดเป็นอุปสงค์ประเภทใด?", "q_en": "Coffee demand changing when tea (a substitute) becomes more expensive is what type of demand?", "opts": [{"th": "Fixed Demand", "en": "Fixed Demand"}, {"th": "Sunk Demand", "en": "Sunk Demand"}, {"th": "Income Demand", "en": "Income Demand"}, {"th": "Zero Demand", "en": "Zero Demand"}, {"th": "Cross Demand (อุปสงค์ไขว้)", "en": "Cross Demand"}], "ans": 4, "short_th": "Cross Demand ตอบสนองต่อราคาสินค้าอื่นที่เกี่ยวข้อง (ทดแทน/ประกอบกัน)", "short_en": "Cross Demand responds to prices of related goods.", "why_th": "Cross Demand ตอบสนองต่อราคาสินค้าอื่นที่เกี่ยวข้อง (ทดแทน/ประกอบกัน)", "why_en": "Cross Demand responds to prices of related goods.", "wrong_th": {"0": "ตัวเลือก Fixed Demand คลาดเคลื่อนจากข้อมูลโจทย์", "1": "ตัวเลือก Sunk Demand ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก Income Demand ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก Zero Demand ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "Fixed Demand deviates from the given values.", "1": "Sunk Demand is incorrect.", "2": "Income Demand does not match Chapter 4 calculations or concepts.", "3": "Zero Demand is inconsistent with Target Return Pricing."}}, {"q_th": "Market Demand (อุปสงค์ตลาด) คำนวณได้อย่างไรจาก Individual Demand (อุปสงค์ส่วนบุคคล)?", "q_en": "How is Market Demand obtained from Individual Demand?", "opts": [{"th": "รวมปริมาณความต้องการซื้อของผู้บริโภคแต่ละคนในตลาดเข้าด้วยกัน ณ ระดับราคานั้น", "en": "Aggregate the quantities demanded by all individual consumers in the market at each price"}, {"th": "คูณอุปสงค์ส่วนบุคคลด้วยต้นทุนคงที่", "en": "Multiply individual demand by fixed cost"}, {"th": "นำอุปสงค์ของคนที่ซื้อมากที่สุดลบด้วยคนที่ซื้อน้อยที่สุด", "en": "Subtract the lowest individual demand from the highest"}, {"th": "เลือกเฉพาะผู้บริโภคที่ซื้อมากกว่า 100 หน่วย", "en": "Include only buyers purchasing >100 units"}, {"th": "หารอุปสงค์ของคนแรกด้วยราคาขาย", "en": "Divide the first person's demand by price"}], "ans": 0, "short_th": "Market Demand คือผลรวมของ Individual Demand ทั้งตลาด", "short_en": "Market Demand sums all individual demands.", "why_th": "Market Demand คือผลรวมของ Individual Demand ทั้งตลาด", "why_en": "Market Demand sums all individual demands.", "wrong_th": {"1": "ตัวเลือก คูณอุปสงค์ส่วนบุคคลด้วยต้นทุนคงที่ ไม่ถูกต้องตามสมการ Target Return Pricing", "2": "ตัวเลือก นำอุปสงค์ของคนที่ซื้อมากที่สุดลบด้วยคนที่ซื้อน้อยที่สุด ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก เลือกเฉพาะผู้บริโภคที่ซื้อมากกว่า 100 หน่วย ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก หารอุปสงค์ของคนแรกด้วยราคาขาย คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"1": "Multiply individual demand by fixed cost is inconsistent with Target Return Pricing.", "2": "Subtract the lowest individual demand from the highest does not match Chapter 4 calculations or concepts.", "3": "Include only buyers purchasing >100 units is incorrect.", "4": "Divide the first person's demand by price deviates from the given values."}}, {"q_th": "ข้อจำกัดหลักของการใช้ 'Historical Data' (ข้อมูลในอดีต) เพื่อสร้างสมการอุปสงค์คืออะไร?", "q_en": "What is the main limitation of using 'Historical Data' to build a demand equation?", "opts": [{"th": "ต้องเสียค่าใช้จ่ายในการสัมภาษณ์ลูกค้าใหม่ทั้งหมด", "en": "Requires high survey interview costs"}, {"th": "ข้อมูลในอดีตอาจไม่สะท้อนสภาพตลาด พฤติกรรมผู้บริโภค และคู่แข่งในปัจจุบันที่เปลี่ยนไปแล้ว", "en": "Past data may not reflect current market conditions, consumer behavior, or competitors"}, {"th": "ผิดหลักสถิติห้ามใช้ข้อมูลจริงของบริษัท", "en": "Violates statistical rules against using company data"}, {"th": "ต้องเปิดร้านทดลองขายในหลายจังหวัดเป็นเวลา 1 ปี", "en": "Requires running physical test stores for a year"}, {"th": "ไม่สามารถคำนวณความชันของเส้นอุปสงค์ได้", "en": "Cannot calculate the slope of the demand curve"}], "ans": 1, "short_th": "รวดเร็วและฟรี แต่อาจล้าสมัย", "short_en": "Fast and free, but potentially outdated.", "why_th": "รวดเร็วและฟรี แต่อาจล้าสมัย", "why_en": "Fast and free, but potentially outdated.", "wrong_th": {"0": "ตัวเลือก ต้องเสียค่าใช้จ่ายในการสัมภาษณ์ลูกค้าใหม่ทั้งหมด ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "2": "ตัวเลือก ผิดหลักสถิติห้ามใช้ข้อมูลจริงของบริษัท ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก ต้องเปิดร้านทดลองขายในหลายจังหวัดเป็นเวลา 1 ปี คลาดเคลื่อนจากข้อมูลโจทย์", "4": "ตัวเลือก ไม่สามารถคำนวณความชันของเส้นอุปสงค์ได้ ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "Requires high survey interview costs does not match Chapter 4 calculations or concepts.", "2": "Violates statistical rules against using company data is incorrect.", "3": "Requires running physical test stores for a year deviates from the given values.", "4": "Cannot calculate the slope of the demand curve is inconsistent with Target Return Pricing."}}, {"q_th": "ข้อจำกัดหลักของการใช้ 'Consumer Surveys / Interviews' เพื่อสร้างสมการอุปสงค์คืออะไร?", "q_en": "What is the main limitation of 'Consumer Surveys / Interviews' for deriving a demand equation?", "opts": [{"th": "ไม่สามารถคำนวณค่าเฉลี่ยตัวอย่างได้", "en": "Cannot compute sample averages"}, {"th": "ใช้ได้เฉพาะธุรกิจขายส่งเท่านั้น", "en": "Works only for wholesale businesses"}, {"th": "ผู้ตอบอาจตอบตามความรู้สึกในขณะนั้นมากกว่าพฤติกรรมซื้อจริง ทำให้ข้อมูลคลาดเคลื่อน", "en": "Respondents may answer based on feelings rather than actual buying behavior"}, {"th": "ต้องใช้เครื่องจักรขนาดใหญ่ในการเก็บข้อมูล", "en": "Requires heavy machinery for data collection"}, {"th": "ห้ามถามราคามากกว่า 1 ระดับ", "en": "Cannot ask more than one price level"}], "ans": 2, "short_th": "คำตอบเชิงความรู้สึกอาจต่างจากพฤติกรรมซื้อจริง", "short_en": "Stated intentions may diverge from actual purchases.", "why_th": "คำตอบเชิงความรู้สึกอาจต่างจากพฤติกรรมซื้อจริง", "why_en": "Stated intentions may diverge from actual purchases.", "wrong_th": {"0": "ตัวเลือก ไม่สามารถคำนวณค่าเฉลี่ยตัวอย่างได้ คลาดเคลื่อนจากข้อมูลโจทย์", "1": "ตัวเลือก ใช้ได้เฉพาะธุรกิจขายส่งเท่านั้น ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก ต้องใช้เครื่องจักรขนาดใหญ่ในการเก็บข้อมูล ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "4": "ตัวเลือก ห้ามถามราคามากกว่า 1 ระดับ ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Cannot compute sample averages deviates from the given values.", "1": "Works only for wholesale businesses is inconsistent with Target Return Pricing.", "3": "Requires heavy machinery for data collection does not match Chapter 4 calculations or concepts.", "4": "Cannot ask more than one price level is incorrect."}}, {"q_th": "ในสมการ Demand = 107.473 - 2.7636 × Price ตัวเลข 107.473 หมายถึงอะไร?", "q_en": "In Demand = 107.473 - 2.7636 × Price, what does 107.473 represent?", "opts": [{"th": "ความชันของเส้นอุปสงค์ (b)", "en": "Slope of the demand curve (b)"}, {"th": "จำนวนคู่แข่งในตลาด", "en": "Number of competitors"}, {"th": "ต้นทุนคงที่ต่อเดือน", "en": "Monthly fixed cost"}, {"th": "ราคาขายที่ทำกำไรสูงสุด", "en": "Profit-maximizing price"}, {"th": "ค่าคงที่ (a) หรือปริมาณอุปสงค์สูงสุดเมื่อราคาเท่ากับ 0 บาท", "en": "Constant (a), indicating theoretical maximum demand when price is zero"}], "ans": 4, "short_th": "a คือจุดตัดแกนปริมาณซื้อเมื่อ Price = 0", "short_en": "a is the intercept when Price = 0.", "why_th": "a คือจุดตัดแกนปริมาณซื้อเมื่อ Price = 0", "why_en": "a is the intercept when Price = 0.", "wrong_th": {"0": "ตัวเลือก ความชันของเส้นอุปสงค์ (b) ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "1": "ตัวเลือก จำนวนคู่แข่งในตลาด ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก ต้นทุนคงที่ต่อเดือน คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก ราคาขายที่ทำกำไรสูงสุด ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "Slope of the demand curve (b) does not match Chapter 4 calculations or concepts.", "1": "Number of competitors is incorrect.", "2": "Monthly fixed cost deviates from the given values.", "3": "Profit-maximizing price is inconsistent with Target Return Pricing."}}, {"q_th": "ในสมการ Demand = 107.473 - 2.7636 × Price ตัวเลข -2.7636 หมายถึงอะไร?", "q_en": "In Demand = 107.473 - 2.7636 × Price, what does -2.7636 represent?", "opts": [{"th": "ต้นทุนผันแปรต่อหน่วย", "en": "Variable cost per unit"}, {"th": "จุดคุ้มทุนของกิจการ", "en": "Break-even point"}, {"th": "เมื่อราคาเพิ่มขึ้น 1 บาท ปริมาณอุปสงค์จะเพิ่มขึ้น 2.7636 หน่วย", "en": "For every 1 Baht increase, demand rises by 2.7636 units"}, {"th": "กำไรสุทธิต่อหน่วย", "en": "Net profit per unit"}, {"th": "เมื่อราคาเพิ่มขึ้น 1 บาท ปริมาณอุปสงค์จะลดลง 2.7636 หน่วย", "en": "For every 1 Baht increase in price, quantity demanded decreases by 2.7636 units"}], "ans": 4, "short_th": "ความชัน b = -2.7636 แสดงความสัมพันธ์ผกผันระหว่างราคากับปริมาณซื้อ", "short_en": "Slope b = -2.7636 shows demand drops by 2.7636 units per 1 Baht price hike.", "why_th": "ความชัน b = -2.7636 แสดงความสัมพันธ์ผกผันระหว่างราคากับปริมาณซื้อ", "why_en": "Slope b = -2.7636 shows demand drops by 2.7636 units per 1 Baht price hike.", "wrong_th": {"0": "ตัวเลือก ต้นทุนผันแปรต่อหน่วย ไม่ถูกต้องตามสมการ Target Return Pricing", "1": "ตัวเลือก จุดคุ้มทุนของกิจการ ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก เมื่อราคาเพิ่มขึ้น 1 บาท ปริมาณอุปสงค์จะเพิ่มขึ้น 2.7636 หน่วย ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก กำไรสุทธิต่อหน่วย คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "Variable cost per unit is inconsistent with Target Return Pricing.", "1": "Break-even point is incorrect.", "2": "For every 1 Baht increase, demand rises by 2.7636 units does not match Chapter 4 calculations or concepts.", "3": "Net profit per unit deviates from the given values."}}, {"q_th": "เหตุใดในการสำรวจอุปสงค์ตัวอย่าง (Table 4.4) จึงต้องแปลงค่าเฉลี่ยต่อคนให้เป็น 'Market Demand' ก่อนนำไปคำนวณใน Target Return Pricing?", "q_en": "Why must sample average demand (Table 4.4) be scaled up to 'Market Demand' before Target Return calculations?", "opts": [{"th": "เพราะสมการเชิงเส้นใช้ได้เฉพาะตัวเลขหลักแสนขึ้นไป", "en": "Because linear equations only accept numbers over 100,000"}, {"th": "เพื่อหลีกเลี่ยงการคำนวณต้นทุนผันแปร", "en": "To avoid calculating variable costs"}, {"th": "เพราะโปรแกรม Excel ไม่สามารถคำนวณทศนิยมได้", "en": "Because Excel cannot process decimals"}, {"th": "เพื่อทำให้ราคาขายสูงขึ้น 100 เท่า", "en": "To inflate the selling price 100-fold"}, {"th": "เพราะต้นทุนคงที่และต้นทุนการดำเนินงานที่จะนำมาหักลบเป็นต้นทุนสำหรับทั้งตลาด ไม่ใช่เฉพาะกลุ่มตัวอย่าง 400 คน", "en": "Because fixed and operating costs apply to the entire target market, not just the 400 survey respondents"}], "ans": 4, "short_th": "ต้นทุนรวมของบริษัทเกิดขึ้นเพื่อรองรับตลาดทั้งหมด", "short_en": "Company fixed/operating costs serve the whole market.", "why_th": "ต้นทุนรวมของบริษัทเกิดขึ้นเพื่อรองรับตลาดทั้งหมด", "why_en": "Company fixed/operating costs serve the whole market.", "wrong_th": {"0": "ตัวเลือก เพราะสมการเชิงเส้นใช้ได้เฉพาะตัวเลขหลักแสนขึ้นไป ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "1": "ตัวเลือก เพื่อหลีกเลี่ยงการคำนวณต้นทุนผันแปร ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก เพราะโปรแกรม Excel ไม่สามารถคำนวณทศนิยมได้ ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก เพื่อทำให้ราคาขายสูงขึ้น 100 เท่า คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "Because linear equations only accept numbers over 100,000 does not match Chapter 4 calculations or concepts.", "1": "To avoid calculating variable costs is incorrect.", "2": "Because Excel cannot process decimals is inconsistent with Target Return Pricing.", "3": "To inflate the selling price 100-fold deviates from the given values."}}, {"q_th": "จาก Table 4.6 หากธุรกิจมีเป้าหมาย 'รายได้สูงสุด' (Maximize Revenue) ควรตั้งราคาขายที่เท่าใด?", "q_en": "In Table 4.6, if the business aims to 'Maximize Revenue', which price should it set?", "opts": [{"th": "12 บาท (รายได้ 891.72 บาท)", "en": "12 Baht (revenue 891.72 Baht)"}, {"th": "19 บาท (รายได้สูงสุด 1,044.33 บาท)", "en": "19 Baht (max revenue 1,044.33 Baht)"}, {"th": "22 บาท (รายได้ 1,026.82 บาท)", "en": "22 Baht (revenue 1,026.82 Baht)"}, {"th": "35 บาท (รายได้ 376.15 บาท)", "en": "35 Baht (revenue 376.15 Baht)"}, {"th": "10 บาท (รายได้ 798.37 บาท)", "en": "10 Baht (revenue 798.37 Baht)"}], "ans": 1, "short_th": "19 บาท ให้รายได้สูงสุด 1,044.3274 บาท", "short_en": "19 Baht yields maximum revenue of 1,044.3274 Baht.", "why_th": "19 บาท ให้รายได้สูงสุด 1,044.3274 บาท", "why_en": "19 Baht yields maximum revenue of 1,044.3274 Baht.", "wrong_th": {"0": "ตัวเลือก 12 บาท (รายได้ 891.72 บาท) ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก 22 บาท (รายได้ 1,026.82 บาท) ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก 35 บาท (รายได้ 376.15 บาท) ไม่ถูกต้องตามสมการ Target Return Pricing", "4": "ตัวเลือก 10 บาท (รายได้ 798.37 บาท) คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "12 Baht (revenue 891.72 Baht) is incorrect.", "2": "22 Baht (revenue 1,026.82 Baht) does not match Chapter 4 calculations or concepts.", "3": "35 Baht (revenue 376.15 Baht) is inconsistent with Target Return Pricing.", "4": "10 Baht (revenue 798.37 Baht) deviates from the given values."}}, {"q_th": "จาก Table 4.6 หากธุรกิจต้องการ 'ส่วนแบ่งตลาดหรือจำนวนลูกค้ามากที่สุดโดยไม่ขาดทุน' ควรพิจารณาตั้งราคาใกล้เคียงระดับใด?", "q_en": "In Table 4.6, if the goal is maximizing customers/market share without incurring a loss, which price range is appropriate?", "opts": [{"th": "32 บาท", "en": "32 Baht"}, {"th": "28 บาท", "en": "28 Baht"}, {"th": "ประมาณ 12 บาทขึ้นไปเล็กน้อย (เป็นราคาต่ำสุดที่ยังทำกำไรได้)", "en": "Slightly above 12 Baht (the lowest profitable price point)"}, {"th": "10 บาท (ราคาต่ำสุดในตาราง)", "en": "10 Baht (lowest price in table)"}, {"th": "35 บาท (ราคาสูงสุดในตาราง)", "en": "35 Baht (highest price in table)"}], "ans": 2, "short_th": "12 บาทเป็นจุดเริ่มทำกำไร (20.17 บาท) และมีปริมาณซื้อสูงถึง 74.31 หน่วย", "short_en": "12 Baht is the lowest profitable price (20.17 Baht profit) with high demand (74.31 units).", "why_th": "12 บาทเป็นจุดเริ่มทำกำไร (20.17 บาท) และมีปริมาณซื้อสูงถึง 74.31 หน่วย", "why_en": "12 Baht is the lowest profitable price (20.17 Baht profit) with high demand (74.31 units).", "wrong_th": {"0": "ตัวเลือก 32 บาท ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 28 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก 10 บาท (ราคาต่ำสุดในตาราง) คลาดเคลื่อนจากข้อมูลโจทย์", "4": "ตัวเลือก 35 บาท (ราคาสูงสุดในตาราง) ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4"}, "wrong_en": {"0": "32 Baht is incorrect.", "1": "28 Baht is inconsistent with Target Return Pricing.", "3": "10 Baht (lowest price in table) deviates from the given values.", "4": "35 Baht (highest price in table) does not match Chapter 4 calculations or concepts."}}, {"q_th": "ช่วงราคาใดใน Table 4.6 ที่ธุรกิจมีกำไรเป็นบวก (อยู่ระหว่างจุด A และจุด C)?", "q_en": "Which price range in Table 4.6 generates positive profit (between Points A and C)?", "opts": [{"th": "10 บาท ถึง 11 บาท", "en": "10 Baht to 11 Baht"}, {"th": "12 บาท ถึง 32 บาท", "en": "12 Baht to 32 Baht"}, {"th": "33 บาท ถึง 35 บาท", "en": "33 Baht to 35 Baht"}, {"th": "เฉพาะราคา 22 บาทเท่านั้น", "en": "22 Baht only"}, {"th": "10 บาท ถึง 35 บาท", "en": "10 Baht to 35 Baht"}], "ans": 1, "short_th": "12 บาท (กำไร 20.17) ถึง 32 บาท (กำไร 14.02) ส่วน 10-11 และ 33-35 ขาดทุน", "short_en": "12 to 32 Baht is profitable; 10-11 and 33-35 incur losses.", "why_th": "12 บาท (กำไร 20.17) ถึง 32 บาท (กำไร 14.02) ส่วน 10-11 และ 33-35 ขาดทุน", "why_en": "12 to 32 Baht is profitable; 10-11 and 33-35 incur losses.", "wrong_th": {"0": "ตัวเลือก 10 บาท ถึง 11 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "2": "ตัวเลือก 33 บาท ถึง 35 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก เฉพาะราคา 22 บาทเท่านั้น ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก 10 บาท ถึง 35 บาท ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4"}, "wrong_en": {"0": "10 Baht to 11 Baht deviates from the given values.", "2": "33 Baht to 35 Baht is inconsistent with Target Return Pricing.", "3": "22 Baht only is incorrect.", "4": "10 Baht to 35 Baht does not match Chapter 4 calculations or concepts."}}, {"q_th": "เหตุใดในการเก็บข้อมูลเพื่อสร้างสมการอุปสงค์ (เช่น ตลาดน้ำหอมที่มีราคา 500–30,000 บาท) จึงไม่จำเป็นต้องสอบถามครบทุกบาททุกสตางค์?", "q_en": "When collecting data for a demand equation (e.g., perfumes priced 500–30,000 Baht), why is it unnecessary to survey every single price point?", "opts": [{"th": "เพราะกฎหมายห้ามถามเกิน 6 ข้อ", "en": "Because laws prohibit asking more than 6 questions"}, {"th": "เพราะผู้บริโภคจำราคาได้ไม่เกิน 2 ตัวเลข", "en": "Because consumers cannot remember more than two numbers"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะสมการอุปสงค์ใช้ได้เฉพาะตัวเลขลงท้ายด้วยศูนย์", "en": "Because demand equations only work with numbers ending in zero"}, {"th": "เพราะสามารถเลือกช่วงราคาตัวแทน (เช่น 6 ระดับราคา) เพื่อสร้างสมการ แล้วใช้สมการพยากรณ์อุปสงค์ที่ราคาใดก็ได้", "en": "Because selecting representative price points (e.g., 6 tiers) allows deriving an equation to estimate demand at any price"}], "ans": 4, "short_th": "เมื่อได้สมการแล้ว สามารถแทนค่า Price ใด ๆ เพื่อหา Demand ได้ทันที", "short_en": "Once derived, the equation predicts demand at any price.", "why_th": "เมื่อได้สมการแล้ว สามารถแทนค่า Price ใด ๆ เพื่อหา Demand ได้ทันที", "why_en": "Once derived, the equation predicts demand at any price.", "wrong_th": {"0": "ตัวเลือก เพราะกฎหมายห้ามถามเกิน 6 ข้อ ไม่ถูกต้องตามสมการ Target Return Pricing", "1": "ตัวเลือก เพราะผู้บริโภคจำราคาได้ไม่เกิน 2 ตัวเลข ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก เพราะสมการอุปสงค์ใช้ได้เฉพาะตัวเลขลงท้ายด้วยศูนย์ คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "Because laws prohibit asking more than 6 questions is inconsistent with Target Return Pricing.", "1": "Because consumers cannot remember more than two numbers does not match Chapter 4 calculations or concepts.", "2": "Exclude all data and price randomly is incorrect.", "3": "Because demand equations only work with numbers ending in zero deviates from the given values."}}, {"q_th": "สมการต้นทุนแบบพหุนาม (Polynomial Cost Equation) ที่ผู้เขียนกล่าวถึงในบทที่ 4.3 มีรูปแบบอย่างไร?", "q_en": "What is the form of the polynomial cost equation mentioned in Section 4.3?", "opts": [{"th": "Cost = a + b × Price", "en": "Cost = a + b × Price"}, {"th": "Price = Cost / (1 - Markup)", "en": "Price = Cost / (1 - Markup)"}, {"th": "Profit = Revenue - Tax", "en": "Profit = Revenue - Tax"}, {"th": "TR = Price × Quantity", "en": "TR = Price × Quantity"}, {"th": "Cost = ax³ + ax² + ax + a", "en": "Cost = ax³ + ax² + ax + a"}], "ans": 4, "short_th": "สมการพหุนามกำลังสามสะท้อนต้นทุนที่เปลี่ยนตามระดับการผลิตจริง", "short_en": "Cubic polynomial reflects non-linear real-world cost behavior.", "why_th": "สมการพหุนามกำลังสามสะท้อนต้นทุนที่เปลี่ยนตามระดับการผลิตจริง", "why_en": "Cubic polynomial reflects non-linear real-world cost behavior.", "wrong_th": {"0": "ตัวเลือก Cost = a + b × Price ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "1": "ตัวเลือก Price = Cost / (1 - Markup) คลาดเคลื่อนจากข้อมูลโจทย์", "2": "ตัวเลือก Profit = Revenue - Tax ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก TR = Price × Quantity ไม่ถูกต้องตามสมการ Target Return Pricing"}, "wrong_en": {"0": "Cost = a + b × Price does not match Chapter 4 calculations or concepts.", "1": "Price = Cost / (1 - Markup) deviates from the given values.", "2": "Profit = Revenue - Tax is incorrect.", "3": "TR = Price × Quantity is inconsistent with Target Return Pricing."}}, {"q_th": "ใน Table 4.7 เหตุใดต้นทุนผันแปรต่อหน่วยในช่วงผลิต 26–50 หน่วย (3 บาท/หน่วย) จึงต่ำกว่าช่วง 0–25 หน่วย (5 บาท/หน่วย)?", "q_en": "In Table 4.7, why is unit variable cost lower in the 26–50 unit tier (3 Baht) than in the 0–25 unit tier (5 Baht)?", "opts": [{"th": "เพราะต้นทุนคงที่หายไปในช่วงนี้", "en": "Because fixed costs vanish in this tier"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะวัตถุดิบหมดอายุจึงได้ส่วนลด", "en": "Because expired raw materials are discounted"}, {"th": "เพราะไม่ต้องจ่ายค่าแรงพนักงานในช่วง 26–50 หน่วย", "en": "Because workers are unpaid in the 26-50 tier"}, {"th": "เพราะประสิทธิภาพการผลิตและการใช้ทรัพยากรดีขึ้นเมื่อปริมาณผลิตเพิ่มขึ้นในระดับที่เหมาะสม", "en": "Because production efficiency and resource utilization improve at higher moderate volumes"}], "ans": 4, "short_th": "เกิดการประหยัดและประสิทธิภาพการผลิตที่ดีขึ้นก่อนถึงขีดจำกัดเครื่องจักร", "short_en": "Improved production efficiency before hitting capacity limits.", "why_th": "เกิดการประหยัดและประสิทธิภาพการผลิตที่ดีขึ้นก่อนถึงขีดจำกัดเครื่องจักร", "why_en": "Improved production efficiency before hitting capacity limits.", "wrong_th": {"0": "ตัวเลือก เพราะต้นทุนคงที่หายไปในช่วงนี้ ไม่ถูกต้องตามสมการ Target Return Pricing", "1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก เพราะวัตถุดิบหมดอายุจึงได้ส่วนลด ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4", "3": "ตัวเลือก เพราะไม่ต้องจ่ายค่าแรงพนักงานในช่วง 26–50 หน่วย คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "Because fixed costs vanish in this tier is inconsistent with Target Return Pricing.", "1": "Exclude all data and price randomly is incorrect.", "2": "Because expired raw materials are discounted does not match Chapter 4 calculations or concepts.", "3": "Because workers are unpaid in the 26-50 tier deviates from the given values."}}, {"q_th": "ใน Table 4.7 เมื่อปริมาณผลิตเกิน 50 หน่วย เหตุใดต้นทุนจึงพุ่งสูงขึ้นอย่างมาก (FC = 750, VC = 6)?", "q_en": "In Table 4.7, why do costs jump sharply above 50 units (FC = 750, VC = 6)?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะภาษีสรรพสามิตเพิ่มขึ้น 500%", "en": "Because excise tax jumps 500%"}, {"th": "เพราะราคาขายลดลงเหลือ 0 บาท", "en": "Because selling price drops to zero"}, {"th": "เพราะลูกค้าขอคืนสินค้าทั้งหมด", "en": "Because customers return all items"}, {"th": "ต้องซื้ออุปกรณ์การผลิตเพิ่ม (FC เพิ่ม 250 บาท) และเกิดความสูญเสีย/ควบคุมการผลิตได้ยากขึ้น (VC เพิ่มเป็น 6 บาท)", "en": "Requires purchasing extra equipment (+250 Baht FC) and causes higher waste/inefficiency (6 Baht VC)"}], "ans": 4, "short_th": "กำลังการผลิตเดิมรองรับได้ถึง 50 หน่วย เกินกว่านั้นต้องลงทุนเพิ่มและมีของเสียมากขึ้น", "short_en": "Existing capacity caps at 50 units; exceeding it adds equipment FC and waste VC.", "why_th": "กำลังการผลิตเดิมรองรับได้ถึง 50 หน่วย เกินกว่านั้นต้องลงทุนเพิ่มและมีของเสียมากขึ้น", "why_en": "Existing capacity caps at 50 units; exceeding it adds equipment FC and waste VC.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก เพราะภาษีสรรพสามิตเพิ่มขึ้น 500% คลาดเคลื่อนจากข้อมูลโจทย์", "2": "ตัวเลือก เพราะราคาขายลดลงเหลือ 0 บาท ไม่ถูกต้องตามสมการ Target Return Pricing", "3": "ตัวเลือก เพราะลูกค้าขอคืนสินค้าทั้งหมด ไม่ตรงกับหลักการหรือการคำนวณของบทที่ 4"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Because excise tax jumps 500% deviates from the given values.", "2": "Because selling price drops to zero is inconsistent with Target Return Pricing.", "3": "Because customers return all items does not match Chapter 4 calculations or concepts."}}, {"q_th": "ธุรกิจสายการบินหรือโรงแรมที่มีต้นทุนคงที่สูงมาก (High Fixed-Cost Industry) มักเลือกราคาในตาราง Target Return Pricing ตามเป้าหมายข้อใดในระยะสั้น?", "q_en": "Airlines and hotels—which have very high fixed costs—often select a price in Target Return Pricing aimed at which objective?", "opts": [{"th": "ตั้งราคาสูงสุดที่ขายได้เพียง 1 ที่นั่งต่อเที่ยวบิน", "en": "Set the highest price selling only 1 seat per flight"}, {"th": "ไม่คำนวณสมการอุปสงค์และตั้งราคาเท่ากันทุกฤดูกาล", "en": "Ignore demand and keep prices rigid year-round"}, {"th": "ขายต่ำกว่าต้นทุนผันแปรทุกที่นั่งตลอดทั้งปี", "en": "Sell below variable cost year-round"}, {"th": "Maximize Revenue (รายได้สูงสุด) เพื่อสร้างกระแสเงินสดหมุนเวียนมาครอบคลุมต้นทุนคงที่ก้อนใหญ่", "en": "Maximize Revenue to generate strong cash inflows covering heavy fixed overhead"}, {"th": "ตั้งราคาเท่ากับต้นทุนผันแปร 0 บาท", "en": "Price at 0 Baht variable cost"}], "ans": 3, "short_th": "Maximize Revenue (รายได้สูงสุด) เพื่อรองรับภาระต้นทุนคงที่สูง", "short_en": "Maximize Revenue to cover heavy fixed-cost structures.", "why_th": "ตามที่เชื่อมโยงกับบทที่ 2 และ 4 อุตสาหกรรมที่มีต้นทุนคงที่สูงมักเน้นจุดราคาที่ทำรายได้รวมสูงสุด (TR Peak เช่น 19 บาทใน Table 4.6) เพื่อนำเงินสดมาหมุนเวียน", "why_en": "High-fixed-cost industries often prioritize the revenue-maximizing price (TR peak, e.g., 19 Baht in Table 4.6) to maximize cash inflow.", "wrong_th": {"0": "ยอดขายน้อยเกินไปจนไม่คุ้มต้นทุนคงที่มหาศาล", "1": "ธุรกิจที่มีต้นทุนคงที่สูงต้องบริหารรายได้ตามดีมานด์", "2": "ทำให้ขาดทุนเงินสดทุกเที่ยวบิน", "4": "ไม่สมเหตุสมผลทางธุรกิจ"}, "wrong_en": {"0": "Far too little volume to cover massive fixed overhead.", "1": "High-fixed-cost firms actively manage revenue across demand tiers.", "2": "Causes cash losses on every flight.", "4": "Financially unviable."}}];</script>
     
   </main>
@@ -2426,8 +2427,19 @@ body {
       if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
     }
 
+    function reorderBilingualContent(root) {
+      const scope = root || document;
+      scope.querySelectorAll('.th-text').forEach(th => {
+        const en = th.nextElementSibling;
+        if (en && en.classList.contains('en-text')) {
+          th.parentNode.insertBefore(en, th);
+        }
+      });
+    }
+
     // Language Toggle (Both / TH / EN)
     window.setLang = function(mode, save = true) {
+      reorderBilingualContent(document);
       document.body.classList.remove('lang-th', 'lang-en');
       if (mode === 'th') document.body.classList.add('lang-th');
       if (mode === 'en') document.body.classList.add('lang-en');
@@ -2557,6 +2569,7 @@ body {
       }
 
       fb.innerHTML = html;
+      reorderBilingualContent(fb);
       fb.classList.add('show');
     }
 
@@ -2600,15 +2613,100 @@ body {
         </div>`;
       }).join('');
 
+      reorderBilingualContent(container);
       Object.keys(saved).forEach(k => {
         renderFeedback(parseInt(k, 10), saved[k]);
       });
       updateScoreBoard();
     };
 
+    function renderFillBlanks() {
+      const questions = window.FILL_BLANK_DATA;
+      const quizSection = document.getElementById('quiz-section');
+      if (!Array.isArray(questions) || !questions.length || !quizSection ||
+          document.getElementById('fill-blank-section')) return;
+
+      const section = document.createElement('section');
+      section.className = 'card';
+      section.id = 'fill-blank-section';
+      section.innerHTML = '<h2>✍️ Fill in the Blank Practice / แบบฝึกหัดเติมคำ</h2>' +
+        '<p><span class="en-text">Complete each sentence. English appears first, followed by a Thai translation. Answers may be entered in either language.</span>' +
+        '<span class="th-text">เติมคำในแต่ละประโยค โดยแสดงภาษาอังกฤษก่อนคำแปลไทย พิมพ์คำตอบได้ทั้งภาษาอังกฤษหรือภาษาไทย</span></p>' +
+        '<p class="fill-blank-score" id="fill-blank-score" aria-live="polite"></p>' +
+        '<div id="fill-blank-container"></div>';
+      quizSection.parentNode.insertBefore(section, quizSection);
+
+      const container = section.querySelector('#fill-blank-container');
+      const score = section.querySelector('#fill-blank-score');
+      const results = [];
+
+      function normalizeAnswer(value) {
+        return String(value || '').normalize('NFKC').toLocaleLowerCase()
+          .replace(/[^\p{L}\p{N}]/gu, '');
+      }
+
+      function updateScore() {
+        const answered = results.filter(result => result !== undefined).length;
+        const correct = results.filter(result => result === true).length;
+        score.innerHTML = '<span class="en-text">Score: ' + correct + '/' + questions.length +
+          ' correct · ' + answered + '/' + questions.length + ' answered</span>' +
+          '<span class="th-text">คะแนน: ถูก ' + correct + '/' + questions.length +
+          ' ข้อ · ตอบแล้ว ' + answered + '/' + questions.length + ' ข้อ</span>';
+      }
+
+      questions.forEach((question, index) => {
+        const card = document.createElement('article');
+        card.className = 'fill-blank-card';
+        card.innerHTML = '<div class="q-title"><span class="q-num">Q' + (index + 1) + '</span>' +
+          '<div class="fill-blank-prompts"><div class="en-text">' + question.en + '</div>' +
+          '<div class="th-text">' + question.th + '</div></div></div>' +
+          '<label class="fill-blank-entry"><span class="en-text">Your answer</span>' +
+          '<span class="th-text">คำตอบของคุณ</span><input type="text" autocomplete="off" ' +
+          'aria-label="Answer to fill-in-the-blank question ' + (index + 1) + '"></label>' +
+          '<button type="button" class="btn btn-primary fill-blank-check">Check answer / ตรวจคำตอบ</button>' +
+          '<div class="fill-blank-feedback" aria-live="polite"></div>';
+
+        const input = card.querySelector('input');
+        const checkButton = card.querySelector('.fill-blank-check');
+        const feedback = card.querySelector('.fill-blank-feedback');
+
+        function checkAnswer() {
+          const entered = normalizeAnswer(input.value);
+          if (!entered) {
+            feedback.innerHTML = '<span class="en-text">Type an answer first.</span>' +
+              '<span class="th-text">กรุณาพิมพ์คำตอบก่อน</span>';
+            reorderBilingualContent(feedback);
+            input.focus();
+            return;
+          }
+          const accepted = question.answers.map(normalizeAnswer);
+          const correct = accepted.includes(entered);
+          results[index] = correct;
+          card.classList.toggle('answered-correct', correct);
+          card.classList.toggle('answered-wrong', !correct);
+          feedback.innerHTML = correct
+            ? '<strong class="en-text">✅ Correct!</strong><strong class="th-text">✅ ถูกต้อง!</strong>'
+            : '<span class="en-text">Answer: <strong>' + question.answerEn + '</strong></span>' +
+              '<span class="th-text">คำตอบ: <strong>' + question.answerTh + '</strong></span>';
+          reorderBilingualContent(feedback);
+          updateScore();
+        }
+
+        checkButton.addEventListener('click', checkAnswer);
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') checkAnswer();
+        });
+        container.appendChild(card);
+      });
+
+      reorderBilingualContent(section);
+      updateScore();
+    }
+
     if (window.QUIZ_DATA) {
       window.renderQuiz();
     }
+    renderFillBlanks();
 
     if (chapterId === 'hub') {
       try {
@@ -2629,12 +2727,9 @@ body {
   } else {
     initApp();
   }
-})();
-</script>
+})();</script>
 
-<script>
-
-/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
+<script>/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
 (function() {
   function initGoodNotes() {
     if (document.getElementById('gn-toolbar')) return;
@@ -2650,6 +2745,9 @@ body {
     let color = '#ef4444';
     let size = 4;
     let isDrawing = false;
+    let strokeFrame = 0;
+    let renderedPointCount = 0;
+    let canvasScale = 1;
     let currentStroke = null;
     let strokes = [];
     let stickers = [];
@@ -2787,16 +2885,21 @@ body {
     function resizeCanvas() {
       const { w, h } = getDocSize();
       const dpr = window.devicePixelRatio || 1;
+      const scale = Math.min(dpr, Math.sqrt(16000000 / Math.max(1, w * h)));
+      const pixelWidth = Math.max(1, Math.round(w * scale));
+      const pixelHeight = Math.max(1, Math.round(h * scale));
+      const changed = canvas.width !== pixelWidth || canvas.height !== pixelHeight ||
+        canvas.style.width !== w + 'px' || canvas.style.height !== h + 'px' ||
+        canvasScale !== scale;
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       stickerLayer.style.width = w + 'px';
       stickerLayer.style.height = h + 'px';
-      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      redrawAll();
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+      canvasScale = scale;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      if (changed) redrawAll();
     }
 
     function drawStroke(s) {
@@ -2831,8 +2934,44 @@ body {
       ctx.restore();
     }
 
+    function drawStrokeSegment(s, startIndex) {
+      const points = s.points;
+      if (!points || points.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (s.tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = s.size * 3.8;
+      } else if (s.tool === 'highlighter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 0.34;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size * 4.5;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1.0;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size;
+      }
+      const first = points[Math.min(startIndex, points.length - 1)];
+      ctx.beginPath();
+      ctx.moveTo(first.x, first.y);
+      for (let i = Math.max(startIndex + 1, 1); i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      if (points.length === 1) {
+        ctx.lineTo(first.x + 0.1, first.y + 0.1);
+      }
+      ctx.stroke();
+      ctx.restore();
+      renderedPointCount = points.length;
+    }
+
     function redrawAll() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const { w, h } = getDocSize();
+      ctx.clearRect(0, 0, w, h);
       for (const s of strokes) drawStroke(s);
       if (currentStroke) drawStroke(currentStroke);
     }
@@ -2850,23 +2989,38 @@ body {
       canvas.setPointerCapture(e.pointerId);
       isDrawing = true;
       currentStroke = { tool: mode, color, size: Number(size), points: [getDocPoint(e)] };
-      redrawAll();
+      renderedPointCount = 0;
+      drawStrokeSegment(currentStroke, 0);
     });
 
     canvas.addEventListener('pointermove', (e) => {
       if (!isDrawing || !currentStroke) return;
       e.preventDefault();
       currentStroke.points.push(getDocPoint(e));
-      redrawAll();
+      if (!strokeFrame) {
+        strokeFrame = requestAnimationFrame(() => {
+          strokeFrame = 0;
+          if (currentStroke && renderedPointCount < currentStroke.points.length) {
+            drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+          }
+        });
+      }
     });
 
     function finishStroke() {
       if (!isDrawing) return;
       isDrawing = false;
       if (currentStroke) {
+        if (strokeFrame) {
+          cancelAnimationFrame(strokeFrame);
+          strokeFrame = 0;
+        }
+        if (renderedPointCount < currentStroke.points.length) {
+          drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+        }
         strokes.push(currentStroke);
         currentStroke = null;
-        redrawAll();
+        renderedPointCount = 0;
         saveState();
       }
     }
@@ -3092,12 +3246,20 @@ body {
     });
 
     // Keep canvas aligned when sections/answers expand or collapse
+    let resizeFrame = 0;
+    function scheduleCanvasResize() {
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resizeCanvas();
+      });
+    }
     if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => resizeCanvas());
+      const ro = new ResizeObserver(scheduleCanvasResize);
       ro.observe(document.body);
     }
-    window.addEventListener('resize', resizeCanvas);
-    setTimeout(resizeCanvas, 400);
+    window.addEventListener('resize', scheduleCanvasResize);
+    setTimeout(scheduleCanvasResize, 400);
 
     openDB().then(() => loadState());
   }
@@ -3107,8 +3269,6 @@ body {
   } else {
     initGoodNotes();
   }
-})();
-
-</script>
+})();</script>
 </body>
 </html>

@@ -690,9 +690,9 @@ body {
       <span>Bilingual Study &amp; Exam Hub</span>
     </a>
     <div class="controls">
-      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇹🇭+🇬🇧 2 ภาษา</button>
-      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
+      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇬🇧+🇹🇭 Bilingual</button>
       <button type="button" class="btn" data-lang-btn="en" onclick="setLang('en')">🇬🇧 EN</button>
+      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
       <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
     </div>
   </header>
@@ -934,8 +934,19 @@ body {
       if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
     }
 
+    function reorderBilingualContent(root) {
+      const scope = root || document;
+      scope.querySelectorAll('.th-text').forEach(th => {
+        const en = th.nextElementSibling;
+        if (en && en.classList.contains('en-text')) {
+          th.parentNode.insertBefore(en, th);
+        }
+      });
+    }
+
     // Language Toggle (Both / TH / EN)
     window.setLang = function(mode, save = true) {
+      reorderBilingualContent(document);
       document.body.classList.remove('lang-th', 'lang-en');
       if (mode === 'th') document.body.classList.add('lang-th');
       if (mode === 'en') document.body.classList.add('lang-en');
@@ -1065,6 +1076,7 @@ body {
       }
 
       fb.innerHTML = html;
+      reorderBilingualContent(fb);
       fb.classList.add('show');
     }
 
@@ -1108,15 +1120,100 @@ body {
         </div>`;
       }).join('');
 
+      reorderBilingualContent(container);
       Object.keys(saved).forEach(k => {
         renderFeedback(parseInt(k, 10), saved[k]);
       });
       updateScoreBoard();
     };
 
+    function renderFillBlanks() {
+      const questions = window.FILL_BLANK_DATA;
+      const quizSection = document.getElementById('quiz-section');
+      if (!Array.isArray(questions) || !questions.length || !quizSection ||
+          document.getElementById('fill-blank-section')) return;
+
+      const section = document.createElement('section');
+      section.className = 'card';
+      section.id = 'fill-blank-section';
+      section.innerHTML = '<h2>✍️ Fill in the Blank Practice / แบบฝึกหัดเติมคำ</h2>' +
+        '<p><span class="en-text">Complete each sentence. English appears first, followed by a Thai translation. Answers may be entered in either language.</span>' +
+        '<span class="th-text">เติมคำในแต่ละประโยค โดยแสดงภาษาอังกฤษก่อนคำแปลไทย พิมพ์คำตอบได้ทั้งภาษาอังกฤษหรือภาษาไทย</span></p>' +
+        '<p class="fill-blank-score" id="fill-blank-score" aria-live="polite"></p>' +
+        '<div id="fill-blank-container"></div>';
+      quizSection.parentNode.insertBefore(section, quizSection);
+
+      const container = section.querySelector('#fill-blank-container');
+      const score = section.querySelector('#fill-blank-score');
+      const results = [];
+
+      function normalizeAnswer(value) {
+        return String(value || '').normalize('NFKC').toLocaleLowerCase()
+          .replace(/[^\p{L}\p{N}]/gu, '');
+      }
+
+      function updateScore() {
+        const answered = results.filter(result => result !== undefined).length;
+        const correct = results.filter(result => result === true).length;
+        score.innerHTML = '<span class="en-text">Score: ' + correct + '/' + questions.length +
+          ' correct · ' + answered + '/' + questions.length + ' answered</span>' +
+          '<span class="th-text">คะแนน: ถูก ' + correct + '/' + questions.length +
+          ' ข้อ · ตอบแล้ว ' + answered + '/' + questions.length + ' ข้อ</span>';
+      }
+
+      questions.forEach((question, index) => {
+        const card = document.createElement('article');
+        card.className = 'fill-blank-card';
+        card.innerHTML = '<div class="q-title"><span class="q-num">Q' + (index + 1) + '</span>' +
+          '<div class="fill-blank-prompts"><div class="en-text">' + question.en + '</div>' +
+          '<div class="th-text">' + question.th + '</div></div></div>' +
+          '<label class="fill-blank-entry"><span class="en-text">Your answer</span>' +
+          '<span class="th-text">คำตอบของคุณ</span><input type="text" autocomplete="off" ' +
+          'aria-label="Answer to fill-in-the-blank question ' + (index + 1) + '"></label>' +
+          '<button type="button" class="btn btn-primary fill-blank-check">Check answer / ตรวจคำตอบ</button>' +
+          '<div class="fill-blank-feedback" aria-live="polite"></div>';
+
+        const input = card.querySelector('input');
+        const checkButton = card.querySelector('.fill-blank-check');
+        const feedback = card.querySelector('.fill-blank-feedback');
+
+        function checkAnswer() {
+          const entered = normalizeAnswer(input.value);
+          if (!entered) {
+            feedback.innerHTML = '<span class="en-text">Type an answer first.</span>' +
+              '<span class="th-text">กรุณาพิมพ์คำตอบก่อน</span>';
+            reorderBilingualContent(feedback);
+            input.focus();
+            return;
+          }
+          const accepted = question.answers.map(normalizeAnswer);
+          const correct = accepted.includes(entered);
+          results[index] = correct;
+          card.classList.toggle('answered-correct', correct);
+          card.classList.toggle('answered-wrong', !correct);
+          feedback.innerHTML = correct
+            ? '<strong class="en-text">✅ Correct!</strong><strong class="th-text">✅ ถูกต้อง!</strong>'
+            : '<span class="en-text">Answer: <strong>' + question.answerEn + '</strong></span>' +
+              '<span class="th-text">คำตอบ: <strong>' + question.answerTh + '</strong></span>';
+          reorderBilingualContent(feedback);
+          updateScore();
+        }
+
+        checkButton.addEventListener('click', checkAnswer);
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') checkAnswer();
+        });
+        container.appendChild(card);
+      });
+
+      reorderBilingualContent(section);
+      updateScore();
+    }
+
     if (window.QUIZ_DATA) {
       window.renderQuiz();
     }
+    renderFillBlanks();
 
     if (chapterId === 'hub') {
       try {
@@ -1137,12 +1234,9 @@ body {
   } else {
     initApp();
   }
-})();
-</script>
+})();</script>
 
-<script>
-
-/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
+<script>/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
 (function() {
   function initGoodNotes() {
     if (document.getElementById('gn-toolbar')) return;
@@ -1158,6 +1252,9 @@ body {
     let color = '#ef4444';
     let size = 4;
     let isDrawing = false;
+    let strokeFrame = 0;
+    let renderedPointCount = 0;
+    let canvasScale = 1;
     let currentStroke = null;
     let strokes = [];
     let stickers = [];
@@ -1295,16 +1392,21 @@ body {
     function resizeCanvas() {
       const { w, h } = getDocSize();
       const dpr = window.devicePixelRatio || 1;
+      const scale = Math.min(dpr, Math.sqrt(16000000 / Math.max(1, w * h)));
+      const pixelWidth = Math.max(1, Math.round(w * scale));
+      const pixelHeight = Math.max(1, Math.round(h * scale));
+      const changed = canvas.width !== pixelWidth || canvas.height !== pixelHeight ||
+        canvas.style.width !== w + 'px' || canvas.style.height !== h + 'px' ||
+        canvasScale !== scale;
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       stickerLayer.style.width = w + 'px';
       stickerLayer.style.height = h + 'px';
-      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      redrawAll();
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+      canvasScale = scale;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      if (changed) redrawAll();
     }
 
     function drawStroke(s) {
@@ -1339,8 +1441,44 @@ body {
       ctx.restore();
     }
 
+    function drawStrokeSegment(s, startIndex) {
+      const points = s.points;
+      if (!points || points.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (s.tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = s.size * 3.8;
+      } else if (s.tool === 'highlighter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 0.34;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size * 4.5;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1.0;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size;
+      }
+      const first = points[Math.min(startIndex, points.length - 1)];
+      ctx.beginPath();
+      ctx.moveTo(first.x, first.y);
+      for (let i = Math.max(startIndex + 1, 1); i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      if (points.length === 1) {
+        ctx.lineTo(first.x + 0.1, first.y + 0.1);
+      }
+      ctx.stroke();
+      ctx.restore();
+      renderedPointCount = points.length;
+    }
+
     function redrawAll() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const { w, h } = getDocSize();
+      ctx.clearRect(0, 0, w, h);
       for (const s of strokes) drawStroke(s);
       if (currentStroke) drawStroke(currentStroke);
     }
@@ -1358,23 +1496,38 @@ body {
       canvas.setPointerCapture(e.pointerId);
       isDrawing = true;
       currentStroke = { tool: mode, color, size: Number(size), points: [getDocPoint(e)] };
-      redrawAll();
+      renderedPointCount = 0;
+      drawStrokeSegment(currentStroke, 0);
     });
 
     canvas.addEventListener('pointermove', (e) => {
       if (!isDrawing || !currentStroke) return;
       e.preventDefault();
       currentStroke.points.push(getDocPoint(e));
-      redrawAll();
+      if (!strokeFrame) {
+        strokeFrame = requestAnimationFrame(() => {
+          strokeFrame = 0;
+          if (currentStroke && renderedPointCount < currentStroke.points.length) {
+            drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+          }
+        });
+      }
     });
 
     function finishStroke() {
       if (!isDrawing) return;
       isDrawing = false;
       if (currentStroke) {
+        if (strokeFrame) {
+          cancelAnimationFrame(strokeFrame);
+          strokeFrame = 0;
+        }
+        if (renderedPointCount < currentStroke.points.length) {
+          drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+        }
         strokes.push(currentStroke);
         currentStroke = null;
-        redrawAll();
+        renderedPointCount = 0;
         saveState();
       }
     }
@@ -1600,12 +1753,20 @@ body {
     });
 
     // Keep canvas aligned when sections/answers expand or collapse
+    let resizeFrame = 0;
+    function scheduleCanvasResize() {
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resizeCanvas();
+      });
+    }
     if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => resizeCanvas());
+      const ro = new ResizeObserver(scheduleCanvasResize);
       ro.observe(document.body);
     }
-    window.addEventListener('resize', resizeCanvas);
-    setTimeout(resizeCanvas, 400);
+    window.addEventListener('resize', scheduleCanvasResize);
+    setTimeout(scheduleCanvasResize, 400);
 
     openDB().then(() => loadState());
   }
@@ -1615,8 +1776,6 @@ body {
   } else {
     initGoodNotes();
   }
-})();
-
-</script>
+})();</script>
 </body>
 </html>

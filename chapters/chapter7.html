@@ -745,9 +745,9 @@ body {
       <span>Bilingual Study &amp; Exam Hub</span>
     </a>
     <div class="controls">
-      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇹🇭+🇬🇧 2 ภาษา</button>
-      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
+      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇬🇧+🇹🇭 Bilingual</button>
       <button type="button" class="btn" data-lang-btn="en" onclick="setLang('en')">🇬🇧 EN</button>
+      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
       <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
     </div>
   </header>
@@ -2376,6 +2376,7 @@ body {
           <div class="feedback-box" id="fb-29"></div>
         </div></div>
     </section>
+    <script src="../fill-blank-data.js"></script>
     <script>window.QUIZ_DATA = [{"q_th": "ในแบบจำลอง Gabor-Granger หากผู้สัมภาษณ์เริ่มต้นถามที่ราคา 500 บาท และผู้ตอบให้คะแนนความน่าจะเป็นในการซื้อระดับ '3 (ปานกลาง)' ผู้สัมภาษณ์ต้องดำเนินการอย่างไรในคำถามถัดไป?", "q_en": "In the Gabor-Granger model, if the interviewer starts at 500 Baht and the respondent rates purchase likelihood as '3 (Moderate)', what must happen next?", "opts": [{"th": "เปลี่ยนไปถามคำถาม Van Westendorp 4 ข้อแทน", "en": "Switch to the 4 van Westendorp questions"}, {"th": "ปรับราคาให้สูงขึ้นเป็น 600 บาททันที", "en": "Raise the price to 600 Baht immediately"}, {"th": "ตัดข้อมูลผู้ตอบรายนี้ออกจากการวิเคราะห์ทันที", "en": "Exclude this respondent immediately"}, {"th": "หยุดถามและบันทึก 500 บาทเป็นราคาสูงสุดที่ซื้อได้", "en": "Stop and record 500 Baht as the highest purchase price"}, {"th": "ปรับราคาให้ต่ำลง (เช่น เหลือ 400 บาท) แล้วถามซ้ำ เพราะคะแนน 1–3 จัดอยู่ในกลุ่มโอกาสซื้อต่ำ/ยังไม่ซื้อ", "en": "Lower the price (e.g., to 400 Baht) and ask again, because scores 1–3 classify as non-purchase"}], "ans": 4, "short_th": "คะแนน 1–3 = ไม่ซื้อ → ต้องปรับราคาลงแล้วถามซ้ำ", "short_en": "Scores 1–3 = Non-purchase → lower the price and re-ask.", "why_th": "ตามเกณฑ์ของบทที่ 7.1 คะแนน 1, 2 และ 3 ถือว่าโอกาสซื้อไม่สูงพอ ต้องปรับราคาลงจนกว่าผู้ตอบจะให้ 4 หรือ 5 (หรือถึงราคาขั้นต่ำ)", "why_en": "Per Section 7.1, ratings of 1, 2, or 3 require lowering the price until the respondent rates 4 or 5 (or hits the floor price).", "wrong_th": {"0": "คนละโมเดลกัน", "1": "ปรับราคาขึ้นเฉพาะเมื่อผู้ตอบให้คะแนน 4 หรือ 5 เท่านั้น", "2": "จะตัดออกก็ต่อเมื่อลดถึงราคาขั้นต่ำแล้วยังตอบ 1–3", "3": "คะแนน 3 ยังไม่ถือว่าซื้อ จึงบันทึก 500 บาทไม่ได้"}, "wrong_en": {"0": "That is a separate model.", "1": "Price is raised only when the respondent rates 4 or 5.", "2": "Exclusion occurs only if they still rate 1–3 at the minimum floor price.", "3": "Score 3 is not a confirmed purchase, so 500 Baht cannot be recorded."}}, {"q_th": "ในการเก็บข้อมูลด้วยสเกล 5 ระดับของ Gabor-Granger Model (คะแนน 1–5) คะแนนระดับใดถือว่าผู้ตอบ 'มีโอกาสซื้อสูง (ซื้อ)' และผู้สัมภาษณ์ต้องทำอย่างไรต่อ?", "q_en": "In Gabor-Granger data collection using a 5-point scale (1–5), which scores indicate high purchase likelihood, and what is the interviewer's next action?", "opts": [{"th": "คะแนน 4 หรือ 5 — ผู้สัมภาษณ์ต้องปรับราคาให้สูงขึ้นแล้วถามซ้ำจนกว่าผู้ตอบจะเปลี่ยนไปตอบ 1, 2 หรือ 3", "en": "Scores 4 or 5 — the interviewer raises the price and asks again until the respondent switches to 1, 2, or 3"}, {"th": "คะแนน 1 เท่านั้น — บันทึกเป็นราคาสูงสุดที่ซื้อได้", "en": "Score 1 only — record as the highest acceptable price"}, {"th": "คะแนน 1 หรือ 2 — ผู้สัมภาษณ์ต้องปรับราคาให้สูงขึ้นทันที", "en": "Scores 1 or 2 — the interviewer immediately raises the price"}, {"th": "คะแนน 3, 4 หรือ 5 — ผู้สัมภาษณ์หยุดถามทันทีโดยไม่ขยับราคา", "en": "Scores 3, 4, or 5 — stop immediately without testing higher prices"}, {"th": "คะแนน 5 เท่านั้น — ต้องลดราคาลงครึ่งหนึ่ง", "en": "Score 5 only — cut price in half"}], "ans": 0, "short_th": "ตอบ 4 หรือ 5 = ซื้อ → ขยับราคาขึ้นถามต่อจนกว่าจะตอบ 1, 2 หรือ 3", "short_en": "Rating 4 or 5 = Buy → raise test price until respondent switches to 1, 2, or 3.", "why_th": "คะแนน 4 (ค่อนข้างมาก) และ 5 (มากที่สุด) ถือว่ามีโอกาสซื้อสูง จึงเพิ่มราคาทดสอบจนกว่าจะเจอจุดที่ผู้ตอบเปลี่ยนเป็น 1–3 แล้วบันทึกราคาสุดท้ายที่ตอบ 4 หรือ 5", "why_en": "Ratings 4 and 5 indicate high purchase probability; the interviewer raises price until the rating drops to 1–3, recording the last 4/5 price.", "wrong_th": {"1": "คะแนน 1 คือโอกาสซื้อน้อยที่สุด", "2": "คะแนน 1, 2, 3 แปลว่าโอกาสซื้อต่ำ (ไม่ซื้อ) ต้องปรับราคาลง", "3": "คะแนน 3 จัดอยู่ในกลุ่มไม่ซื้อ และหากตอบ 4 หรือ 5 ต้องขยับราคาขึ้นเพื่อหาเพดานสูงสุด", "4": "ทั้งคะแนน 4 และ 5 ถือว่าซื้อ และต้องเพิ่มราคาทดสอบต่อ"}, "wrong_en": {"1": "Score 1 is least likely to buy.", "2": "Scores 1–3 indicate low purchase likelihood, requiring a price drop.", "3": "3 counts as non-purchase, and 4–5 requires testing higher prices.", "4": "Both 4 and 5 count as purchase and trigger higher test prices."}}, {"q_th": "หากผู้ตอบแบบสอบถามเริ่มต้นที่ 500 บาท แล้วตอบ 1, 2 หรือ 3 จึงลดราคาเป็น 400 บาท (ยังตอบ 1–3) และลดถึงราคาต่ำสุด 300 บาท ก็ยังตอบ 1, 2 หรือ 3 (Scenario 1 / Figure 7.2) ต้องจัดการข้อมูลนี้อย่างไร?", "q_en": "If a respondent rates 1–3 at 500 Baht, 400 Baht, and even at the 300 Baht floor price (Scenario 1 / Figure 7.2), how is their data handled?", "opts": [{"th": "บันทึกว่าราคาสูงสุดที่ซื้อได้คือ 300 บาท", "en": "Record 300 Baht as their highest possible purchase price"}, {"th": "ตัดข้อมูลผู้ตอบรายนี้ออกจากการวิเคราะห์ (Excluded / ไม่สามารถขายได้) เพราะไม่ใช่กลุ่มเป้าหมายที่มีกำลังซื้อ", "en": "Exclude this respondent from analysis because they are not potential buyers with purchasing power at or above the floor price"}, {"th": "บันทึกว่าราคาสูงสุดที่ซื้อได้คือ 500 บาท", "en": "Record 500 Baht as their highest purchase price"}, {"th": "บังคับให้ผู้ตอบเปลี่ยนคำตอบเป็นคะแนน 5", "en": "Force the respondent to change their rating to 5"}, {"th": "นำตัวเลข 0 บาทไปคำนวณรายได้ต่อ 100 คน", "en": "Include 0 Baht in the revenue per 100 calculation"}], "ans": 1, "short_th": "ตัดออกจากการวิเคราะห์ (ไม่สามารถขายได้ / Excluded)", "short_en": "Excluded from analysis (non-buyer even at the minimum price).", "why_th": "ใน Scenario 1 (Figure 7.2) เมื่อลดราคาถึงขั้นต่ำ 300 บาทแล้วยังให้คะแนน 1–3 แสดงว่าไม่สามารถขายได้ จึงตัดข้อมูลออกจากการวิเคราะห์กลุ่มผู้ซื้อ", "why_en": "In Scenario 1 (Figure 7.2), rating 1–3 at the 300 Baht floor means no sale is possible, so the respondent is excluded.", "wrong_th": {"0": "จะบันทึก 300 บาทได้ก็ต่อเมื่อผู้ตอบให้คะแนน 4 หรือ 5 ที่ราคา 300 บาท (Scenario 2)", "2": "ผู้ตอบปฏิเสธการซื้อทุกระดับราคา", "3": "ห้ามบิดเบือนคำตอบของผู้ให้สัมภาษณ์", "4": "ผู้ที่ซื้อไม่ได้แม้ที่ราคาขั้นต่ำจะถูกตัดออกจากกลุ่มวิเคราะห์"}, "wrong_en": {"0": "300 Baht is recorded only if they rate it 4 or 5 (Scenario 2).", "2": "The respondent rejected every price tested.", "3": "Never falsify respondent answers.", "4": "Non-buyers at the minimum price are excluded from the analysis pool."}}, {"q_th": "กลยุทธ์ 'Captive Product Pricing' ที่ยกตัวอย่างในบทที่ 7 (เครื่องพิมพ์ & ตลับหมึก) สามารถนำไปประยุกต์ใช้กับคู่สินค้าใดต่อไปนี้ได้ชัดเจนที่สุด?", "q_en": "The 'Captive Product Pricing' strategy illustrated in Chapter 7 (printer & ink cartridges) best applies to which other product pair?", "opts": [{"th": "น้ำแร่ Evian และ น้ำแร่ Voss", "en": "Evian and Voss mineral water"}, {"th": "ข้าวสาร และ น้ำตาลทราย", "en": "Rice and granulated sugar"}, {"th": "รถยนต์ และ บ้านเดี่ยว", "en": "Automobiles and detached houses"}, {"th": "เครื่องชงกาแฟแคปซูล (ขายเครื่องราคาถูก) และ แคปซูลกาแฟ (ทำกำไรต่อเนื่องจากการซื้อซ้ำ)", "en": "Capsule coffee machines (priced low) and proprietary coffee capsules (generating recurring high-margin profits)"}, {"th": "เสื้อยืดสีขาว และ กางเกงยีนส์", "en": "White T-shirts and blue jeans"}], "ans": 3, "short_th": "เครื่องชงกาแฟแคปซูล + แคปซูลกาแฟ (เหมือนเครื่องพิมพ์ + ตลับหมึก หรือด้ามมีดโกน + ใบมีด)", "short_en": "Capsule coffee maker + coffee pods (just like printers + ink or razors + blades).", "why_th": "Captive Product Pricing ใช้กับสินค้าหลักที่ขายถูกหรือยอมขาดทุนเพื่อดึงลูกค้าเข้าสู่ระบบ แล้วทำกำไรจากวัสดุสิ้นเปลืองที่ต้องใช้คู่กัน", "why_en": "Captive pricing discounts the core hardware to lock in recurring profit from mandatory consumables.", "wrong_th": {"0": "เป็นสินค้าทดแทนกัน (Substitutes) ไม่ใช่ Captive Products", "1": "เป็นสินค้าอุปโภคทั่วไป ไม่ใช่ระบบเครื่องหลักกับวัสดุสิ้นเปลืองเฉพาะรุ่น", "2": "ไม่ใช่สินค้าหลักกับวัสดุสิ้นเปลืองที่ใช้คู่กัน", "4": "สามารถใช้แยกกันได้โดยไม่บังคับใช้คู่กัน"}, "wrong_en": {"0": "These are competing substitutes, not captive products.", "1": "General staples rather than a core hardware + proprietary consumable system.", "2": "Not a core device + recurring consumable pair.", "4": "Can be used independently without mandatory pairing."}}, {"q_th": "ผู้ตอบรายหนึ่งเริ่มถูกถามราคาตลับหมึกที่ 500 บาท (ตอบ 5) → ถามต่อที่ 600 บาท (ตอบ 4) → ถามต่อที่ 700 บาท (ตอบ 2) ต้องบันทึกความเต็มใจจ่ายสูงสุดของผู้ตอบรายนี้ที่ราคาเท่าใด (Scenario 5 / Figure 7.6)?", "q_en": "A respondent rates 500 Baht as 5, 600 Baht as 4, and 700 Baht as 2 (Scenario 5 / Figure 7.6). What price is recorded?", "opts": [{"th": "650 บาท", "en": "650 Baht"}, {"th": "700 บาท", "en": "700 Baht"}, {"th": "500 บาท", "en": "500 Baht"}, {"th": "ตัดข้อมูลออกจากการวิเคราะห์", "en": "Exclude from analysis"}, {"th": "600 บาท", "en": "600 Baht"}], "ans": 4, "short_th": "600 บาท (เป็นราคาสุดท้ายที่ตอบ 4 หรือ 5 ก่อนเปลี่ยนเป็น 2 ที่ 700 บาท)", "short_en": "600 Baht (the last price rated 4 or 5 before dropping to 2 at 700 Baht).", "why_th": "ตามกฎของ GG Model ให้บันทึกราคาสุดท้ายที่ผู้ตอบให้คะแนน 4 หรือ 5 ซึ่งในกรณีนี้คือ 600 บาท", "why_en": "Record the last price rated 4 or 5, which is 600 Baht.", "wrong_th": {"0": "ไม่ได้ถามราคา 650 บาทในลำดับขั้นตอนนี้", "1": "ที่ 700 บาท ผู้ตอบให้คะแนน 2 (โอกาสซื้อต่ำ/ไม่ซื้อ)", "2": "500 บาทไม่ใช่ราคาสูงสุด เพราะผู้ตอบยังให้คะแนน 4 (ซื้อ) ที่ราคา 600 บาท", "3": "ผู้ตอบยินดีซื้อถึง 600 บาท จึงนำข้อมูลมาวิเคราะห์ตามปกติ"}, "wrong_en": {"0": "650 Baht was not tested in this sequence.", "1": "At 700 Baht, the respondent rated 2 (non-purchase).", "2": "500 Baht is not the maximum since they still rated 600 Baht a 4.", "3": "The respondent buys up to 600 Baht and is included."}}, {"q_th": "ในตารางวิเคราะห์ Gabor-Granger (Table 7.2) หากมีผู้ตอบที่ผ่านเกณฑ์ทั้งหมด 50 คน และที่ราคาสูงสุด 1,000 บาท มีผู้ให้คะแนน 4–5 จำนวน 5 คน รายได้ประมาณการต่อ 100 คน ณ ราคา 1,000 บาทคือเท่าใด?", "q_en": "In a Gabor-Granger table (n = 50 valid respondents), 5 respondents rate the highest price of 1,000 Baht as 4–5. What is Revenue per 100 people at 1,000 Baht?", "opts": [{"th": "100,000 บาท", "en": "100,000 Baht"}, {"th": "1,000 บาท", "en": "1,000 Baht"}, {"th": "5,000 บาท", "en": "5,000 Baht"}, {"th": "10,000 บาท (10% × 1,000 บาท)", "en": "10,000 Baht (10% × 1,000 Baht)"}, {"th": "50,000 บาท", "en": "50,000 Baht"}], "ans": 3, "short_th": "5/50 = 10% → 10 คน × 1,000 บาท = 10,000 บาท", "short_en": "5/50 = 10% → 10 buyers × 1,000 Baht = 10,000 Baht.", "why_th": "สัดส่วนผู้ซื้อที่ราคาสูงสุด = (5 ÷ 50) × 100 = 10% ดังนั้นรายได้ต่อ 100 คน = 10 × 1,000 = 10,000 บาท", "why_en": "Buyer share = (5 ÷ 50) × 100 = 10%; Revenue per 100 people = 10 × 1,000 = 10,000 Baht.", "wrong_th": {"0": "100,000 บาท คือกรณีที่ผู้ซื้อครบ 100%", "1": "ลืมคูณจำนวนผู้ซื้อ 10 คนต่อ 100 คน", "2": "5 คนจาก 50 คน คิดเป็น 10% (10 คนต่อ 100 คน) ไม่ใช่ 5%", "4": "คำนวณสัดส่วนร้อยละผิด"}, "wrong_en": {"0": "100,000 Baht assumes 100% buyers.", "1": "Forgot to multiply by 10 buyers per 100.", "2": "5 out of 50 is 10% (10 per 100), not 5%.", "4": "Incorrect percentage calculation."}}, {"q_th": "หากการปรับราคาสินค้าขึ้น 20% ทำให้จำนวนผู้ซื้อสะสมในตาราง Gabor-Granger ลดลง 10% ค่าความยืดหยุ่นของอุปสงค์ต่อราคา (Price Elasticity) และความหมายคือข้อใด?", "q_en": "If raising price by 20% reduces cumulative buyers in a Gabor-Granger table by 10%, what is the Price Elasticity and its interpretation?", "opts": [{"th": "-1.00 (Unitary Elastic)", "en": "-1.00 (Unitary Elastic)"}, {"th": "-0.50 (Inelastic — อุปสงค์มีความยืดหยุ่นน้อย ผู้บริโภคไม่ค่อยอ่อนไหวต่อการขึ้นราคา)", "en": "-0.50 (Inelastic — demand is relatively insensitive to price increases)"}, {"th": "-2.00 (Elastic — อุปสงค์มีความยืดหยุ่นสูง)", "en": "-2.00 (Elastic — demand is highly sensitive)"}, {"th": "+0.50 (ความสัมพันธ์ทิศทางบวก)", "en": "+0.50 (positive relationship)"}, {"th": "0.00 (Perfectly Inelastic)", "en": "0.00 (Perfectly Inelastic)"}], "ans": 1, "short_th": "-10% ÷ +20% = -0.50 (Inelastic เพราะ |E| < 1)", "short_en": "-10% ÷ +20% = -0.50 (Inelastic since |E| < 1).", "why_th": "สูตร Price Elasticity = %ΔQ ÷ %ΔP = -10% ÷ +20% = -0.50 ซึ่งมีค่าสัมบูรณ์น้อยกว่า 1 จึงเป็น Inelastic Demand", "why_en": "Price Elasticity = %ΔQ ÷ %ΔP = -10% ÷ +20% = -0.50; since |−0.50| < 1, demand is inelastic.", "wrong_th": {"0": "สัดส่วนการเปลี่ยนแปลงไม่เท่ากัน (10% vs 20%)", "2": "สลับตัวตั้งกับตัวหาร (-10% ÷ +20% = -0.50 ไม่ใช่ -2.00)", "3": "ปริมาณซื้อลดลง (-10%) เมื่อราคาเพิ่ม (+20%) เครื่องหมายจึงเป็นลบ (-0.50)", "4": "ยอดซื้อเปลี่ยนแปลงลดลง 10% ไม่ใช่ 0%"}, "wrong_en": {"0": "Percentage changes are unequal (10% vs. 20%).", "2": "Inverts numerator and denominator (-10% ÷ +20% = -0.50, not -2.00).", "3": "Quantity fell (-10%) when price rose (+20%), so elasticity is negative (-0.50).", "4": "Quantity changed by -10%, not 0%."}}, {"q_th": "งานวิจัยของ Ritz (May 2026) เรื่อง 'Two-Dimensional Gabor-Granger Model' (Figures 7.12–7.13) ประยุกต์ใช้โมเดลนี้ในธุรกิจใดและเปรียบเทียบสองมิติใดร่วมกัน?", "q_en": "Ritz's (May 2026) 'Two-Dimensional Gabor-Granger Model' (Figures 7.12–7.13) applies the model to which service and compares which two dimensions?", "opts": [{"th": "ร้านขายน้ำแร่ โดยเปรียบเทียบขนาดขวดกับปริมาณน้ำตาล", "en": "Mineral water, comparing bottle size and sugar content"}, {"th": "สายการบิน โดยเปรียบเทียบน้ำหนักกระเป๋ากับสีเครื่องบิน", "en": "Airlines, comparing baggage weight and aircraft color"}, {"th": "ธุรกิจอสังหาริมทรัพย์ โดยเปรียบเทียบอัตราดอกเบี้ยกับขนาดสวน", "en": "Real estate, comparing interest rates and garden size"}, {"th": "โรงงานผลิตเหล็ก โดยเปรียบเทียบน้ำหนักเหล็กกับสีของกล่อง", "en": "Steel manufacturing, comparing steel weight and box color"}, {"th": "บริการทางการแพทย์ (Medical Services) โดยเปรียบเทียบ 'ราคาจ่ายร่วม (Copay Price)' ควบคู่กับ 'ระยะเวลารอคอยนัดพบแพทย์ (Waiting Time)'", "en": "Medical services, comparing 'Copay Price' alongside 'Appointment Waiting Time' (same-day vs. 1, 3, 7, 10 days)"}], "ans": 4, "short_th": "บริการทางการแพทย์: เปรียบเทียบ Copay Price กับระยะเวลารอพบแพทย์ (Same-day, 1, 3, 7, 10 วัน)", "short_en": "Medical services: compares Copay Price against Waiting Time (same-day, 1, 3, 7, 10 days).", "why_th": "Ritz (2026) ขยาย GG Model เป็น 2 มิติในบริการทางการแพทย์ โดยวัดอัตราการยอมรับ (Take rate) ที่ราคา Copay $10–$50 เทียบกับระยะเวลารอคิว 5 ระดับ", "why_en": "Ritz (2026) extends Gabor-Granger to two dimensions in healthcare, comparing copay prices ($10–$50) across 5 appointment wait times.", "wrong_th": {"0": "น้ำแร่เป็นกรณีศึกษาในบทที่ 5", "1": "ไม่ตรงกับกรณีศึกษาในบทที่ 7", "2": "ไม่ตรงกับกรณีศึกษาในบทที่ 7", "3": "ไม่ตรงกับงานวิจัยของ Ritz (2026)"}, "wrong_en": {"0": "Mineral water is Chapter 5's case study.", "1": "Does not match Chapter 7.", "2": "Does not match Chapter 7.", "3": "Does not match Ritz (2026)."}}, {"q_th": "จากกราฟ Two-Dimensional Gabor-Granger (Figure 7.13) หากคลินิกต้องการรักษาอัตราผู้รับบริการ (Take Rate) ไว้ที่ 60% ต้องตั้งราคา Copay เท่าใดหากพบแพทย์ได้ในวันเดียวกัน (Same-day) เทียบกับต้องรอ 10 วัน?", "q_en": "In Figure 7.13, to maintain a 60% take rate, what copay price can be charged for a Same-day appointment vs. a 10-day wait?", "opts": [{"th": "$100 สำหรับทั้งสองกรณี", "en": "$100 for both options"}, {"th": "$10 สำหรับ Same-day และ $43 สำหรับรอ 10 วัน", "en": "$10 for Same-day and $43 for a 10-day wait"}, {"th": "$30 สำหรับ Same-day และ $38 สำหรับรอ 10 วัน", "en": "$30 for Same-day and $38 for 10-day wait"}, {"th": "$50 เท่ากันทั้ง Same-day และรอ 10 วัน", "en": "$50 for both Same-day and 10-day wait"}, {"th": "$43 สำหรับ Same-day และต้องลดราคาเหลือ $10 หากต้องรอ 10 วัน", "en": "$43 for Same-day, dropping to $10 for a 10-day wait"}], "ans": 4, "short_th": "Same-day = $43, รอ 1 วัน = $38, รอ 3 วัน = $30, รอ 7 วัน = $20, รอ 10 วัน = $10", "short_en": "Same-day = $43, 1-day = $38, 3-day = $30, 7-day = $20, 10-day = $10.", "why_th": "จาก Figure 7.13 ที่เส้นระดับ Take rate 60% ราคาที่เหมาะสมคือ $43 (Same-day), $38 (1-day), $30 (3-day), $20 (7-day) และ $10 (10-day)", "why_en": "At the 60% take-rate line in Figure 7.13, optimal prices are $43 (Same-day), $38 (1-day), $30 (3-day), $20 (7-day), and $10 (10-day).", "wrong_th": {"0": "ราคาในกราฟสูงสุดที่ $50", "1": "สลับตัวเลขกัน ยิ่งรอนานลูกค้ายิ่งยอมจ่ายน้อยลง", "2": "$38 คือราคาของรอ 1 วัน และ $30 คือราคาของรอ 3 วัน", "3": "ที่ $50 อัตราการรับบริการอยู่ที่ 45% (Same-day) และเหลือเพียง 6% (รอ 10 วัน)"}, "wrong_en": {"0": "Max price in the chart is $50.", "1": "Numbers are reversed; longer waits reduce willingness to pay.", "2": "$38 is for a 1-day wait and $30 is for a 3-day wait.", "3": "At $50, take rates are 45% (Same-day) and only 6% (10-day wait)."}}, {"q_th": "การนำ Gabor-Granger Model ไปสร้างแบบสอบถามออนไลน์ฟรีด้วยตนเอง (Figure 7.11) โดยไม่ซื้อเทมเพลตสำเร็จรูปอย่าง OpinionX ต้องใช้ฟีเจอร์ใดของฟอร์มออนไลน์?", "q_en": "How can learners build their own Gabor-Granger survey for free without purchasing templates like OpinionX (Figure 7.11)?", "opts": [{"th": "ใช้เฉพาะการโทรสัมภาษณ์ทางจดหมายเท่านั้น", "en": "Conduct interviews strictly by postal mail"}, {"th": "ใช้ฟีเจอร์ข้ามข้อคำถามตามเงื่อนไข (Branching / Go to section based on answer) โดยให้ข้อที่ตอบ Yes ข้ามไปถามราคาสูงขึ้น และข้อที่ตอบ No ข้ามไปถามราคาต่ำลง", "en": "Use conditional branching logic ('Go to question based on answer') so 'Yes' routes to a higher price and 'No' routes to a lower price"}, {"th": "ให้ผู้ตอบกรอกเฉพาะชื่อ-นามสกุลโดยไม่ต้องถามราคา", "en": "Ask only for the respondent's full name without price questions"}, {"th": "ถามราคาเดียวพร้อมกันทุกคนห้ามแยกเส้นทางคำถาม", "en": "Ask a single identical price to everyone without branching"}, {"th": "ส่งไฟล์ Excel ที่มีสูตร LINEST ให้ผู้ตอบเขียนโค้ดเอง", "en": "Send a raw LINEST Excel sheet for respondents to code"}], "ans": 1, "short_th": "ตั้งค่า Branching / Skip Logic ให้ตอบ Yes กระโดดไปราคาสูงขึ้น และตอบ No กระโดดไปราคาต่ำลง", "short_en": "Configure conditional branching so 'Yes' jumps to a higher price and 'No' jumps to a lower price.", "why_th": "Figure 7.11 แสดงตัวอย่างการตั้งค่า Branching ในแบบสอบถามออนไลน์ (เช่น ถ้าตอบ Yes ที่ $65 ให้ไปข้อ $75 ถ้าตอบ No ให้ไปข้อ $60)", "why_en": "Figure 7.11 demonstrates online survey branching logic (e.g., Yes at $65 → $75; No at $65 → $60).", "wrong_th": {"0": "ออนไลน์ฟอร์มสามารถทำ Branching ได้สะดวกรวดเร็ว", "2": "ไม่ทำให้ได้ข้อมูล WTP", "3": "นั่นคือวิธี Direct Asking แบบปิด ไม่ใช่ GG Model", "4": "LINEST เป็นเครื่องมือวิเคราะห์ของ Conjoint (บทที่ 9)"}, "wrong_en": {"0": "Online forms handle branching efficiently.", "2": "Yields no WTP data.", "3": "That would be single-price asking, not Gabor-Granger.", "4": "LINEST is for Conjoint Analysis (Ch.9)."}}, {"q_th": "ใน Scenario 2 (Figure 7.3) ผู้ตอบเริ่มที่ 500 บาท (ตอบ 1–3) → ลดเหลือ 400 บาท (ตอบ 1–3) → ลดเหลือ 300 บาท (ตอบ 4–5) ต้องบันทึกราคาสูงสุดที่ซื้อได้เท่าใด?", "q_en": "In Scenario 2 (Figure 7.3), a respondent rates 500 (1–3), 400 (1–3), and 300 (4–5). What price is recorded?", "opts": [{"th": "500 บาท", "en": "500 Baht"}, {"th": "400 บาท", "en": "400 Baht"}, {"th": "300 บาท", "en": "300 Baht"}, {"th": "350 บาท", "en": "350 Baht"}, {"th": "ตัดออกจากการวิเคราะห์", "en": "Exclude from analysis"}], "ans": 2, "short_th": "300 บาทเป็นราคาแรกที่ผู้ตอบให้คะแนน 4 หรือ 5", "short_en": "300 Baht is the price rated 4 or 5.", "why_th": "300 บาทเป็นราคาแรกที่ผู้ตอบให้คะแนน 4 หรือ 5", "why_en": "300 Baht is the price rated 4 or 5.", "wrong_th": {"0": "ตัวเลือก 500 บาท คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "1": "ตัวเลือก 400 บาท ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "3": "ตัวเลือก 350 บาท ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก ตัดออกจากการวิเคราะห์ ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "500 Baht deviates from Gabor-Granger procedures.", "1": "400 Baht does not match Chapter 7 data or rules.", "3": "350 Baht is incorrect.", "4": "Exclude from analysis is inconsistent with the case study."}}, {"q_th": "ใน Scenario 3 (Figure 7.4) ผู้ตอบเริ่มที่ 500 บาท (ตอบ 1–3) → ลดเหลือ 400 บาท (ตอบ 4–5) เหตุใดผู้สัมภาษณ์จึงหยุดถามและบันทึก 400 บาททันทีโดยไม่ต้องถาม 300 บาท?", "q_en": "In Scenario 3 (Figure 7.4), a respondent rates 500 (1–3) and 400 (4–5). Why does the interview stop immediately at 400 Baht without asking 300 Baht?", "opts": [{"th": "เพราะผู้ตอบเหนื่อยเกินกว่าจะตอบต่อ", "en": "Because the respondent is too tired"}, {"th": "เพราะ 400 บาทเป็นราคาสูงสุดในจักรวาล", "en": "Because 400 Baht is the highest possible price"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพราะทราบแล้วว่าราคาสูงสุดที่ผู้ตอบยอมซื้อคือ 400 บาท (ไม่ซื้อที่ 500 แต่ซื้อที่ 400)", "en": "Because 400 Baht is already confirmed as the highest acceptable price (rejected 500, accepted 400)"}, {"th": "เพราะ 300 บาทเป็นราคาที่ผิดกฎหมาย", "en": "Because 300 Baht is illegal"}], "ans": 3, "short_th": "เมื่อไม่ซื้อที่ 500 แต่ซื้อที่ 400 ย่อมทราบเพดานสูงสุดทันทีโดยไม่ต้องถามราคาต่ำกว่านั้น", "short_en": "Rejecting 500 and accepting 400 pinpoints 400 Baht as the ceiling.", "why_th": "เมื่อไม่ซื้อที่ 500 แต่ซื้อที่ 400 ย่อมทราบเพดานสูงสุดทันทีโดยไม่ต้องถามราคาต่ำกว่านั้น", "why_en": "Rejecting 500 and accepting 400 pinpoints 400 Baht as the ceiling.", "wrong_th": {"0": "ตัวเลือก เพราะผู้ตอบเหนื่อยเกินกว่าจะตอบต่อ ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "1": "ตัวเลือก เพราะ 400 บาทเป็นราคาสูงสุดในจักรวาล ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก เพราะ 300 บาทเป็นราคาที่ผิดกฎหมาย คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model"}, "wrong_en": {"0": "Because the respondent is too tired does not match Chapter 7 data or rules.", "1": "Because 400 Baht is the highest possible price is inconsistent with the case study.", "2": "Exclude all data and price randomly is incorrect.", "4": "Because 300 Baht is illegal deviates from Gabor-Granger procedures."}}, {"q_th": "ใน Scenario 4 (Figure 7.5) ผู้ตอบเริ่มที่ 500 บาท (ตอบ 4–5) → เพิ่มราคาเป็น 600 บาท (ตอบ 1–3) ต้องบันทึกราคาสูงสุดที่ซื้อได้เท่าใด?", "q_en": "In Scenario 4 (Figure 7.5), a respondent rates 500 (4–5) and 600 (1–3). What price is recorded?", "opts": [{"th": "ตัดออกจากการวิเคราะห์", "en": "Exclude from analysis"}, {"th": "600 บาท", "en": "600 Baht"}, {"th": "550 บาท", "en": "550 Baht"}, {"th": "400 บาท", "en": "400 Baht"}, {"th": "500 บาท", "en": "500 Baht"}], "ans": 4, "short_th": "500 บาทเป็นราคาล่าสุดที่ตอบ 4 หรือ 5 ก่อนเปลี่ยนเป็น 1–3 ที่ 600 บาท", "short_en": "500 Baht is the last price rated 4 or 5.", "why_th": "500 บาทเป็นราคาล่าสุดที่ตอบ 4 หรือ 5 ก่อนเปลี่ยนเป็น 1–3 ที่ 600 บาท", "why_en": "500 Baht is the last price rated 4 or 5.", "wrong_th": {"0": "ตัวเลือก ตัดออกจากการวิเคราะห์ ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 600 บาท ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "2": "ตัวเลือก 550 บาท ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก 400 บาท คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model"}, "wrong_en": {"0": "Exclude from analysis is incorrect.", "1": "600 Baht does not match Chapter 7 data or rules.", "2": "550 Baht is inconsistent with the case study.", "3": "400 Baht deviates from Gabor-Granger procedures."}}, {"q_th": "ใน Scenario 6 (Figure 7.7) ผู้ตอบให้คะแนน 4 หรือ 5 อย่างต่อเนื่องตั้งแต่ 500 → 600 → 700 บาท ผู้สัมภาษณ์ควรทำอย่างไรต่อไป?", "q_en": "In Scenario 6 (Figure 7.7), a respondent rates 4 or 5 at 500, 600, and 700 Baht. What should the interviewer do next?", "opts": [{"th": "เพิ่มราคาถามต่อไปเรื่อย ๆ (เช่น 800, 900 บาท) จนกว่าผู้ตอบจะเปลี่ยนคำตอบเป็น 1, 2 หรือ 3 แล้วบันทึกราคาสุดท้ายที่ตอบ 4 หรือ 5", "en": "Continue raising the price (800, 900 Baht, etc.) until the respondent switches to 1, 2, or 3, then record the last 4/5 price"}, {"th": "หยุดถามทันทีและบันทึก 500 บาท", "en": "Stop immediately and record 500 Baht"}, {"th": "ลดราคาลงมาถามที่ 300 บาท", "en": "Drop the price back to 300 Baht"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ตัดข้อมูลผู้ตอบรายนี้ทิ้งทันที", "en": "Discard this respondent's data"}], "ans": 0, "short_th": "ถามขยับราคาขึ้นต่อเนื่องจนกว่าผู้ตอบจะปฏิเสธ", "short_en": "Keep raising test prices until purchase likelihood drops.", "why_th": "ถามขยับราคาขึ้นต่อเนื่องจนกว่าผู้ตอบจะปฏิเสธ", "why_en": "Keep raising test prices until purchase likelihood drops.", "wrong_th": {"1": "ตัวเลือก หยุดถามทันทีและบันทึก 500 บาท ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "2": "ตัวเลือก ลดราคาลงมาถามที่ 300 บาท คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก ตัดข้อมูลผู้ตอบรายนี้ทิ้งทันที ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"1": "Stop immediately and record 500 Baht does not match Chapter 7 data or rules.", "2": "Drop the price back to 300 Baht deviates from Gabor-Granger procedures.", "3": "Exclude all data and price randomly is incorrect.", "4": "Discard this respondent's data is inconsistent with the case study."}}, {"q_th": "ข้อใดกล่าวถูกต้องเกี่ยวกับการกำหนด 'ราคาเริ่มต้น' 'ช่วงห่างราคา' และ 'จำนวนระดับสเกล' ใน Gabor-Granger Model (หน้า 9–10 บทที่ 7)?", "q_en": "What does Chapter 7 (pp. 9–10) state about setting the starting price, price increments, and scale intervals in Gabor-Granger?", "opts": [{"th": "บังคับให้เริ่มที่ 500 บาทและขยับทีละ 100 บาทเท่านั้นห้ามเปลี่ยนแปลง", "en": "Strictly fixed at 500 Baht start and 100 Baht steps"}, {"th": "ต้องใช้สเกล 100 คะแนนเท่านั้น", "en": "Must use a 100-point scale only"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "สามารถปรับเปลี่ยนได้ตามความเหมาะสมของสินค้าและบริบทธุรกิจ ไม่จำเป็นต้องเริ่มที่ 500 ปรับทีละ 100 หรือใช้สเกล 5 ระดับเสมอไป", "en": "All components can be customized to fit the product and business context—it need not start at 500, step by 100, or use a 5-point scale"}, {"th": "ห้ามกำหนดราคาขั้นต่ำในทุกกรณี", "en": "Minimum prices are forbidden in all cases"}], "ans": 3, "short_th": "ทุกองค์ประกอบปรับแต่งได้ตามลักษณะสินค้าและวัตถุประสงค์วิจัย", "short_en": "Starting price, step size, floor price, and scale format are all flexible.", "why_th": "ทุกองค์ประกอบปรับแต่งได้ตามลักษณะสินค้าและวัตถุประสงค์วิจัย", "why_en": "Starting price, step size, floor price, and scale format are all flexible.", "wrong_th": {"0": "ตัวเลือก บังคับให้เริ่มที่ 500 บาทและขยับทีละ 100 บาทเท่านั้นห้ามเปลี่ยนแปลง ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "1": "ตัวเลือก ต้องใช้สเกล 100 คะแนนเท่านั้น คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก ห้ามกำหนดราคาขั้นต่ำในทุกกรณี ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "Strictly fixed at 500 Baht start and 100 Baht steps does not match Chapter 7 data or rules.", "1": "Must use a 100-point scale only deviates from Gabor-Granger procedures.", "2": "Exclude all data and price randomly is incorrect.", "4": "Minimum prices are forbidden in all cases is inconsistent with the case study."}}, {"q_th": "ในเทมเพลต Excel ของ OpinionX (Figure 7.9) ผู้เชี่ยวชาญการตั้งราคาต้องกรอกข้อมูลใดลงในระบบเพื่อให้ระบบคำนวณช่วงราคาสำรวจ 15 ระดับให้อัตโนมัติ?", "q_en": "In the OpinionX Excel template (Figure 7.9), what inputs are entered to automatically generate 15 survey price intervals?", "opts": [{"th": "สมการถดถอยพหุนาม", "en": "Polynomial regression equation"}, {"th": "ต้นทุนวัตถุดิบและค่าเสื่อมราคา", "en": "Raw material cost and depreciation"}, {"th": "จำนวนพนักงานในบริษัท", "en": "Company headcount"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ราคาต่ำสุด (Floor Price) และราคาสูงสุด (Ceiling Price)", "en": "Floor Price and Ceiling Price"}], "ans": 4, "short_th": "กรอก Floor Price (C5) และเลือก Suggested Ceiling Price (C6)", "short_en": "Enter Floor Price and select a Ceiling Price.", "why_th": "กรอก Floor Price (C5) และเลือก Suggested Ceiling Price (C6)", "why_en": "Enter Floor Price and select a Ceiling Price.", "wrong_th": {"0": "ตัวเลือก สมการถดถอยพหุนาม คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "1": "ตัวเลือก ต้นทุนวัตถุดิบและค่าเสื่อมราคา ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "2": "ตัวเลือก จำนวนพนักงานในบริษัท ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Polynomial regression equation deviates from Gabor-Granger procedures.", "1": "Raw material cost and depreciation does not match Chapter 7 data or rules.", "2": "Company headcount is inconsistent with the case study.", "3": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ในเทมเพลตของ OpinionX (Figure 7.9 และ 7.10) คำถามที่ถามผู้ตอบในแต่ละระดับราคาใช้รูปแบบคำตอบแบบใด?", "q_en": "In OpinionX's Gabor-Granger tool (Figures 7.9–7.10), what answer format is used at each price point?", "opts": [{"th": "ให้ตอบเพียง 'ซื้อ (Yes)' หรือ 'ไม่ซื้อ (No)' โดยไม่จำเป็นต้องให้คะแนน 1–5", "en": "Simple binary 'Yes' or 'No' purchase choice without a 1–5 likelihood scale"}, {"th": "ให้วาดรูปสินค้า", "en": "Drawing the product"}, {"th": "ให้กรอกเลขบัตรเครดิต", "en": "Entering credit card details"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ให้เขียนเรียงความ 500 คำ", "en": "A 500-word essay"}], "ans": 0, "short_th": "OpinionX ใช้คำถาม Yes / No แบบกระชับในแต่ละระดับราคา", "short_en": "OpinionX uses clean binary Yes/No choices at each price step.", "why_th": "OpinionX ใช้คำถาม Yes / No แบบกระชับในแต่ละระดับราคา", "why_en": "OpinionX uses clean binary Yes/No choices at each price step.", "wrong_th": {"1": "ตัวเลือก ให้วาดรูปสินค้า คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "2": "ตัวเลือก ให้กรอกเลขบัตรเครดิต ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก ให้เขียนเรียงความ 500 คำ ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7"}, "wrong_en": {"1": "Drawing the product deviates from Gabor-Granger procedures.", "2": "Entering credit card details is inconsistent with the case study.", "3": "Exclude all data and price randomly is incorrect.", "4": "A 500-word essay does not match Chapter 7 data or rules."}}, {"q_th": "จาก Table 7.2 (n = 30 คน) ที่ราคา 700 บาท มีผู้ตอบ 2 คน (6.67%) รายได้ประมาณการต่อ 100 คนคือเท่าใด?", "q_en": "In Table 7.2 (n = 30), 2 respondents (6.67%) accept 700 Baht. What is Revenue per 100 people at 700 Baht?", "opts": [{"th": "70,000 บาท", "en": "70,000 Baht"}, {"th": "21,665 บาท", "en": "21,665 Baht"}, {"th": "1,400 บาท", "en": "1,400 Baht"}, {"th": "12,000 บาท", "en": "12,000 Baht"}, {"th": "4,669 บาท (700 × 6.67)", "en": "4,669 Baht (700 × 6.67)"}], "ans": 4, "short_th": "700 × 6.67 = 4,669 บาท", "short_en": "700 × 6.67 = 4,669 Baht.", "why_th": "700 × 6.67 = 4,669 บาท", "why_en": "700 × 6.67 = 4,669 Baht.", "wrong_th": {"0": "ตัวเลือก 70,000 บาท คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "1": "ตัวเลือก 21,665 บาท ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก 1,400 บาท ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "3": "ตัวเลือก 12,000 บาท ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "70,000 Baht deviates from Gabor-Granger procedures.", "1": "21,665 Baht is incorrect.", "2": "1,400 Baht does not match Chapter 7 data or rules.", "3": "12,000 Baht is inconsistent with the case study."}}, {"q_th": "จาก Table 7.2 (n = 30 คน) ที่ราคา 600 บาท มีผู้ตอบเพิ่ม 4 คน (13.33%) รวมร้อยละสะสม 20.00% รายได้ต่อ 100 คนคือเท่าใด?", "q_en": "In Table 7.2 (n = 30), at 600 Baht cumulative buyer share is 20.00%. What is Revenue per 100 people?", "opts": [{"th": "12,000 บาท (600 × 20)", "en": "12,000 Baht (600 × 20)"}, {"th": "28,000 บาท", "en": "28,000 Baht"}, {"th": "30,000 บาท", "en": "30,000 Baht"}, {"th": "21,665 บาท", "en": "21,665 Baht"}, {"th": "7,998 บาท", "en": "7,998 Baht"}], "ans": 0, "short_th": "600 × 20 = 12,000 บาท", "short_en": "600 × 20 = 12,000 Baht.", "why_th": "600 × 20 = 12,000 บาท", "why_en": "600 × 20 = 12,000 Baht.", "wrong_th": {"1": "ตัวเลือก 28,000 บาท ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก 30,000 บาท ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก 21,665 บาท คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "4": "ตัวเลือก 7,998 บาท ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7"}, "wrong_en": {"1": "28,000 Baht is inconsistent with the case study.", "2": "30,000 Baht is incorrect.", "3": "21,665 Baht deviates from Gabor-Granger procedures.", "4": "7,998 Baht does not match Chapter 7 data or rules."}}, {"q_th": "จาก Table 7.2 (n = 30 คน) ที่ราคา 500 บาท มีร้อยละสะสม 43.33% รายได้ต่อ 100 คนคือเท่าใด?", "q_en": "In Table 7.2 (n = 30), at 500 Baht cumulative buyer share is 43.33%. What is Revenue per 100 people?", "opts": [{"th": "21,665 บาท (500 × 43.33)", "en": "21,665 Baht (500 × 43.33)"}, {"th": "11,665 บาท", "en": "11,665 Baht"}, {"th": "30,000 บาท", "en": "30,000 Baht"}, {"th": "28,000 บาท", "en": "28,000 Baht"}, {"th": "12,000 บาท", "en": "12,000 Baht"}], "ans": 0, "short_th": "500 × 43.33 = 21,665 บาท", "short_en": "500 × 43.33 = 21,665 Baht.", "why_th": "500 × 43.33 = 21,665 บาท", "why_en": "500 × 43.33 = 21,665 Baht.", "wrong_th": {"1": "ตัวเลือก 11,665 บาท ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "2": "ตัวเลือก 30,000 บาท ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก 28,000 บาท คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "4": "ตัวเลือก 12,000 บาท ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"1": "11,665 Baht does not match Chapter 7 data or rules.", "2": "30,000 Baht is inconsistent with the case study.", "3": "28,000 Baht deviates from Gabor-Granger procedures.", "4": "12,000 Baht is incorrect."}}, {"q_th": "จุดสูงสุดของเส้น Revenue Curve ใน Figure 7.8 (ตัวอย่างตลับหมึก) อยู่ที่ราคาใด?", "q_en": "At which price does the Revenue Curve peak in Figure 7.8 (ink cartridge example)?", "opts": [{"th": "400 บาท (28,000 บาท)", "en": "400 Baht (28,000 Baht)"}, {"th": "300 บาท (รายได้ต่อ 100 คน = 30,000 บาท)", "en": "300 Baht (Revenue per 100 people = 30,000 Baht)"}, {"th": "600 บาท (12,000 บาท)", "en": "600 Baht (12,000 Baht)"}, {"th": "700 บาท (4,669 บาท)", "en": "700 Baht (4,669 Baht)"}, {"th": "500 บาท (21,665 บาท)", "en": "500 Baht (21,665 Baht)"}], "ans": 1, "short_th": "300 บาทให้รายได้สูงสุด 30,000 บาทต่อ 100 คน", "short_en": "300 Baht achieves the peak revenue of 30,000 Baht per 100 people.", "why_th": "300 บาทให้รายได้สูงสุด 30,000 บาทต่อ 100 คน", "why_en": "300 Baht achieves the peak revenue of 30,000 Baht per 100 people.", "wrong_th": {"0": "ตัวเลือก 400 บาท (28,000 บาท) ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "2": "ตัวเลือก 600 บาท (12,000 บาท) ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก 700 บาท (4,669 บาท) ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก 500 บาท (21,665 บาท) คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model"}, "wrong_en": {"0": "400 Baht (28,000 Baht) does not match Chapter 7 data or rules.", "2": "600 Baht (12,000 Baht) is inconsistent with the case study.", "3": "700 Baht (4,669 Baht) is incorrect.", "4": "500 Baht (21,665 Baht) deviates from Gabor-Granger procedures."}}, {"q_th": "หากธุรกิจขายเครื่องพิมพ์ขาดทุนเครื่องละ 1,500 บาท และลูกค้า 1 คนใช้ตลับหมึกเฉลี่ย 6 ตลับ (ต้นทุนผลิตหมึกตลับละ 120 บาท) ราคาขั้นต่ำของตลับหมึกที่ควรกำหนดในการสำรวจคือเท่าใด?", "q_en": "If a firm loses 1,500 Baht per printer and buyers use 6 ink cartridges on average (ink production cost = 120 Baht), what is the minimum survey price per cartridge?", "opts": [{"th": "300 บาท", "en": "300 Baht"}, {"th": "420 บาท", "en": "420 Baht"}, {"th": "370 บาท", "en": "370 Baht"}, {"th": "250 บาท", "en": "250 Baht"}, {"th": "120 บาท", "en": "120 Baht"}], "ans": 2, "short_th": "ชดเชยเครื่องพิมพ์ (1,500 ÷ 6 = 250 บาท) + ต้นทุนหมึก 120 บาท = 370 บาท", "short_en": "(1,500 ÷ 6) + 120 = 250 + 120 = 370 Baht.", "why_th": "ชดเชยเครื่องพิมพ์ (1,500 ÷ 6 = 250 บาท) + ต้นทุนหมึก 120 บาท = 370 บาท", "why_en": "(1,500 ÷ 6) + 120 = 250 + 120 = 370 Baht.", "wrong_th": {"0": "ตัวเลือก 300 บาท ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 420 บาท ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก 250 บาท ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "4": "ตัวเลือก 120 บาท คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model"}, "wrong_en": {"0": "300 Baht is incorrect.", "1": "420 Baht is inconsistent with the case study.", "3": "250 Baht does not match Chapter 7 data or rules.", "4": "120 Baht deviates from Gabor-Granger procedures."}}, {"q_th": "ใน Figure 7.10 (OpinionX) เหตุใดแบบสอบถามจึงเริ่มต้นด้วย 'คำถามคัดกรอง' (Screening Question) เช่น 'คุณฟังเพลงผ่านอุปกรณ์ดิจิทัลหรือไม่?'", "q_en": "In Figure 7.10, why does the survey open with a 'Screening Question' (e.g., 'Do you listen to music on digital devices?')?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "เพื่อคัดกรองให้แน่ใจว่าผู้ตอบอยู่ในกลุ่มเป้าหมายที่เกี่ยวข้องกับสินค้าจริงก่อนเข้าสู่คำถามเรื่องราคา", "en": "To ensure respondents belong to the relevant target market before asking pricing questions"}, {"th": "เพื่อบังคับให้ทุกคนซื้อสินค้า", "en": "To force everyone to buy"}, {"th": "เพื่อทำให้แบบสอบถามยาวขึ้นโดยไม่จำเป็น", "en": "To unnecessarily lengthen the survey"}, {"th": "เพื่อคำนวณภาษีเงินได้ของผู้ตอบ", "en": "To calculate respondent income tax"}], "ans": 1, "short_th": "คัดกรองเฉพาะผู้บริโภคกลุ่มเป้าหมายที่เกี่ยวข้องกับผลิตภัณฑ์", "short_en": "Screens out non-target respondents before testing price sensitivity.", "why_th": "คัดกรองเฉพาะผู้บริโภคกลุ่มเป้าหมายที่เกี่ยวข้องกับผลิตภัณฑ์", "why_en": "Screens out non-target respondents before testing price sensitivity.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก เพื่อบังคับให้ทุกคนซื้อสินค้า ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก เพื่อทำให้แบบสอบถามยาวขึ้นโดยไม่จำเป็น ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "4": "ตัวเลือก เพื่อคำนวณภาษีเงินได้ของผู้ตอบ คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "2": "To force everyone to buy is inconsistent with the case study.", "3": "To unnecessarily lengthen the survey does not match Chapter 7 data or rules.", "4": "To calculate respondent income tax deviates from Gabor-Granger procedures."}}, {"q_th": "จาก Figure 7.13 (Two-Dimensional Gabor-Granger) หากผู้ป่วยสามารถนัดพบแพทย์ได้ในวันเดียวกัน (Same-day) และตั้งราคา Copay ที่ $50 จะมีสัดส่วนผู้รับบริการ (Take Rate) กี่เปอร์เซ็นต์?", "q_en": "In Figure 7.13, for a Same-day appointment priced at $50 copay, what is the Take Rate?", "opts": [{"th": "45%", "en": "45%"}, {"th": "60%", "en": "60%"}, {"th": "100%", "en": "100%"}, {"th": "6%", "en": "6%"}, {"th": "12%", "en": "12%"}], "ans": 0, "short_th": "บทที่ 7 (หน้า 17) ระบุว่า Same-day ที่ราคา $50 มี Take rate 45% ส่วนรอ 10 วันเหลือเพียง 6%", "short_en": "Chapter 7 (p.17) states 45% take rate for Same-day at $50 vs. 6% for a 10-day wait.", "why_th": "บทที่ 7 (หน้า 17) ระบุว่า Same-day ที่ราคา $50 มี Take rate 45% ส่วนรอ 10 วันเหลือเพียง 6%", "why_en": "Chapter 7 (p.17) states 45% take rate for Same-day at $50 vs. 6% for a 10-day wait.", "wrong_th": {"1": "ตัวเลือก 60% ไม่ถูกต้องตามกรณีศึกษา", "2": "ตัวเลือก 100% คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "3": "ตัวเลือก 6% ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "4": "ตัวเลือก 12% ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"1": "60% is inconsistent with the case study.", "2": "100% deviates from Gabor-Granger procedures.", "3": "6% does not match Chapter 7 data or rules.", "4": "12% is incorrect."}}, {"q_th": "จาก Figure 7.13 ที่ราคา Copay $50 หากผู้ป่วยต้องรอคิวนาน 10 วัน สัดส่วนผู้รับบริการ (Take Rate) จะลดลงเหลือเพียงกี่เปอร์เซ็นต์?", "q_en": "In Figure 7.13, at a $50 copay, what does the Take Rate drop to if the patient must wait 10 days?", "opts": [{"th": "12%", "en": "12%"}, {"th": "6%", "en": "6%"}, {"th": "45%", "en": "45%"}, {"th": "36%", "en": "36%"}, {"th": "26%", "en": "26%"}], "ans": 1, "short_th": "Same-day = 45%, 1-day = 36%, 3-day = 26%, 7-day = 12%, 10-day = 6%", "short_en": "Take rates at $50: Same-day 45%, 1-day 36%, 3-day 26%, 7-day 12%, 10-day 6%.", "why_th": "Same-day = 45%, 1-day = 36%, 3-day = 26%, 7-day = 12%, 10-day = 6%", "why_en": "Take rates at $50: Same-day 45%, 1-day 36%, 3-day 26%, 7-day 12%, 10-day 6%.", "wrong_th": {"0": "ตัวเลือก 12% ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก 45% ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "3": "ตัวเลือก 36% คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "4": "ตัวเลือก 26% ไม่ถูกต้องตามกรณีศึกษา"}, "wrong_en": {"0": "12% is incorrect.", "2": "45% does not match Chapter 7 data or rules.", "3": "36% deviates from Gabor-Granger procedures.", "4": "26% is inconsistent with the case study."}}, {"q_th": "ข้อเปรียบเทียบใน Figure 7.12 แสดงให้เห็นความแตกต่างของการประยุกต์ใช้ GG Model ระหว่างกรณีศึกษา Spotify และบริการทางการแพทย์ (Medical Service) อย่างไร?", "q_en": "How does Figure 7.12 contrast the Gabor-Granger applications for Spotify vs. Medical Services?", "opts": [{"th": "Spotify วิเคราะห์ระยะเวลารอคอย ส่วนแพทย์วิเคราะห์สีของยา", "en": "Spotify analyzes wait times; medical analyzes pill color"}, {"th": "Spotify วิเคราะห์ราคาค่าสมาชิก (Subscribe fee) แยกตามลักษณะผู้ตอบ (เพศ อายุ) ส่วนบริการทางการแพทย์วิเคราะห์ราคา Copay แยกตามคุณลักษณะบริการ (ระยะเวลารอคอย)", "en": "Spotify analyzes subscription fees segmented by respondent traits (gender, age), whereas Medical Services analyzes copay prices across service attributes (waiting time)"}, {"th": "ทั้งคู่ใช้สูตร Markup on Cost เดียวกัน", "en": "Both use identical Markup on Cost formulas"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ทั้งสองกรณีศึกษาไม่เกี่ยวข้องกับราคาเลย", "en": "Neither case involves price"}], "ans": 1, "short_th": "Figure 7.12 เทียบการแบ่งตามกลุ่มผู้ตอบ (Spotify) กับการแบ่งตามคุณลักษณะบริการ (Waiting time)", "short_en": "Contrasts respondent segmentation (Spotify) with attribute tradeoff analysis (Medical waiting times).", "why_th": "Figure 7.12 เทียบการแบ่งตามกลุ่มผู้ตอบ (Spotify) กับการแบ่งตามคุณลักษณะบริการ (Waiting time)", "why_en": "Contrasts respondent segmentation (Spotify) with attribute tradeoff analysis (Medical waiting times).", "wrong_th": {"0": "ตัวเลือก Spotify วิเคราะห์ระยะเวลารอคอย ส่วนแพทย์วิเคราะห์สีของยา คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "2": "ตัวเลือก ทั้งคู่ใช้สูตร Markup on Cost เดียวกัน ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก ทั้งสองกรณีศึกษาไม่เกี่ยวข้องกับราคาเลย ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7"}, "wrong_en": {"0": "Spotify analyzes wait times; medical analyzes pill color deviates from Gabor-Granger procedures.", "2": "Both use identical Markup on Cost formulas is inconsistent with the case study.", "3": "Exclude all data and price randomly is incorrect.", "4": "Neither case involves price does not match Chapter 7 data or rules."}}, {"q_th": "ในการสร้างกราฟ Demand Curve และ Revenue Curve ของ Gabor-Granger Model (Figure 7.8) แกน X แทนค่าใด?", "q_en": "In Figure 7.8 (Gabor-Granger Demand & Revenue Curves), what does the X-axis represent?", "opts": [{"th": "ระดับราคาสินค้า (Price)", "en": "Product Price"}, {"th": "จำนวนผู้สัมภาษณ์", "en": "Number of interviewers"}, {"th": "คะแนนความพึงพอใจ 1–5", "en": "1–5 satisfaction score"}, {"th": "อายุของผู้ตอบ", "en": "Respondent age"}, {"th": "ต้นทุนคงที่", "en": "Fixed cost"}], "ans": 0, "short_th": "แกน X คือระดับราคา (300–700 บาท) ในทั้งสองกราฟ", "short_en": "The X-axis represents Price (300–700 Baht) in both charts.", "why_th": "แกน X คือระดับราคา (300–700 บาท) ในทั้งสองกราฟ", "why_en": "The X-axis represents Price (300–700 Baht) in both charts.", "wrong_th": {"1": "ตัวเลือก จำนวนผู้สัมภาษณ์ ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "2": "ตัวเลือก คะแนนความพึงพอใจ 1–5 ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก อายุของผู้ตอบ ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก ต้นทุนคงที่ คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model"}, "wrong_en": {"1": "Number of interviewers does not match Chapter 7 data or rules.", "2": "1–5 satisfaction score is incorrect.", "3": "Respondent age is inconsistent with the case study.", "4": "Fixed cost deviates from Gabor-Granger procedures."}}, {"q_th": "ข้อใดเป็นจุดเด่นของ Gabor-Granger Model เมื่อเทียบกับการถามราคาสูงสุดตรง ๆ ในคำถามเดียว?", "q_en": "What is a key strength of the Gabor-Granger Model compared to asking a single direct WTP price?", "opts": [{"th": "ใช้เวลาทำวิจัยเพียง 1 วินาที", "en": "Takes only 1 second"}, {"th": "ไม่ต้องใช้แบบสอบถามเลย", "en": "Requires no questionnaire at all"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ให้ผลลัพธ์เป็นช่วงราคา 4 เส้นตัดกัน", "en": "Produces a 4-line price range intersection"}, {"th": "ช่วยให้ผู้ตอบค่อย ๆ ประเมินความน่าจะเป็นในการซื้อทีละระดับราคา ทำให้ตอบง่ายและสมจริงกว่าการบังคับให้ระบุตัวเลขเดียวทันที", "en": "Lets respondents evaluate purchase likelihood step-by-step at concrete prices, which is easier and more natural than naming a single price cold"}], "ans": 4, "short_th": "การตัดสินใจว่า 'ราคานี้ซื้อไหม' ง่ายกว่าการนึกตัวเลขเพดานลอย ๆ ขึ้นมาเอง", "short_en": "Judging concrete price offers is easier for consumers than inventing a single reservation number.", "why_th": "การตัดสินใจว่า 'ราคานี้ซื้อไหม' ง่ายกว่าการนึกตัวเลขเพดานลอย ๆ ขึ้นมาเอง", "why_en": "Judging concrete price offers is easier for consumers than inventing a single reservation number.", "wrong_th": {"0": "ตัวเลือก ใช้เวลาทำวิจัยเพียง 1 วินาที ไม่ถูกต้องตามกรณีศึกษา", "1": "ตัวเลือก ไม่ต้องใช้แบบสอบถามเลย ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก ให้ผลลัพธ์เป็นช่วงราคา 4 เส้นตัดกัน คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model"}, "wrong_en": {"0": "Takes only 1 second is inconsistent with the case study.", "1": "Requires no questionnaire at all does not match Chapter 7 data or rules.", "2": "Exclude all data and price randomly is incorrect.", "3": "Produces a 4-line price range intersection deviates from Gabor-Granger procedures."}}, {"q_th": "ข้อเสียหรือข้อจำกัดของ Gabor-Granger Model เมื่อเทียบกับการถามตรง 1 ข้อคืออะไร?", "q_en": "What is a drawback of the Gabor-Granger Model compared to a single direct question?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ต้องใช้จำนวนคำถามมากกว่า (ถามซ้ำหลายระดับราคาตามเส้นทาง) และผู้ตอบยังอาจตอบราคาสูงเกินจริงเพื่อรักษาภาพลักษณ์ได้", "en": "Requires asking multiple sequential questions per respondent, and respondents may still inflate answers due to social desirability"}, {"th": "ไม่สามารถหาจุดทำรายได้สูงสุดได้", "en": "Cannot identify the revenue-maximizing price"}, {"th": "ใช้ได้เฉพาะกับสินค้ามือสองเท่านั้น", "en": "Works only for secondhand goods"}, {"th": "ไม่สามารถคำนวณความยืดหยุ่นของอุปสงค์ต่อราคาได้", "en": "Cannot calculate price elasticity of demand"}], "ans": 1, "short_th": "ใช้คำถามหลายข้อกว่าและยังมีโอกาสเกิด Social Desirability Bias", "short_en": "Requires more questions and remains susceptible to social desirability bias.", "why_th": "ใช้คำถามหลายข้อกว่าและยังมีโอกาสเกิด Social Desirability Bias", "why_en": "Requires more questions and remains susceptible to social desirability bias.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก ไม่สามารถหาจุดทำรายได้สูงสุดได้ ไม่ถูกต้องตามกรณีศึกษา", "3": "ตัวเลือก ใช้ได้เฉพาะกับสินค้ามือสองเท่านั้น คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "4": "ตัวเลือก ไม่สามารถคำนวณความยืดหยุ่นของอุปสงค์ต่อราคาได้ ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "2": "Cannot identify the revenue-maximizing price is inconsistent with the case study.", "3": "Works only for secondhand goods deviates from Gabor-Granger procedures.", "4": "Cannot calculate price elasticity of demand does not match Chapter 7 data or rules."}}, {"q_th": "หากในแบบสำรวจ GG Model มีผู้ตอบทั้งหมด 40 คน (ที่ผ่านเกณฑ์ขั้นต่ำ) และมี 10 คนให้คะแนน 4–5 ที่ราคาสูงสุด 800 บาท ร้อยละของกลุ่มนี้คือเท่าใด?", "q_en": "If 40 valid respondents complete a GG survey and 10 rate 800 Baht (the highest price) as 4–5, what is this group's percentage?", "opts": [{"th": "10.00%", "en": "10.00%"}, {"th": "40.00%", "en": "40.00%"}, {"th": "4.00%", "en": "4.00%"}, {"th": "25.00%", "en": "25.00%"}, {"th": "50.00%", "en": "50.00%"}], "ans": 3, "short_th": "(10 / 40) × 100 = 25.00%", "short_en": "(10 / 40) × 100 = 25.00%.", "why_th": "(10 / 40) × 100 = 25.00%", "why_en": "(10 / 40) × 100 = 25.00%.", "wrong_th": {"0": "ตัวเลือก 10.00% ไม่ตรงกับหลักการหรือข้อมูลในบทที่ 7", "1": "ตัวเลือก 40.00% คลาดเคลื่อนจากขั้นตอน Gabor-Granger Model", "2": "ตัวเลือก 4.00% ไม่ถูกต้องตามกรณีศึกษา", "4": "ตัวเลือก 50.00% ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "10.00% does not match Chapter 7 data or rules.", "1": "40.00% deviates from Gabor-Granger procedures.", "2": "4.00% is inconsistent with the case study.", "4": "50.00% is incorrect."}}];</script>
     
   </main>
@@ -2429,8 +2430,19 @@ body {
       if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
     }
 
+    function reorderBilingualContent(root) {
+      const scope = root || document;
+      scope.querySelectorAll('.th-text').forEach(th => {
+        const en = th.nextElementSibling;
+        if (en && en.classList.contains('en-text')) {
+          th.parentNode.insertBefore(en, th);
+        }
+      });
+    }
+
     // Language Toggle (Both / TH / EN)
     window.setLang = function(mode, save = true) {
+      reorderBilingualContent(document);
       document.body.classList.remove('lang-th', 'lang-en');
       if (mode === 'th') document.body.classList.add('lang-th');
       if (mode === 'en') document.body.classList.add('lang-en');
@@ -2560,6 +2572,7 @@ body {
       }
 
       fb.innerHTML = html;
+      reorderBilingualContent(fb);
       fb.classList.add('show');
     }
 
@@ -2603,15 +2616,100 @@ body {
         </div>`;
       }).join('');
 
+      reorderBilingualContent(container);
       Object.keys(saved).forEach(k => {
         renderFeedback(parseInt(k, 10), saved[k]);
       });
       updateScoreBoard();
     };
 
+    function renderFillBlanks() {
+      const questions = window.FILL_BLANK_DATA;
+      const quizSection = document.getElementById('quiz-section');
+      if (!Array.isArray(questions) || !questions.length || !quizSection ||
+          document.getElementById('fill-blank-section')) return;
+
+      const section = document.createElement('section');
+      section.className = 'card';
+      section.id = 'fill-blank-section';
+      section.innerHTML = '<h2>✍️ Fill in the Blank Practice / แบบฝึกหัดเติมคำ</h2>' +
+        '<p><span class="en-text">Complete each sentence. English appears first, followed by a Thai translation. Answers may be entered in either language.</span>' +
+        '<span class="th-text">เติมคำในแต่ละประโยค โดยแสดงภาษาอังกฤษก่อนคำแปลไทย พิมพ์คำตอบได้ทั้งภาษาอังกฤษหรือภาษาไทย</span></p>' +
+        '<p class="fill-blank-score" id="fill-blank-score" aria-live="polite"></p>' +
+        '<div id="fill-blank-container"></div>';
+      quizSection.parentNode.insertBefore(section, quizSection);
+
+      const container = section.querySelector('#fill-blank-container');
+      const score = section.querySelector('#fill-blank-score');
+      const results = [];
+
+      function normalizeAnswer(value) {
+        return String(value || '').normalize('NFKC').toLocaleLowerCase()
+          .replace(/[^\p{L}\p{N}]/gu, '');
+      }
+
+      function updateScore() {
+        const answered = results.filter(result => result !== undefined).length;
+        const correct = results.filter(result => result === true).length;
+        score.innerHTML = '<span class="en-text">Score: ' + correct + '/' + questions.length +
+          ' correct · ' + answered + '/' + questions.length + ' answered</span>' +
+          '<span class="th-text">คะแนน: ถูก ' + correct + '/' + questions.length +
+          ' ข้อ · ตอบแล้ว ' + answered + '/' + questions.length + ' ข้อ</span>';
+      }
+
+      questions.forEach((question, index) => {
+        const card = document.createElement('article');
+        card.className = 'fill-blank-card';
+        card.innerHTML = '<div class="q-title"><span class="q-num">Q' + (index + 1) + '</span>' +
+          '<div class="fill-blank-prompts"><div class="en-text">' + question.en + '</div>' +
+          '<div class="th-text">' + question.th + '</div></div></div>' +
+          '<label class="fill-blank-entry"><span class="en-text">Your answer</span>' +
+          '<span class="th-text">คำตอบของคุณ</span><input type="text" autocomplete="off" ' +
+          'aria-label="Answer to fill-in-the-blank question ' + (index + 1) + '"></label>' +
+          '<button type="button" class="btn btn-primary fill-blank-check">Check answer / ตรวจคำตอบ</button>' +
+          '<div class="fill-blank-feedback" aria-live="polite"></div>';
+
+        const input = card.querySelector('input');
+        const checkButton = card.querySelector('.fill-blank-check');
+        const feedback = card.querySelector('.fill-blank-feedback');
+
+        function checkAnswer() {
+          const entered = normalizeAnswer(input.value);
+          if (!entered) {
+            feedback.innerHTML = '<span class="en-text">Type an answer first.</span>' +
+              '<span class="th-text">กรุณาพิมพ์คำตอบก่อน</span>';
+            reorderBilingualContent(feedback);
+            input.focus();
+            return;
+          }
+          const accepted = question.answers.map(normalizeAnswer);
+          const correct = accepted.includes(entered);
+          results[index] = correct;
+          card.classList.toggle('answered-correct', correct);
+          card.classList.toggle('answered-wrong', !correct);
+          feedback.innerHTML = correct
+            ? '<strong class="en-text">✅ Correct!</strong><strong class="th-text">✅ ถูกต้อง!</strong>'
+            : '<span class="en-text">Answer: <strong>' + question.answerEn + '</strong></span>' +
+              '<span class="th-text">คำตอบ: <strong>' + question.answerTh + '</strong></span>';
+          reorderBilingualContent(feedback);
+          updateScore();
+        }
+
+        checkButton.addEventListener('click', checkAnswer);
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') checkAnswer();
+        });
+        container.appendChild(card);
+      });
+
+      reorderBilingualContent(section);
+      updateScore();
+    }
+
     if (window.QUIZ_DATA) {
       window.renderQuiz();
     }
+    renderFillBlanks();
 
     if (chapterId === 'hub') {
       try {
@@ -2632,12 +2730,9 @@ body {
   } else {
     initApp();
   }
-})();
-</script>
+})();</script>
 
-<script>
-
-/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
+<script>/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
 (function() {
   function initGoodNotes() {
     if (document.getElementById('gn-toolbar')) return;
@@ -2653,6 +2748,9 @@ body {
     let color = '#ef4444';
     let size = 4;
     let isDrawing = false;
+    let strokeFrame = 0;
+    let renderedPointCount = 0;
+    let canvasScale = 1;
     let currentStroke = null;
     let strokes = [];
     let stickers = [];
@@ -2790,16 +2888,21 @@ body {
     function resizeCanvas() {
       const { w, h } = getDocSize();
       const dpr = window.devicePixelRatio || 1;
+      const scale = Math.min(dpr, Math.sqrt(16000000 / Math.max(1, w * h)));
+      const pixelWidth = Math.max(1, Math.round(w * scale));
+      const pixelHeight = Math.max(1, Math.round(h * scale));
+      const changed = canvas.width !== pixelWidth || canvas.height !== pixelHeight ||
+        canvas.style.width !== w + 'px' || canvas.style.height !== h + 'px' ||
+        canvasScale !== scale;
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       stickerLayer.style.width = w + 'px';
       stickerLayer.style.height = h + 'px';
-      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      redrawAll();
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+      canvasScale = scale;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      if (changed) redrawAll();
     }
 
     function drawStroke(s) {
@@ -2834,8 +2937,44 @@ body {
       ctx.restore();
     }
 
+    function drawStrokeSegment(s, startIndex) {
+      const points = s.points;
+      if (!points || points.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (s.tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = s.size * 3.8;
+      } else if (s.tool === 'highlighter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 0.34;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size * 4.5;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1.0;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size;
+      }
+      const first = points[Math.min(startIndex, points.length - 1)];
+      ctx.beginPath();
+      ctx.moveTo(first.x, first.y);
+      for (let i = Math.max(startIndex + 1, 1); i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      if (points.length === 1) {
+        ctx.lineTo(first.x + 0.1, first.y + 0.1);
+      }
+      ctx.stroke();
+      ctx.restore();
+      renderedPointCount = points.length;
+    }
+
     function redrawAll() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const { w, h } = getDocSize();
+      ctx.clearRect(0, 0, w, h);
       for (const s of strokes) drawStroke(s);
       if (currentStroke) drawStroke(currentStroke);
     }
@@ -2853,23 +2992,38 @@ body {
       canvas.setPointerCapture(e.pointerId);
       isDrawing = true;
       currentStroke = { tool: mode, color, size: Number(size), points: [getDocPoint(e)] };
-      redrawAll();
+      renderedPointCount = 0;
+      drawStrokeSegment(currentStroke, 0);
     });
 
     canvas.addEventListener('pointermove', (e) => {
       if (!isDrawing || !currentStroke) return;
       e.preventDefault();
       currentStroke.points.push(getDocPoint(e));
-      redrawAll();
+      if (!strokeFrame) {
+        strokeFrame = requestAnimationFrame(() => {
+          strokeFrame = 0;
+          if (currentStroke && renderedPointCount < currentStroke.points.length) {
+            drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+          }
+        });
+      }
     });
 
     function finishStroke() {
       if (!isDrawing) return;
       isDrawing = false;
       if (currentStroke) {
+        if (strokeFrame) {
+          cancelAnimationFrame(strokeFrame);
+          strokeFrame = 0;
+        }
+        if (renderedPointCount < currentStroke.points.length) {
+          drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+        }
         strokes.push(currentStroke);
         currentStroke = null;
-        redrawAll();
+        renderedPointCount = 0;
         saveState();
       }
     }
@@ -3095,12 +3249,20 @@ body {
     });
 
     // Keep canvas aligned when sections/answers expand or collapse
+    let resizeFrame = 0;
+    function scheduleCanvasResize() {
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resizeCanvas();
+      });
+    }
     if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => resizeCanvas());
+      const ro = new ResizeObserver(scheduleCanvasResize);
       ro.observe(document.body);
     }
-    window.addEventListener('resize', resizeCanvas);
-    setTimeout(resizeCanvas, 400);
+    window.addEventListener('resize', scheduleCanvasResize);
+    setTimeout(scheduleCanvasResize, 400);
 
     openDB().then(() => loadState());
   }
@@ -3110,8 +3272,6 @@ body {
   } else {
     initGoodNotes();
   }
-})();
-
-</script>
+})();</script>
 </body>
 </html>

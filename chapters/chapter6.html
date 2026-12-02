@@ -745,9 +745,9 @@ body {
       <span>Bilingual Study &amp; Exam Hub</span>
     </a>
     <div class="controls">
-      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇹🇭+🇬🇧 2 ภาษา</button>
-      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
+      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇬🇧+🇹🇭 Bilingual</button>
       <button type="button" class="btn" data-lang-btn="en" onclick="setLang('en')">🇬🇧 EN</button>
+      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
       <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
     </div>
   </header>
@@ -2410,6 +2410,7 @@ body {
           <div class="feedback-box" id="fb-29"></div>
         </div></div>
     </section>
+    <script src="../fill-blank-data.js"></script>
     <script>window.QUIZ_DATA = [{"q_th": "ในการสำรวจ Direct Asking หากผู้บริโภคประเมินว่า 'อรรถประโยชน์ (Consumer Utility)' ของหูฟังไร้สายรุ่นหนึ่งมีค่าเท่ากับ 1,500 บาท ข้อใดจะเกิดขึ้นเมื่อผู้ขายตั้งราคา 1,200 บาท เทียบกับ 1,800 บาท?", "q_en": "In Direct Asking, if a consumer values a pair of wireless earbuds at a Consumer Utility of 1,500 Baht, what happens at a price of 1,200 Baht vs. 1,800 Baht?", "opts": [{"th": "ผู้ขายต้องขายที่ 1,500 บาทเท่านั้นจึงจะขายได้", "en": "The seller can only sell at exactly 1,500 Baht"}, {"th": "Utility จะเปลี่ยนเป็น 1,800 บาทอัตโนมัติ", "en": "Utility automatically rises to 1,800 Baht"}, {"th": "ที่ราคา 1,200 บาท ลูกค้าจะซื้อเพราะราคาต่ำกว่า Utility (คุ้มค่า) แต่ที่ 1,800 บาท ลูกค้าจะไม่ซื้อเพราะเกินเพดานความคุ้มค่า", "en": "At 1,200 Baht the buyer purchases (price ≤ utility), whereas at 1,800 Baht they refuse because price exceeds utility"}, {"th": "ลูกค้าจะซื้อที่ราคา 1,800 บาทเท่านั้นเพราะแพงกว่า", "en": "The buyer purchases only at 1,800 Baht"}, {"th": "ลูกค้าจะไม่ซื้อทั้งสองราคา", "en": "The buyer refuses both prices"}], "ans": 2, "short_th": "ซื้อที่ 1,200 บาท (≤ Utility) และไม่ซื้อที่ 1,800 บาท (> Utility)", "short_en": "Buys at 1,200 Baht (≤ Utility) and declines at 1,800 Baht (> Utility).", "why_th": "Consumer Utility ทำหน้าที่เป็นเพดาน WTP ในใจลูกค้า หากราคาไม่เกิน Utility ลูกค้าจะรู้สึกคุ้มค่าและตัดสินใจซื้อ", "why_en": "Consumer utility sets the buyer's WTP ceiling; prices at or below utility trigger purchase.", "wrong_th": {"0": "ราคาใด ๆ ที่ไม่เกิน 1,500 บาท (เช่น 1,200 บาท) ลูกค้ายินดีซื้อ", "1": "Utility ขึ้นกับคุณค่าสินค้าที่รับรู้ ไม่ใช่ป้ายราคา", "3": "ราคาสูงกว่า Utility ทำให้รู้สึกไม่คุ้มค่า", "4": "1,200 บาทอยู่ภายในเพดาน WTP 1,500 บาท"}, "wrong_en": {"0": "Any price at or below 1,500 Baht is acceptable to the buyer.", "1": "Utility reflects perceived product value, not the sticker price.", "3": "Price exceeding utility feels not worth the cost.", "4": "1,200 Baht is within the 1,500 Baht WTP ceiling."}}, {"q_th": "ข้อจำกัดเฉพาะตัวของวิธี 'Direct Asking' (ถามราคาสูงสุดเพียง 1 คำถาม) เมื่อเทียบกับวิธี 'Indirect Asking' (GG และ VW Model) คือข้อใด?", "q_en": "What is a specific drawback of single-question 'Direct Asking' compared to 'Indirect Asking' (GG and VW Models)?", "opts": [{"th": "ห้ามใช้กับสินค้าดิจิทัลหรือบริการรายเดือน", "en": "Cannot be used for digital subscriptions"}, {"th": "ไม่สามารถนำมาสร้างกราฟ Demand Curve ได้", "en": "Cannot generate a Demand Curve"}, {"th": "ต้องเขียนคำสั่ง SPSS Syntax ทุกครั้ง", "en": "Requires writing SPSS Syntax every time"}, {"th": "เปิดโอกาสให้ผู้ตอบคิดเพียงครั้งเดียวโดยไม่มีตัวเลขราคาอ้างอิงให้เปรียบเทียบ ทำให้บางคนลังเลหรือไม่แน่ใจว่าราคาที่เหมาะสมควรเป็นเท่าใด", "en": "Gives respondents only one chance to think without reference price points, causing hesitation or uncertainty about what price is realistic"}, {"th": "ใช้เวลาเก็บข้อมูลนานกว่า Conjoint Analysis 10 เท่า", "en": "Takes 10× longer than Conjoint Analysis"}], "ans": 3, "short_th": "ให้โอกาสคิดครั้งเดียวโดยไม่มีราคาเปรียบเทียบ ทำให้ผู้ตอบลังเลตัวเลข", "short_en": "Only one chance to think without price benchmarks, causing respondent hesitation.", "why_th": "บทที่ 6.1 อธิบายว่าการถามตรงครั้งเดียวทำให้ผู้ตอบบางคนคิดไม่ออกทันที วิธี Indirect Asking จึงแก้ปัญหานี้ด้วยการไล่ถามทีละระดับราคา", "why_en": "Section 6.1 explains that a single cold question leaves some respondents unsure, which Indirect Asking solves via sequential price prompts.", "wrong_th": {"0": "กรณีศึกษา Spotify และอินเทอร์เน็ตในบทที่ 6 ล้วนเป็นบริการรายเดือน", "1": "สามารถสร้างกราฟ Demand Curve (Figure 6.2) ได้", "2": "คำนวณตารางความถี่สะสมใน Excel ได้ง่าย", "4": "Direct Asking เป็นวิธีที่รวดเร็วที่สุด"}, "wrong_en": {"0": "Spotify and internet plans in Ch.6 are both subscriptions.", "1": "Generates a Demand Curve as shown in Figure 6.2.", "2": "Easily analyzed in Excel.", "4": "Direct Asking is the fastest method."}}, {"q_th": "ใน Table 6.2 (ตัวอย่างบริการอินเทอร์เน็ต 300/300 Mbps) หากราคาขายอยู่ที่ 250 บาท จะมีร้อยละสะสมของผู้ที่ยังซื้อสินค้าเท่ากับกี่เปอร์เซ็นต์?", "q_en": "In Table 6.2 (300/300 Mbps internet), at the lowest surveyed price of 250 Baht, what is the cumulative percentage of buyers?", "opts": [{"th": "100% (กลุ่มตัวอย่างทั้งหมดยอมซื้อที่ราคานี้)", "en": "100% (all surveyed respondents buy at this price)"}, {"th": "6% (เฉพาะผู้ที่ตอบ 250 บาท)", "en": "6% (only those who stated 250 Baht)"}, {"th": "50%", "en": "50%"}, {"th": "0%", "en": "0%"}, {"th": "85%", "en": "85%"}], "ans": 0, "short_th": "100% (เมื่อบวกสะสมจาก 550 บาทลงมาถึง 250 บาทครบทุกคน)", "short_en": "100% (cumulative sum from 550 Baht down to 250 Baht covers all respondents).", "why_th": "เมื่อสะสมจากราคาสูงสุด (550 บาท = 6%) ลงมาจนถึงราคาต่ำสุดในตาราง (250 บาท) ผลรวมสะสมจะครบ 100% เสมอ", "why_en": "Accumulating from the highest price (550 Baht = 6%) down to the lowest surveyed price (250 Baht) always reaches 100%.", "wrong_th": {"1": "6% คือผู้ที่ตอบเพดานสูงสุด 250 บาท แต่ผู้ที่ยอมจ่าย 319–550 บาทอีก 94% ก็ซื้อที่ 250 บาทด้วย", "2": "ไม่ตรงกับข้อมูล Table 6.2", "3": "0% จะเกิดเมื่อราคาสูงเกินเพดานของทุกคน", "4": "85% เป็นร้อยละสะสมที่ราคา 360 บาท"}, "wrong_en": {"1": "6% is the 250-Baht bracket alone; the other 94% with higher WTP also buy at 250 Baht.", "2": "Does not match Table 6.2.", "3": "0% occurs above everyone's maximum WTP.", "4": "85% is the cumulative share at 360 Baht."}}, {"q_th": "จาก Table 6.2 (บริการอินเทอร์เน็ต 300/300 Mbps) หากที่ราคา 360 บาท มีร้อยละสะสมของผู้ที่ยังซื้อเท่ากับ 85% รายได้ประมาณการต่อ 100 คน (Revenue per 100 people) คือเท่าใด?", "q_en": "In Table 6.2 (300/300 Mbps internet), at a price of 360 Baht, the cumulative buyer percentage is 85%. What is the estimated Revenue per 100 people?", "opts": [{"th": "30,600 บาท", "en": "30,600 Baht"}, {"th": "9,360 บาท", "en": "9,360 Baht"}, {"th": "25,000 บาท", "en": "25,000 Baht"}, {"th": "23,010 บาท", "en": "23,010 Baht"}, {"th": "29,986 บาท", "en": "29,986 Baht"}], "ans": 0, "short_th": "360 บาท × 85 คน = 30,600 บาท (จุดรายได้สูงสุดในตาราง)", "short_en": "360 Baht × 85 buyers = 30,600 Baht (peak revenue in Table 6.2).", "why_th": "Revenue per 100 people = Price × Cumulative % = 360 × 85 = 30,600 บาท ซึ่งเป็นจุดสูงสุดของเส้น Revenue Curve (Figure 6.3)", "why_en": "Revenue per 100 people = 360 × 85 = 30,600 Baht, the peak of the Revenue Curve in Figure 6.3.", "wrong_th": {"1": "นำราคา 360 คูณร้อยละเดี่ยว 26% แทนที่จะคูณร้อยละสะสม 85%", "2": "25,000 บาท เป็นรายได้ต่อ 100 คนที่ราคา 250 บาท (250 × 100)", "3": "23,010 บาท เป็นรายได้ต่อ 100 คนที่ราคา 390 บาท (390 × 59)", "4": "29,986 บาท เป็นรายได้ต่อ 100 คนที่ราคา 319 บาท (319 × 94)"}, "wrong_en": {"1": "Multiplies 360 by the single-row 26% instead of cumulative 85%.", "2": "25,000 Baht is revenue per 100 people at 250 Baht (250 × 100).", "3": "23,010 Baht is revenue per 100 people at 390 Baht (390 × 59).", "4": "29,986 Baht is revenue per 100 people at 319 Baht (319 × 94)."}}, {"q_th": "จากข้อมูลความยืดหยุ่นของอุปสงค์ต่อราคาในบทที่ 6.2 เหตุใดราคา 360 บาทจึงเหมาะสมที่สุดเมื่อพิจารณาความชันของเส้นอุปสงค์?", "q_en": "Based on the price elasticity analysis in Section 6.2, why is 360 Baht the optimal price?", "opts": [{"th": "เพราะราคา 360 บาท ทำให้ต้นทุนคงที่กลายเป็นศูนย์", "en": "Because 360 Baht reduces fixed costs to zero"}, {"th": "เพราะช่วง 250–360 บาท ความยืดหยุ่นต่ำ (Inelastic: -0.22 และ -0.74) แต่หากขึ้นราคาเกิน 360 บาท ความไวต่อราคาจะพุ่งสูงมาก (-3.67)", "en": "Because from 250–360 Baht demand is inelastic (-0.22 and -0.74), whereas above 360 Baht elasticity jumps sharply to -3.67"}, {"th": "เพราะไม่มีใครตอบราคาอื่นเลยนอกจาก 360 บาท", "en": "Because nobody answered any price other than 360 Baht"}, {"th": "เพราะความยืดหยุ่นมีค่าเป็นบวก (+3.67) แปลว่ายิ่งแพงคนยิ่งซื้อเยอะ", "en": "Because elasticity is positive (+3.67), meaning higher prices boost sales"}, {"th": "เพราะที่ราคา 360 บาท มีลูกค้าซื้อครบ 100% เต็มตลาด", "en": "Because 100% of customers buy at 360 Baht"}], "ans": 1, "short_th": "ต่ำกว่า 360 บาทลูกค้าไม่ค่อยอ่อนไหว (Inelastic) แต่เกิน 360 บาทลูกค้าหายฮวบ (Elastic = -3.67)", "short_en": "Below 360 Baht demand is inelastic, but above 360 Baht elasticity surges to -3.67.", "why_th": "ช่วง 250→319 (E = -0.22) และ 319→360 (E = -0.74) ลูกค้าไม่ค่อยอ่อนไหวต่อราคา ขึ้นราคาถึง 360 บาทจึงได้รายได้เพิ่ม แต่พอขยับจาก 360→390 ความยืดหยุ่นพุ่งเป็น -3.67 ทำให้รายได้ร่วงหนัก", "why_en": "Between 250 and 360 Baht, elasticity is inelastic (-0.22, -0.74), allowing price increases; above 360 Baht, elasticity spikes to -3.67, slashing revenue.", "wrong_th": {"0": "ไม่ได้พิจารณาต้นทุนคงที่ในตารางนี้", "2": "มีผู้ตอบกระจายตั้งแต่ 250 ถึง 550 บาท", "3": "ความยืดหยุ่นติดลบ (-3.67) แปลว่าขึ้นราคาแล้วคนเลิกซื้อจำนวนมาก", "4": "ที่ 360 บาท มีผู้ซื้อสะสม 85% (100% อยู่ที่ราคา 250 บาท)"}, "wrong_en": {"0": "Fixed costs are not part of this table.", "2": "Responses spanned 250 to 550 Baht.", "3": "Elasticity is negative (-3.67), meaning buyers drop off sharply.", "4": "85% buy at 360 Baht (100% is at 250 Baht)."}}, {"q_th": "กรณีศึกษาร้านแหลมเจริญซีฟู้ด (Figure 6.6) นำข้อมูล WTP มาประยุกต์ใช้ร่วมกับเทคนิคการตั้งราคา 3 รูปแบบใดพร้อมกัน?", "q_en": "In the Laem Charoen Seafood case (Figure 6.6), which three pricing techniques are applied simultaneously?", "opts": [{"th": "Dynamic Pricing, Geographic Pricing และ Zone Pricing", "en": "Dynamic, Geographic, and Zone Pricing"}, {"th": "Skimming Pricing, Penetration Pricing และ Predatory Pricing", "en": "Skimming, Penetration, and Predatory Pricing"}, {"th": "Product Line Pricing, Bundling และ Optional Product Pricing", "en": "Product Line Pricing, Bundling, and Optional Product Pricing"}, {"th": "Drip Pricing, Deceptive Pricing และ Price Gouging", "en": "Drip, Deceptive, and Price Gouging"}, {"th": "Markup on Cost, Markup on Price และ Target Return Pricing", "en": "Markup on Cost, Markup on Price, and Target Return Pricing"}], "ans": 2, "short_th": "Product Line Pricing (699/969/1,199), Bundling (จัดเซต) และ Optional Product Pricing (ของหวาน/เมนูเพิ่ม 69 บาท)", "short_en": "Product Line Pricing (699/969/1,199), Bundling (meal sets), and Optional Product Pricing (69 Baht dessert add-ons).", "why_th": "แหลมเจริญซีฟู้ดแบ่งชุดเซต 3 ระดับราคา 699, 969, 1,199 บาท (Product Line Pricing + Bundling) และมีเมนูสั่งเพิ่ม/ของหวาน 69 บาท (Optional Product Pricing)", "why_en": "Laem Charoen offers 3 tiered sets at 699, 969, and 1,199 Baht (Product Line + Bundling) plus 69 Baht add-on desserts (Optional Product Pricing).", "wrong_th": {"0": "ไม่ตรงกับกรณีศึกษา Figure 6.6", "1": "ไม่ใช่เทคนิคที่กล่าวถึงในกรณีศึกษาแหลมเจริญซีฟู้ด", "3": "เป็นประเด็นด้านจริยธรรมการตั้งราคา", "4": "เป็นวิธีคำนวณฐานต้นทุน ไม่ใช่เทคนิคการจัดชุดเมนู"}, "wrong_en": {"0": "Does not match Figure 6.6.", "1": "Not the three techniques cited for Laem Charoen Seafood.", "3": "Those are ethical pricing issues.", "4": "Those are cost-based pricing methods."}}, {"q_th": "ใน Box-and-Whisker Plot (Figure 6.7) ขอบบนของกล่องสี่เหลี่ยม (Upper edge of the box) และขอบล่างของกล่องสี่เหลี่ยม (Lower edge of the box) แทนค่าสถิติใดตามลำดับ?", "q_en": "In a Box-and-Whisker Plot (Figure 6.7), what statistics do the upper edge and lower edge of the central box represent respectively?", "opts": [{"th": "Q3 (75th Percentile) และ Q1 (25th Percentile)", "en": "Q3 (75th Percentile) and Q1 (25th Percentile)"}, {"th": "Q4 (Maximum) และ Q0 (Minimum)", "en": "Q4 (Maximum) and Q0 (Minimum)"}, {"th": "Median และ Mean", "en": "Median and Mean"}, {"th": "ราคาทุน และ ราคาขาย", "en": "Cost price and Selling price"}, {"th": "Mean และ Mode", "en": "Mean and Mode"}], "ans": 0, "short_th": "ขอบบนกล่อง = Q3 (75%) และขอบล่างกล่อง = Q1 (25%)", "short_en": "Top of box = Q3 (75%) and bottom of box = Q1 (25%).", "why_th": "กล่องตรงกลางครอบคลุมข้อมูล 50% ตรงกลาง ตั้งแต่ Quartile 1 (25%) ถึง Quartile 3 (75%)", "why_en": "The central box spans the middle 50% of data from Quartile 1 (25%) to Quartile 3 (75%).", "wrong_th": {"1": "Q4 และ Q0 คือปลายเส้นหนวด (Whiskers) ด้านบนสุดและล่างสุด", "2": "Median คือเส้นขวางกลางกล่อง และ Mean คือเครื่องหมาย ×", "3": "Box plot แสดงการกระจายตัวของ WTP", "4": "กล่องสี่เหลี่ยมแสดงช่วงควอไทล์ Q1 ถึง Q3"}, "wrong_en": {"1": "Q4 and Q0 are the outer whisker endpoints.", "2": "Median is the line inside the box and Mean is the × marker.", "3": "Box plots show WTP distribution.", "4": "The box spans the interquartile range Q1 to Q3."}}, {"q_th": "จากกรณีศึกษา Spotify (Figure 6.4) เมื่อถามความเต็มใจจ่ายรวม (Overall WTP) ก่อนแยกฟีเจอร์ พบว่าค่าเฉลี่ย WTP ของผู้ใช้บริการอยู่ที่เท่าใด?", "q_en": "In the Spotify case study (Figure 6.4), when asking overall WTP before breaking down individual features, what was the average WTP?", "opts": [{"th": "$10.04 (อยู่ในช่วง $5–$15)", "en": "$10.04 (within a $5–$15 range)"}, {"th": "$18.96", "en": "$18.96"}, {"th": "$50.00", "en": "$50.00"}, {"th": "$7.74", "en": "$7.74"}, {"th": "$22.08", "en": "$22.08"}], "ans": 0, "short_th": "$10.04 (ช่วงคำตอบ $5–$15)", "short_en": "$10.04 (within a $5–$15 response range).", "why_th": "Figure 6.4 แสดงผลสำรวจเบื้องต้นว่าผู้ใช้ให้ค่า WTP เฉลี่ยอยู่ที่ $10.04 ก่อนที่บริษัทจะแยกถามรายฟีเจอร์ใน Figure 6.5 เพื่อจัดแพ็กเกจ", "why_en": "Figure 6.4 shows an overall average WTP of $10.04 before Spotify segmented WTP by feature in Figure 6.5.", "wrong_th": {"1": "$18.96 เป็น WTP เฉพาะของแพ็กเกจ 5 บัญชี", "2": "สูงเกินช่วงคำตอบใน Figure 6.4", "3": "$7.74 เป็น WTP ของฟีเจอร์ Play any track", "4": "$22.08 เป็น WTP เฉพาะของฟีเจอร์ Lossless Audio"}, "wrong_en": {"1": "$18.96 was for the 5-user plan.", "2": "Exceeds the Figure 6.4 survey range.", "3": "$7.74 was for 'Play any track'.", "4": "$22.08 was specifically for Lossless Audio."}}, {"q_th": "เหตุใดวิธีที่ 3 (Product/Price Mix Model) จึงถูกพัฒนาขึ้นเพื่อแก้จุดอ่อนของวิธี Direct Asking และ Indirect Asking?", "q_en": "Why was Method 3 (Product/Price Mix Model) developed to overcome limitations of Direct and Indirect Asking?", "opts": [{"th": "เพราะวิธีที่ 3 ไม่ต้องใช้ข้อมูลจากผู้บริโภคเลยแม้แต่คนเดียว", "en": "Because Method 3 requires zero consumer data"}, {"th": "เพราะกฎหมายห้ามถามความเต็มใจจ่ายโดยตรง", "en": "Because laws prohibit asking WTP directly"}, {"th": "เพราะการถามตรงและถามอ้อมมักพิจารณาสินค้าทีละแบบและเสี่ยงต่อ Social Desirability Bias แต่ Product/Price Mix Model ให้ลูกค้าเปรียบเทียบคุณสมบัติและราคาพร้อมกันเหมือนในตลาดจริง", "en": "Because direct/indirect methods evaluate a single product and suffer from Social Desirability Bias, whereas Product/Price Mix simulates real multi-attribute price tradeoffs"}, {"th": "เพราะวิธีที่ 3 ใช้ได้เฉพาะสินค้าที่แจกฟรีเท่านั้น", "en": "Because Method 3 works only for free products"}, {"th": "เพราะวิธีที่ 3 ง่ายและเร็วกว่าการถามตรง 100 เท่า", "en": "Because Method 3 is 100× faster and simpler than direct asking"}], "ans": 2, "short_th": "จำลองการตัดสินใจเลือกซื้อจริง (เทียบคุณสมบัติพร้อมราคา) และลดอคติอยากดูดี", "short_en": "Simulates realistic multi-attribute tradeoffs and mitigates Social Desirability Bias.", "why_th": "Product/Price Mix Model ไม่ถามตัวเลขราคาตรง ๆ แต่ให้ผู้ตอบเปรียบเทียบคุณสมบัติพร้อมราคาเหมือนตอนช้อปปิ้งจริง ทำให้ผลลัพธ์แม่นยำและลดอคติ", "why_en": "Product/Price Mix Model avoids direct price quotes and simulates realistic feature-price tradeoffs, reducing bias.", "wrong_th": {"0": "ยังคงต้องเก็บข้อมูลการจัดอันดับหรือเลือกคู่สินค้าจากผู้บริโภค", "1": "ไม่มีข้อห้ามทางกฎหมาย", "3": "ไม่เป็นความจริง", "4": "ตรงกันข้าม วิธีที่ 3 ซับซ้อนและดำเนินการยากกว่ามาก"}, "wrong_en": {"0": "It still requires consumer preference data.", "1": "No legal ban exists.", "3": "Incorrect.", "4": "On the contrary, Method 3 is much more complex and harder to execute."}}, {"q_th": "รายได้ต่อ 100 คนใน Column 5 ของ Table 6.2 มีข้อควรระวังในการตีความอย่างไร?", "q_en": "What caveat applies when interpreting 'Revenue per 100 people' in Column 5 of Table 6.2?", "opts": [{"th": "ห้ามนำไปใช้สร้างกราฟ Revenue Curve เด็ดขาด", "en": "It must never be plotted on a Revenue Curve"}, {"th": "ตัวเลขนี้ใช้ได้เฉพาะร้านค้าที่มีลูกค้าไม่เกิน 100 คนต่อปี", "en": "Only valid for stores with fewer than 100 annual customers"}, {"th": "ต้องหารด้วย 1,000 เสมอก่อนนำไปเสนอผู้บริหาร", "en": "Must always be divided by 1,000 before reporting"}, {"th": "เป็นกำไรสุทธิหลังหักภาษีและต้นทุนคงที่ทั้งหมดแล้ว", "en": "It represents net profit after all taxes and fixed costs"}, {"th": "เป็นเพียงตัวเลขประมาณการบนสมมติฐานว่ามีลูกค้า 100 คน หากต้องการทราบรายได้จริงต้องปรับสัดส่วนตามขนาดตลาดเป้าหมายจริง", "en": "It is an estimate assuming 100 consumers; actual revenue must be scaled proportionally to the true target market size"}], "ans": 4, "short_th": "เป็นค่าประมาณการบนฐาน 100 คน ต้องปรับสัดส่วนตามขนาดตลาดจริงเพื่อหารายได้จริง", "short_en": "It is a per-100 benchmark that must be scaled proportionally to actual market size.", "why_th": "บทที่ 6.2 ระบุว่า Revenue per 100 people เป็นการคำนวณบนสมมติฐานลูกค้า 100 คน เพื่อหาจุดราคาที่ทำรายได้สูงสุด หากต้องการรายได้จริงต้องคูณปรับตามจำนวนลูกค้าจริงในตลาด", "why_en": "Section 6.2 notes Revenue per 100 people assumes 100 buyers to locate peak revenue; actual revenue requires scaling to real market size.", "wrong_th": {"0": "ตัวเลขนี้ใช้พล็อตแกน Y ของกราฟ Revenue Curve (Figure 6.3)", "1": "เป็นฐานเทียบต่อร้อยคน (Per 100 people) เพื่อเปรียบเทียบง่าย", "2": "ต้องคูณขยายตามสัดส่วนขนาดตลาดจริง (เช่น ตลาด 10,000 คน คูณ 100)", "3": "ตัวเลขนี้คือรายได้ประมาณการ (Revenue) ยังไม่ได้หักต้นทุนใด ๆ"}, "wrong_en": {"0": "It is plotted on the Y-axis of the Revenue Curve (Figure 6.3).", "1": "It serves as a per-100 benchmark for easy scaling.", "2": "Scale up proportionally to actual market size.", "3": "It is gross estimated revenue, not net profit."}}, {"q_th": "ใครคือ 2 นักเศรษฐศาสตร์ผู้ร่วมพัฒนา Gabor-Granger Model (GG Model) ที่กล่าวถึงในบทที่ 6.1?", "q_en": "Which two scholars co-developed the Gabor-Granger Model mentioned in Section 6.1?", "opts": [{"th": "Aswath Damodaran และ Govender", "en": "Aswath Damodaran and Govender"}, {"th": "Peter van Westendorp และ Dan Nimer", "en": "Peter van Westendorp and Dan Nimer"}, {"th": "Clive William John Granger และ André Gabor", "en": "Clive William John Granger and André Gabor"}, {"th": "Adam Smith และ John Maynard Keynes", "en": "Adam Smith and John Maynard Keynes"}, {"th": "Philip Kotler และ Gary Armstrong", "en": "Philip Kotler and Gary Armstrong"}], "ans": 2, "short_th": "Clive Granger (รางวัลโนเบลเศรษฐศาสตร์ 2003) และ André Gabor", "short_en": "Clive Granger (2003 Nobel Laureate) and André Gabor.", "why_th": "Clive Granger (รางวัลโนเบลเศรษฐศาสตร์ 2003) และ André Gabor", "why_en": "Clive Granger (2003 Nobel Laureate) and André Gabor.", "wrong_th": {"0": "ตัวเลือก Aswath Damodaran และ Govender ไม่ถูกต้องตามตัวอย่างในบทเรียน", "1": "ตัวเลือก Peter van Westendorp และ Dan Nimer ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "3": "ตัวเลือก Adam Smith และ John Maynard Keynes ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก Philip Kotler และ Gary Armstrong คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing"}, "wrong_en": {"0": "Aswath Damodaran and Govender is inconsistent with the chapter examples.", "1": "Peter van Westendorp and Dan Nimer does not match Chapter 6 data or concepts.", "3": "Adam Smith and John Maynard Keynes is incorrect.", "4": "Philip Kotler and Gary Armstrong deviates from Customer Value-Based Pricing definitions."}}, {"q_th": "Peter H. van Westendorp นักเศรษฐศาสตร์ชาวดัตช์ เป็นผู้พัฒนาโมเดลใดที่เรียกอีกชื่อหนึ่งว่า Price Sensitivity Model?", "q_en": "Dutch economist Peter H. van Westendorp developed which model, also known as the Price Sensitivity Model?", "opts": [{"th": "Activity-Based Costing (ABC)", "en": "Activity-Based Costing (ABC)"}, {"th": "LINEST Regression Model", "en": "LINEST Regression Model"}, {"th": "van Westendorp Model (VW Model)", "en": "van Westendorp Model (VW Model)"}, {"th": "Gabor-Granger Model (GG Model)", "en": "Gabor-Granger Model (GG Model)"}, {"th": "BCG Growth-Share Matrix", "en": "BCG Growth-Share Matrix"}], "ans": 2, "short_th": "van Westendorp (VW Model) พัฒนาต่อยอดจาก GG Model", "short_en": "Peter van Westendorp developed the VW Model.", "why_th": "van Westendorp (VW Model) พัฒนาต่อยอดจาก GG Model", "why_en": "Peter van Westendorp developed the VW Model.", "wrong_th": {"0": "ตัวเลือก Activity-Based Costing (ABC) คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "1": "ตัวเลือก LINEST Regression Model ไม่ใช่คำตอบที่ถูกต้อง", "3": "ตัวเลือก Gabor-Granger Model (GG Model) ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "4": "ตัวเลือก BCG Growth-Share Matrix ไม่ถูกต้องตามตัวอย่างในบทเรียน"}, "wrong_en": {"0": "Activity-Based Costing (ABC) deviates from Customer Value-Based Pricing definitions.", "1": "LINEST Regression Model is incorrect.", "3": "Gabor-Granger Model (GG Model) does not match Chapter 6 data or concepts.", "4": "BCG Growth-Share Matrix is inconsistent with the chapter examples."}}, {"q_th": "คำว่า 'Consumer Utility' ในทางเศรษฐศาสตร์และการตั้งราคาหมายถึงอะไร?", "q_en": "What does 'Consumer Utility' mean in economics and pricing?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ค่าเสื่อมราคาเครื่องจักรรายปี", "en": "Annual machinery depreciation"}, {"th": "คุณค่าหรือความพึงพอใจที่ผู้บริโภคได้รับจากการใช้สินค้าหรือบริการ", "en": "The value or satisfaction a consumer derives from a product or service"}, {"th": "ต้นทุนค่าไฟฟ้าและค่าน้ำประปาของโรงงาน", "en": "Factory electricity and water utility bills"}, {"th": "อัตรากำไรขั้นต้นของร้านค้าปลีก", "en": "Retail gross profit margin"}], "ans": 2, "short_th": "Utility ในที่นี้หมายถึงอรรถประโยชน์/คุณค่าในใจผู้บริโภค", "short_en": "Utility means consumer satisfaction/perceived value.", "why_th": "Utility ในที่นี้หมายถึงอรรถประโยชน์/คุณค่าในใจผู้บริโภค", "why_en": "Utility means consumer satisfaction/perceived value.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก ค่าเสื่อมราคาเครื่องจักรรายปี คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "3": "ตัวเลือก ต้นทุนค่าไฟฟ้าและค่าน้ำประปาของโรงงาน ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "4": "ตัวเลือก อัตรากำไรขั้นต้นของร้านค้าปลีก ไม่ถูกต้องตามตัวอย่างในบทเรียน"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Annual machinery depreciation deviates from Customer Value-Based Pricing definitions.", "3": "Factory electricity and water utility bills does not match Chapter 6 data or concepts.", "4": "Retail gross profit margin is inconsistent with the chapter examples."}}, {"q_th": "ความสัมพันธ์ระหว่าง 'ราคาขาย (Price)' กับ 'อรรถประโยชน์ผู้บริโภค (Consumer Utility)' ในการตัดสินใจซื้อเป็นอย่างไร?", "q_en": "How do 'Price' and 'Consumer Utility' interact in a consumer's purchase decision?", "opts": [{"th": "เมื่อราคาสูงขึ้น Utility จะเพิ่มขึ้นตามเสมอ", "en": "Higher prices always increase utility"}, {"th": "หากราคาไม่เกินระดับ Utility ลูกค้าจะเต็มใจซื้อ แต่ถ้าราคาสูงเกิน Utility ลูกค้าจะรู้สึกไม่คุ้มค่าและไม่ซื้อ", "en": "If price does not exceed utility, the customer buys; if price exceeds utility, it feels not worth the cost and they do not buy"}, {"th": "ลูกค้าจะซื้อเฉพาะเมื่อราคาสูงกว่า Utility อย่างน้อย 2 เท่า", "en": "Customers buy only when price is at least 2× utility"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Utility ไม่มีผลต่อการตัดสินใจซื้อของลูกค้า", "en": "Utility has no impact on purchase decisions"}], "ans": 1, "short_th": "Utility ทำหน้าที่เป็นเพดานความคุ้มค่าในใจผู้บริโภค", "short_en": "Utility acts as the buyer's perceived value threshold.", "why_th": "Utility ทำหน้าที่เป็นเพดานความคุ้มค่าในใจผู้บริโภค", "why_en": "Utility acts as the buyer's perceived value threshold.", "wrong_th": {"0": "ตัวเลือก เมื่อราคาสูงขึ้น Utility จะเพิ่มขึ้นตามเสมอ ไม่ถูกต้องตามตัวอย่างในบทเรียน", "2": "ตัวเลือก ลูกค้าจะซื้อเฉพาะเมื่อราคาสูงกว่า Utility อย่างน้อย 2 เท่า ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก Utility ไม่มีผลต่อการตัดสินใจซื้อของลูกค้า คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing"}, "wrong_en": {"0": "Higher prices always increase utility is inconsistent with the chapter examples.", "2": "Customers buy only when price is at least 2× utility does not match Chapter 6 data or concepts.", "3": "Exclude all data and price randomly is incorrect.", "4": "Utility has no impact on purchase decisions deviates from Customer Value-Based Pricing definitions."}}, {"q_th": "ในการตั้งคำถาม Direct Asking แบบปลายเปิด (Open-ended) กับปลายปิด (Closed-ended) แตกต่างกันอย่างไร?", "q_en": "How do open-ended and closed-ended Direct Asking questions differ?", "opts": [{"th": "ปลายเปิดใช้ถามคู่แข่ง ส่วนปลายปิดใช้ถามพนักงาน", "en": "Open-ended asks rivals; closed-ended asks staff"}, {"th": "ปลายเปิดให้ผู้ตอบระบุตัวเลขราคาเองอย่างอิสระ ส่วนปลายปิดมีตัวเลือกช่วงราคาให้ผู้ตอบเลือก", "en": "Open-ended lets respondents state any price freely, whereas closed-ended provides predefined price options"}, {"th": "ปลายเปิดใช้ได้เฉพาะทางโทรศัพท์", "en": "Open-ended works only by phone"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ปลายเปิดห้ามถามเรื่องเงิน ส่วนปลายปิดถามเฉพาะต้นทุน", "en": "Open-ended forbids money questions; closed-ended asks costs"}], "ans": 1, "short_th": "ปลายเปิดกรอกตัวเลขเอง ปลายปิดเลือกจากช้อยส์ที่กำหนด", "short_en": "Open-ended invites free numeric entry; closed-ended offers options.", "why_th": "ปลายเปิดกรอกตัวเลขเอง ปลายปิดเลือกจากช้อยส์ที่กำหนด", "why_en": "Open-ended invites free numeric entry; closed-ended offers options.", "wrong_th": {"0": "ตัวเลือก ปลายเปิดใช้ถามคู่แข่ง ส่วนปลายปิดใช้ถามพนักงาน ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "2": "ตัวเลือก ปลายเปิดใช้ได้เฉพาะทางโทรศัพท์ ไม่ถูกต้องตามตัวอย่างในบทเรียน", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก ปลายเปิดห้ามถามเรื่องเงิน ส่วนปลายปิดถามเฉพาะต้นทุน คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing"}, "wrong_en": {"0": "Open-ended asks rivals; closed-ended asks staff does not match Chapter 6 data or concepts.", "2": "Open-ended works only by phone is inconsistent with the chapter examples.", "3": "Exclude all data and price randomly is incorrect.", "4": "Open-ended forbids money questions; closed-ended asks costs deviates from Customer Value-Based Pricing definitions."}}, {"q_th": "ใน Table 6.2 (ตัวอย่างอินเทอร์เน็ต n = 200 คน) ที่ราคา 550 บาท มีผู้ตอบ 12 คน คิดเป็นร้อยละเท่าใดของกลุ่มตัวอย่าง?", "q_en": "In Table 6.2 (n = 200), 12 respondents stated 550 Baht. What percentage of respondents is this?", "opts": [{"th": "15%", "en": "15%"}, {"th": "24%", "en": "24%"}, {"th": "12%", "en": "12%"}, {"th": "6%", "en": "6%"}, {"th": "3%", "en": "3%"}], "ans": 3, "short_th": "(12 / 200) × 100 = 6%", "short_en": "(12 / 200) × 100 = 6%.", "why_th": "(12 / 200) × 100 = 6%", "why_en": "(12 / 200) × 100 = 6%.", "wrong_th": {"0": "ตัวเลือก 15% ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 24% คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "2": "ตัวเลือก 12% ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "4": "ตัวเลือก 3% ไม่ถูกต้องตามตัวอย่างในบทเรียน"}, "wrong_en": {"0": "15% is incorrect.", "1": "24% deviates from Customer Value-Based Pricing definitions.", "2": "12% does not match Chapter 6 data or concepts.", "4": "3% is inconsistent with the chapter examples."}}, {"q_th": "ใน Table 6.2 (n = 200 คน) ที่ราคา 360 บาท มีผู้ตอบ 52 คน คิดเป็นร้อยละเท่าใดของกลุ่มตัวอย่าง?", "q_en": "In Table 6.2 (n = 200), 52 respondents stated 360 Baht. What percentage is this?", "opts": [{"th": "52%", "en": "52%"}, {"th": "85%", "en": "85%"}, {"th": "26%", "en": "26%"}, {"th": "13%", "en": "13%"}, {"th": "20%", "en": "20%"}], "ans": 2, "short_th": "(52 / 200) × 100 = 26% (และเมื่อบวกสะสมจากราคาบนลงมาจะได้ 85%)", "short_en": "(52 / 200) × 100 = 26% (cumulative 85%).", "why_th": "(52 / 200) × 100 = 26% (และเมื่อบวกสะสมจากราคาบนลงมาจะได้ 85%)", "why_en": "(52 / 200) × 100 = 26% (cumulative 85%).", "wrong_th": {"0": "ตัวเลือก 52% ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "1": "ตัวเลือก 85% ไม่ถูกต้องตามตัวอย่างในบทเรียน", "3": "ตัวเลือก 13% คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "4": "ตัวเลือก 20% ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "52% does not match Chapter 6 data or concepts.", "1": "85% is inconsistent with the chapter examples.", "3": "13% deviates from Customer Value-Based Pricing definitions.", "4": "20% is incorrect."}}, {"q_th": "หากใน Table 6.2 ที่ราคา 430 บาท มีร้อยละสะสมของผู้ที่ยังซื้อ 39% และที่ราคา 390 บาท มีผู้ตอบเพิ่มอีก 20% ร้อยละสะสมที่ราคา 390 บาทคือเท่าใด?", "q_en": "In Table 6.2, cumulative % at 430 Baht is 39%, and 20% more state 390 Baht. What is the cumulative % at 390 Baht?", "opts": [{"th": "39%", "en": "39%"}, {"th": "20%", "en": "20%"}, {"th": "19%", "en": "19%"}, {"th": "85%", "en": "85%"}, {"th": "59%", "en": "59%"}], "ans": 4, "short_th": "39% + 20% = 59%", "short_en": "39% + 20% = 59%.", "why_th": "39% + 20% = 59%", "why_en": "39% + 20% = 59%.", "wrong_th": {"0": "ตัวเลือก 39% ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 20% คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "2": "ตัวเลือก 19% ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "3": "ตัวเลือก 85% ไม่ถูกต้องตามตัวอย่างในบทเรียน"}, "wrong_en": {"0": "39% is incorrect.", "1": "20% deviates from Customer Value-Based Pricing definitions.", "2": "19% does not match Chapter 6 data or concepts.", "3": "85% is inconsistent with the chapter examples."}}, {"q_th": "ในการสร้างกราฟ Demand Curve จากข้อมูล Direct Asking (Figure 6.2) แกน X และแกน Y แสดงข้อมูลใด?", "q_en": "When plotting the Demand Curve from Direct Asking data (Figure 6.2), what do the X-axis and Y-axis represent?", "opts": [{"th": "แกน X = รายได้ต่อ 100 คน และ แกน Y = อายุผู้ตอบ", "en": "X-axis = Revenue per 100, Y-axis = Respondent age"}, {"th": "แกน X = ต้นทุนคงที่ และ แกน Y = กำไรสุทธิ", "en": "X-axis = Fixed cost, Y-axis = Net profit"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "แกน X = ความเต็มใจจ่าย (Willingness to Pay) และ แกน Y = ร้อยละสะสมของผู้ตอบที่ยังซื้อ", "en": "X-axis = Willingness to Pay, Y-axis = Cumulative percentage of respondents still buying"}, {"th": "แกน X = จำนวนคู่แข่ง และ แกน Y = เวลาในการผลิต", "en": "X-axis = Competitors, Y-axis = Production time"}], "ans": 3, "short_th": "Figure 6.2 พล็อต WTP บนแกน X และ Cumulative % บนแกน Y", "short_en": "Figure 6.2 plots WTP on X and Cumulative % on Y.", "why_th": "Figure 6.2 พล็อต WTP บนแกน X และ Cumulative % บนแกน Y", "why_en": "Figure 6.2 plots WTP on X and Cumulative % on Y.", "wrong_th": {"0": "ตัวเลือก แกน X = รายได้ต่อ 100 คน และ แกน Y = อายุผู้ตอบ คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "1": "ตัวเลือก แกน X = ต้นทุนคงที่ และ แกน Y = กำไรสุทธิ ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก แกน X = จำนวนคู่แข่ง และ แกน Y = เวลาในการผลิต ไม่ถูกต้องตามตัวอย่างในบทเรียน"}, "wrong_en": {"0": "X-axis = Revenue per 100, Y-axis = Respondent age deviates from Customer Value-Based Pricing definitions.", "1": "X-axis = Fixed cost, Y-axis = Net profit does not match Chapter 6 data or concepts.", "2": "Exclude all data and price randomly is incorrect.", "4": "X-axis = Competitors, Y-axis = Production time is inconsistent with the chapter examples."}}, {"q_th": "ในการสร้างกราฟ Revenue Curve จากข้อมูล Direct Asking (Figure 6.3) แกน X และแกน Y แสดงข้อมูลใด?", "q_en": "When plotting the Revenue Curve from Direct Asking data (Figure 6.3), what do the X-axis and Y-axis represent?", "opts": [{"th": "แกน X = ปริมาณผลิต และ แกน Y = ต้นทุนคงที่", "en": "X-axis = Output, Y-axis = Fixed cost"}, {"th": "แกน X = อายุ และ แกน Y = รายได้ต่อเดือน", "en": "X-axis = Age, Y-axis = Monthly income"}, {"th": "แกน X = ความเต็มใจจ่าย (Willingness to Pay) และ แกน Y = รายได้ประมาณการต่อ 100 คน", "en": "X-axis = Willingness to Pay, Y-axis = Estimated Revenue per 100 people"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "แกน X = ร้อยละสะสม และ แกน Y = ความยืดหยุ่น", "en": "X-axis = Cumulative %, Y-axis = Elasticity"}], "ans": 2, "short_th": "Figure 6.3 พล็อต WTP บนแกน X และ Revenue per 100 people บนแกน Y", "short_en": "Figure 6.3 plots WTP on X and Revenue per 100 people on Y.", "why_th": "Figure 6.3 พล็อต WTP บนแกน X และ Revenue per 100 people บนแกน Y", "why_en": "Figure 6.3 plots WTP on X and Revenue per 100 people on Y.", "wrong_th": {"0": "ตัวเลือก แกน X = ปริมาณผลิต และ แกน Y = ต้นทุนคงที่ ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "1": "ตัวเลือก แกน X = อายุ และ แกน Y = รายได้ต่อเดือน คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "3": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก แกน X = ร้อยละสะสม และ แกน Y = ความยืดหยุ่น ไม่ถูกต้องตามตัวอย่างในบทเรียน"}, "wrong_en": {"0": "X-axis = Output, Y-axis = Fixed cost does not match Chapter 6 data or concepts.", "1": "X-axis = Age, Y-axis = Monthly income deviates from Customer Value-Based Pricing definitions.", "3": "Exclude all data and price randomly is incorrect.", "4": "X-axis = Cumulative %, Y-axis = Elasticity is inconsistent with the chapter examples."}}, {"q_th": "ข้อสมมติฐานสำคัญที่ทำให้กราฟความสัมพันธ์ระหว่าง WTP กับร้อยละสะสมของผู้ซื้อ (Figure 6.2) สามารถตีความเป็น 'เส้นอุปสงค์' (Demand Curve) ได้คืออะไร?", "q_en": "What assumption allows plotting WTP vs. cumulative buyer percentage (Figure 6.2) to be interpreted as a Demand Curve?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "สมมติว่าคู่แข่งทุกรายออกจากตลาด", "en": "Assuming all rivals exit the market"}, {"th": "สมมติว่าผู้ซื้อแต่ละคนซื้อสินค้าในปริมาณที่เท่ากัน (เช่น คนละ 1 หน่วย/แพ็กเกจ)", "en": "Assuming every buyer purchases the exact same quantity (e.g., 1 unit/subscription each)"}, {"th": "สมมติว่าราคาขายไม่เปลี่ยนแปลงตลอดกาล", "en": "Assuming price never changes"}, {"th": "สมมติว่าต้นทุนการผลิตเป็นศูนย์บาท", "en": "Assuming production cost is zero"}], "ans": 2, "short_th": "เมื่อทุกคนซื้อปริมาณเท่ากัน จำนวนผู้ซื้อสะสมจึงแทนปริมาณอุปสงค์ได้", "short_en": "When each buyer purchases an equal quantity, cumulative buyer share represents demand quantity.", "why_th": "เมื่อทุกคนซื้อปริมาณเท่ากัน จำนวนผู้ซื้อสะสมจึงแทนปริมาณอุปสงค์ได้", "why_en": "When each buyer purchases an equal quantity, cumulative buyer share represents demand quantity.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก สมมติว่าคู่แข่งทุกรายออกจากตลาด ไม่ถูกต้องตามตัวอย่างในบทเรียน", "3": "ตัวเลือก สมมติว่าราคาขายไม่เปลี่ยนแปลงตลอดกาล คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "4": "ตัวเลือก สมมติว่าต้นทุนการผลิตเป็นศูนย์บาท ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "Assuming all rivals exit the market is inconsistent with the chapter examples.", "3": "Assuming price never changes deviates from Customer Value-Based Pricing definitions.", "4": "Assuming production cost is zero does not match Chapter 6 data or concepts."}}, {"q_th": "ความชันของเส้นอุปสงค์ (Slope of Demand Curve) ช่วยให้ผู้ตั้งราคาวิเคราะห์สิ่งใดได้ชัดเจนขึ้น?", "q_en": "What does the slope of the demand curve reveal to pricing managers?", "opts": [{"th": "จำนวนวัตถุดิบคงเหลือในคลัง", "en": "Remaining raw material inventory"}, {"th": "อัตราดอกเบี้ยเงินกู้ธนาคาร", "en": "Bank loan interest rates"}, {"th": "อายุเฉลี่ยของพนักงานในโรงงาน", "en": "Average age of factory workers"}, {"th": "ความไวต่อราคา (Price Sensitivity) เพื่อระบุช่วงราคาที่การปรับราคาส่งผลกระทบต่อยอดซื้อมากหรือน้อย", "en": "Price sensitivity—identifying price ranges where price changes heavily or lightly impact purchase volume"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 3, "short_th": "ช่วงที่เส้นชันมาก (หาก X=ราคา) แปลว่ายอดซื้อลดลงฮวบเมื่อขึ้นราคา", "short_en": "Steep drops in buyer share reveal high price sensitivity.", "why_th": "ช่วงที่เส้นชันมาก (หาก X=ราคา) แปลว่ายอดซื้อลดลงฮวบเมื่อขึ้นราคา", "why_en": "Steep drops in buyer share reveal high price sensitivity.", "wrong_th": {"0": "ตัวเลือก จำนวนวัตถุดิบคงเหลือในคลัง ไม่ถูกต้องตามตัวอย่างในบทเรียน", "1": "ตัวเลือก อัตราดอกเบี้ยเงินกู้ธนาคาร คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "2": "ตัวเลือก อายุเฉลี่ยของพนักงานในโรงงาน ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Remaining raw material inventory is inconsistent with the chapter examples.", "1": "Bank loan interest rates deviates from Customer Value-Based Pricing definitions.", "2": "Average age of factory workers does not match Chapter 6 data or concepts.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "ในกรณีศึกษา Spotify การออกแบบโครงสร้างราคาแบบ 2 ระดับ (Two-tier Product Line Pricing) ใน Option 1 แบ่งช่วงราคาและฟีเจอร์อย่างไร?", "q_en": "In the Spotify case, how is the Two-tier Product Line Pricing (Option 1) structured?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Tier 1 ($7.74–$10.08) ได้ 4 ฟีเจอร์พื้นฐาน ส่วน Tier 2 ($18.96–$22.08) ได้ครบทุกฟีเจอร์รวม Lossless Audio และ 5 บัญชี", "en": "Tier 1 ($7.74–$10.08) includes 4 core features; Tier 2 ($18.96–$22.08) adds Lossless Audio and up to 5 accounts"}, {"th": "Tier 1 ราคา $100 และ Tier 2 ราคา $500", "en": "Tier 1 at $100 and Tier 2 at $500"}, {"th": "Tier 1 ให้ 5 บัญชี ส่วน Tier 2 ให้ 1 บัญชี", "en": "Tier 1 gives 5 accounts; Tier 2 gives 1 account"}, {"th": "ทั้งสอง Tier ราคาเท่ากันที่ $5.00", "en": "Both tiers priced identically at $5.00"}], "ans": 1, "short_th": "จัดกลุ่มฟีเจอร์ตามระดับ WTP ของลูกค้าเพื่อสร้างแพ็กเกจมาตรฐานและพรีเมียม", "short_en": "Groups features by WTP tiers into standard and premium plans.", "why_th": "จัดกลุ่มฟีเจอร์ตามระดับ WTP ของลูกค้าเพื่อสร้างแพ็กเกจมาตรฐานและพรีเมียม", "why_en": "Groups features by WTP tiers into standard and premium plans.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก Tier 1 ราคา $100 และ Tier 2 ราคา $500 ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "3": "ตัวเลือก Tier 1 ให้ 5 บัญชี ส่วน Tier 2 ให้ 1 บัญชี ไม่ถูกต้องตามตัวอย่างในบทเรียน", "4": "ตัวเลือก ทั้งสอง Tier ราคาเท่ากันที่ $5.00 คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "2": "Tier 1 at $100 and Tier 2 at $500 does not match Chapter 6 data or concepts.", "3": "Tier 1 gives 5 accounts; Tier 2 gives 1 account is inconsistent with the chapter examples.", "4": "Both tiers priced identically at $5.00 deviates from Customer Value-Based Pricing definitions."}}, {"q_th": "ในกรณีศึกษา Spotify หากแบ่งเป็น 3 ระดับราคา (Three-tier Product Line Pricing - Option 2) ช่วงราคาของ Tier 1, Tier 2 และ Tier 3 คือเท่าใด?", "q_en": "In Spotify's Three-tier Product Line Pricing (Option 2), what are the price ranges for Tiers 1, 2, and 3?", "opts": [{"th": "Tier 1: $22.08 | Tier 2: $10.08 | Tier 3: $7.74", "en": "Tier 1: $22.08 | Tier 2: $10.08 | Tier 3: $7.74"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "Tier 1: $1–$2 | Tier 2: $3–$4 | Tier 3: $5–$6", "en": "Tier 1: $1–$2 | Tier 2: $3–$4 | Tier 3: $5–$6"}, {"th": "Tier 1: $7.74–$8.13 | Tier 2: $9.33–$10.08 | Tier 3: $18.96–$22.08", "en": "Tier 1: $7.74–$8.13 | Tier 2: $9.33–$10.08 | Tier 3: $18.96–$22.08"}, {"th": "Tier 1: $50 | Tier 2: $60 | Tier 3: $70", "en": "Tier 1: $50 | Tier 2: $60 | Tier 3: $70"}], "ans": 3, "short_th": "เรียงระดับราคาจากแพ็กเกจเริ่มต้น กลาง และสูงสุดตามมูลค่าฟีเจอร์", "short_en": "Tiers progress from entry ($7.74–$8.13) to mid ($9.33–$10.08) to top ($18.96–$22.08).", "why_th": "เรียงระดับราคาจากแพ็กเกจเริ่มต้น กลาง และสูงสุดตามมูลค่าฟีเจอร์", "why_en": "Tiers progress from entry ($7.74–$8.13) to mid ($9.33–$10.08) to top ($18.96–$22.08).", "wrong_th": {"0": "ตัวเลือก Tier 1: $22.08 | Tier 2: $10.08 | Tier 3: $7.74 ไม่ถูกต้องตามตัวอย่างในบทเรียน", "1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก Tier 1: $1–$2 | Tier 2: $3–$4 | Tier 3: $5–$6 ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "4": "ตัวเลือก Tier 1: $50 | Tier 2: $60 | Tier 3: $70 คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing"}, "wrong_en": {"0": "Tier 1: $22.08 | Tier 2: $10.08 | Tier 3: $7.74 is inconsistent with the chapter examples.", "1": "Exclude all data and price randomly is incorrect.", "2": "Tier 1: $1–$2 | Tier 2: $3–$4 | Tier 3: $5–$6 does not match Chapter 6 data or concepts.", "4": "Tier 1: $50 | Tier 2: $60 | Tier 3: $70 deviates from Customer Value-Based Pricing definitions."}}, {"q_th": "จาก Table 6.4 และ Figure 6.7 (การแบ่งกลุ่มลูกค้าตามรายได้ 4 กลุ่ม) กลุ่มรายได้ใดมีค่ามัธยฐาน (Median / Q2) ของความเต็มใจจ่ายสูงที่สุด (400 บาท)?", "q_en": "In Table 6.4 and Figure 6.7 (WTP segmented by 4 income brackets), which income group has the highest Median (400 Baht)?", "opts": [{"th": "กลุ่มรายได้ 30,001–50,000 บาท (Median = 300 บาท)", "en": "Income 30,001–50,000 Baht (Median = 300 Baht)"}, {"th": "กลุ่มรายได้ 10,001–30,000 บาท (Median = 290 บาท)", "en": "Income 10,001–30,000 Baht (Median = 290 Baht)"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "กลุ่มรายได้ > 50,000 บาท (ข้อมูล 360, 400, 450 → Median = 400 บาท)", "en": "Income > 50,000 Baht (values 360, 400, 450 → Median = 400 Baht)"}, {"th": "กลุ่มรายได้ < 10,000 บาท (Median = 275 บาท)", "en": "Income < 10,000 Baht (Median = 275 Baht)"}], "ans": 3, "short_th": "กลุ่มรายได้ >50,000 บาท มีช่วงราคาเกาะกลุ่มสูงและ Median 400 บาท", "short_en": "The >50,000 Baht group has the highest median at 400 Baht.", "why_th": "กลุ่มรายได้ >50,000 บาท มีช่วงราคาเกาะกลุ่มสูงและ Median 400 บาท", "why_en": "The >50,000 Baht group has the highest median at 400 Baht.", "wrong_th": {"0": "ตัวเลือก กลุ่มรายได้ 30,001–50,000 บาท (Median = 300 บาท) ไม่ถูกต้องตามตัวอย่างในบทเรียน", "1": "ตัวเลือก กลุ่มรายได้ 10,001–30,000 บาท (Median = 290 บาท) คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "2": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "4": "ตัวเลือก กลุ่มรายได้ < 10,000 บาท (Median = 275 บาท) ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6"}, "wrong_en": {"0": "Income 30,001–50,000 Baht (Median = 300 Baht) is inconsistent with the chapter examples.", "1": "Income 10,001–30,000 Baht (Median = 290 Baht) deviates from Customer Value-Based Pricing definitions.", "2": "Exclude all data and price randomly is incorrect.", "4": "Income < 10,000 Baht (Median = 275 Baht) does not match Chapter 6 data or concepts."}}, {"q_th": "จาก Figure 6.7 กลุ่มรายได้ 30,001–50,000 บาท มีค่าต่ำสุด (Q0) และค่าสูงสุด (Q4) อยู่ที่เท่าใด?", "q_en": "In Figure 6.7, what are the Minimum (Q0) and Maximum (Q4) WTP values for the 30,001–50,000 Baht income group?", "opts": [{"th": "ต่ำสุด 180 บาท และสูงสุด 500 บาท", "en": "Minimum 180 Baht and Maximum 500 Baht"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "ต่ำสุด 360 บาท และสูงสุด 450 บาท", "en": "Minimum 360 Baht and Maximum 450 Baht"}, {"th": "ต่ำสุด 150 บาท และสูงสุด 500 บาท", "en": "Minimum 150 Baht and Maximum 500 Baht"}, {"th": "ต่ำสุด 100 บาท และสูงสุด 450 บาท", "en": "Minimum 100 Baht and Maximum 450 Baht"}], "ans": 4, "short_th": "จาก Table 6.4 กลุ่ม 30,001–50,000 มีค่าตั้งแต่ 100 ถึง 450 บาท", "short_en": "Table 6.4 lists values from 100 to 450 Baht for the 30,001–50,000 group.", "why_th": "จาก Table 6.4 กลุ่ม 30,001–50,000 มีค่าตั้งแต่ 100 ถึง 450 บาท", "why_en": "Table 6.4 lists values from 100 to 450 Baht for the 30,001–50,000 group.", "wrong_th": {"0": "ตัวเลือก ต่ำสุด 180 บาท และสูงสุด 500 บาท ไม่ถูกต้องตามตัวอย่างในบทเรียน", "1": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "2": "ตัวเลือก ต่ำสุด 360 บาท และสูงสุด 450 บาท ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "3": "ตัวเลือก ต่ำสุด 150 บาท และสูงสุด 500 บาท คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing"}, "wrong_en": {"0": "Minimum 180 Baht and Maximum 500 Baht is inconsistent with the chapter examples.", "1": "Exclude all data and price randomly is incorrect.", "2": "Minimum 360 Baht and Maximum 450 Baht does not match Chapter 6 data or concepts.", "3": "Minimum 150 Baht and Maximum 500 Baht deviates from Customer Value-Based Pricing definitions."}}, {"q_th": "ข้อดีของการใช้ Box-and-Whisker Plot ในการวิเคราะห์ WTP แยกตามกลุ่มลูกค้าคืออะไร?", "q_en": "What is the key advantage of using a Box-and-Whisker Plot to analyze segmented WTP data?", "opts": [{"th": "ใช้แทนงบดุลทางบัญชีได้", "en": "Replaces accounting balance sheets"}, {"th": "ช่วยคำนวณต้นทุนวัตถุดิบทางตรงในโรงงาน", "en": "Calculates direct factory raw material costs"}, {"th": "ช่วยให้เห็นการกระจายตัว ค่ากลาง และช่วงราคาที่กลุ่มเป้าหมายแต่ละกลุ่มยอมรับได้พร้อมกันอย่างชัดเจนในภาพเดียว", "en": "Visually reveals price distribution, medians, and acceptable ranges across customer segments in a single chart"}, {"th": "ช่วยลบข้อมูลผู้ตอบที่มีรายได้น้อยออกอัตโนมัติ", "en": "Automatically deletes low-income respondents"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 2, "short_th": "เห็นทั้ง Min, Q1, Median, Mean, Q3, Max ของทุกกลุ่มเปรียบเทียบกันทันที", "short_en": "Displays Min, Q1, Median, Mean, Q3, and Max side by side across segments.", "why_th": "เห็นทั้ง Min, Q1, Median, Mean, Q3, Max ของทุกกลุ่มเปรียบเทียบกันทันที", "why_en": "Displays Min, Q1, Median, Mean, Q3, and Max side by side across segments.", "wrong_th": {"0": "ตัวเลือก ใช้แทนงบดุลทางบัญชีได้ ไม่ถูกต้องตามตัวอย่างในบทเรียน", "1": "ตัวเลือก ช่วยคำนวณต้นทุนวัตถุดิบทางตรงในโรงงาน ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "3": "ตัวเลือก ช่วยลบข้อมูลผู้ตอบที่มีรายได้น้อยออกอัตโนมัติ คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "Replaces accounting balance sheets is inconsistent with the chapter examples.", "1": "Calculates direct factory raw material costs does not match Chapter 6 data or concepts.", "3": "Automatically deletes low-income respondents deviates from Customer Value-Based Pricing definitions.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "นอกจากการแบ่งกลุ่มลูกค้าตามระดับรายได้ (Income) แล้ว บทที่ 6.4 ยกตัวอย่างการแบ่งกลุ่มตามเกณฑ์ใดได้อีกบ้าง?", "q_en": "Besides income brackets, what other segmentation criteria does Section 6.4 suggest for WTP surveys?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "แบ่งตามหมายเลขบัตรประชาชนคี่หรือคู่", "en": "By odd vs. even national ID digits"}, {"th": "ห้ามแบ่งกลุ่มลูกค้าด้วยเกณฑ์อื่นใดนอกจากรายได้", "en": "Segmentation by any criterion other than income is forbidden"}, {"th": "แบ่งตามช่วงอายุ (เช่น ราคาผู้ใหญ่ vs เด็กในร้านบุฟเฟต์) หรือปริมาณการใช้งาน (เช่น ขนาดเล็ก กลาง ใหญ่)", "en": "By age group (e.g., adult vs. child buffet pricing) or usage volume (e.g., small, medium, large sizes)"}, {"th": "แบ่งตามสีเสื้อที่ผู้ตอบใส่ในวันสัมภาษณ์เท่านั้น", "en": "Strictly by shirt color worn on interview day"}], "ans": 3, "short_th": "สามารถประยุกต์แบ่งตามอายุ ปริมาณการใช้ หรือคุณสมบัติสินค้าได้หลากหลาย", "short_en": "Can segment by age, usage volume, or product features.", "why_th": "สามารถประยุกต์แบ่งตามอายุ ปริมาณการใช้ หรือคุณสมบัติสินค้าได้หลากหลาย", "why_en": "Can segment by age, usage volume, or product features.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก แบ่งตามหมายเลขบัตรประชาชนคี่หรือคู่ คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "2": "ตัวเลือก ห้ามแบ่งกลุ่มลูกค้าด้วยเกณฑ์อื่นใดนอกจากรายได้ ไม่ถูกต้องตามตัวอย่างในบทเรียน", "4": "ตัวเลือก แบ่งตามสีเสื้อที่ผู้ตอบใส่ในวันสัมภาษณ์เท่านั้น ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "By odd vs. even national ID digits deviates from Customer Value-Based Pricing definitions.", "2": "Segmentation by any criterion other than income is forbidden is inconsistent with the chapter examples.", "4": "Strictly by shirt color worn on interview day does not match Chapter 6 data or concepts."}}, {"q_th": "หากสำรวจ WTP ของลูกค้า 50 คน พบว่ามี 10 คนยอมจ่ายสูงสุด 200 บาท และอีก 15 คนยอมจ่ายสูงสุด 150 บาท หากตั้งราคาขาย 150 บาท จะมีผู้ซื้อคิดเป็นร้อยละเท่าใด?", "q_en": "In a survey of 50 people, 10 will pay up to 200 Baht and 15 will pay up to 150 Baht. At a price of 150 Baht, what cumulative % will buy?", "opts": [{"th": "20% (10 จาก 50 คน)", "en": "20% (10 out of 50 people)"}, {"th": "50% (25 จาก 50 คน)", "en": "50% (25 out of 50 people)"}, {"th": "10% (5 จาก 50 คน)", "en": "10% (5 out of 50 people)"}, {"th": "30% (15 จาก 50 คน)", "en": "30% (15 out of 50 people)"}, {"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}], "ans": 1, "short_th": "(10 + 15) / 50 = 25/50 = 50%", "short_en": "(10 + 15) / 50 = 50%.", "why_th": "(10 + 15) / 50 = 25/50 = 50%", "why_en": "(10 + 15) / 50 = 50%.", "wrong_th": {"0": "ตัวเลือก 20% (10 จาก 50 คน) คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "2": "ตัวเลือก 10% (5 จาก 50 คน) ไม่ถูกต้องตามตัวอย่างในบทเรียน", "3": "ตัวเลือก 30% (15 จาก 50 คน) ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "4": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง"}, "wrong_en": {"0": "20% (10 out of 50 people) deviates from Customer Value-Based Pricing definitions.", "2": "10% (5 out of 50 people) is inconsistent with the chapter examples.", "3": "30% (15 out of 50 people) does not match Chapter 6 data or concepts.", "4": "Exclude all data and price randomly is incorrect."}}, {"q_th": "จากข้อที่แล้ว หากมีผู้ซื้อสะสม 50% ที่ราคา 150 บาท รายได้ประมาณการต่อ 100 คน (Revenue per 100 people) คือเท่าใด?", "q_en": "Continuing the previous item (50% cumulative buyers at 150 Baht), what is Revenue per 100 people?", "opts": [{"th": "ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม", "en": "Exclude all data and price randomly"}, {"th": "3,750 บาท", "en": "3,750 Baht"}, {"th": "7,500 บาท", "en": "7,500 Baht"}, {"th": "15,000 บาท", "en": "15,000 Baht"}, {"th": "2,250 บาท", "en": "2,250 Baht"}], "ans": 2, "short_th": "150 บาท × 50 คน = 7,500 บาท", "short_en": "150 Baht × 50 buyers = 7,500 Baht.", "why_th": "150 บาท × 50 คน = 7,500 บาท", "why_en": "150 Baht × 50 buyers = 7,500 Baht.", "wrong_th": {"0": "ตัวเลือก ไม่นำข้อมูลใด ๆ มาคำนวณและตั้งราคาแบบสุ่ม ไม่ใช่คำตอบที่ถูกต้อง", "1": "ตัวเลือก 3,750 บาท ไม่ตรงกับข้อมูลหรือหลักการในบทที่ 6", "3": "ตัวเลือก 15,000 บาท คลาดเคลื่อนจากนิยามของ Customer Value-Based Pricing", "4": "ตัวเลือก 2,250 บาท ไม่ถูกต้องตามตัวอย่างในบทเรียน"}, "wrong_en": {"0": "Exclude all data and price randomly is incorrect.", "1": "3,750 Baht does not match Chapter 6 data or concepts.", "3": "15,000 Baht deviates from Customer Value-Based Pricing definitions.", "4": "2,250 Baht is inconsistent with the chapter examples."}}];</script>
     
   </main>
@@ -2463,8 +2464,19 @@ body {
       if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
     }
 
+    function reorderBilingualContent(root) {
+      const scope = root || document;
+      scope.querySelectorAll('.th-text').forEach(th => {
+        const en = th.nextElementSibling;
+        if (en && en.classList.contains('en-text')) {
+          th.parentNode.insertBefore(en, th);
+        }
+      });
+    }
+
     // Language Toggle (Both / TH / EN)
     window.setLang = function(mode, save = true) {
+      reorderBilingualContent(document);
       document.body.classList.remove('lang-th', 'lang-en');
       if (mode === 'th') document.body.classList.add('lang-th');
       if (mode === 'en') document.body.classList.add('lang-en');
@@ -2594,6 +2606,7 @@ body {
       }
 
       fb.innerHTML = html;
+      reorderBilingualContent(fb);
       fb.classList.add('show');
     }
 
@@ -2637,15 +2650,100 @@ body {
         </div>`;
       }).join('');
 
+      reorderBilingualContent(container);
       Object.keys(saved).forEach(k => {
         renderFeedback(parseInt(k, 10), saved[k]);
       });
       updateScoreBoard();
     };
 
+    function renderFillBlanks() {
+      const questions = window.FILL_BLANK_DATA;
+      const quizSection = document.getElementById('quiz-section');
+      if (!Array.isArray(questions) || !questions.length || !quizSection ||
+          document.getElementById('fill-blank-section')) return;
+
+      const section = document.createElement('section');
+      section.className = 'card';
+      section.id = 'fill-blank-section';
+      section.innerHTML = '<h2>✍️ Fill in the Blank Practice / แบบฝึกหัดเติมคำ</h2>' +
+        '<p><span class="en-text">Complete each sentence. English appears first, followed by a Thai translation. Answers may be entered in either language.</span>' +
+        '<span class="th-text">เติมคำในแต่ละประโยค โดยแสดงภาษาอังกฤษก่อนคำแปลไทย พิมพ์คำตอบได้ทั้งภาษาอังกฤษหรือภาษาไทย</span></p>' +
+        '<p class="fill-blank-score" id="fill-blank-score" aria-live="polite"></p>' +
+        '<div id="fill-blank-container"></div>';
+      quizSection.parentNode.insertBefore(section, quizSection);
+
+      const container = section.querySelector('#fill-blank-container');
+      const score = section.querySelector('#fill-blank-score');
+      const results = [];
+
+      function normalizeAnswer(value) {
+        return String(value || '').normalize('NFKC').toLocaleLowerCase()
+          .replace(/[^\p{L}\p{N}]/gu, '');
+      }
+
+      function updateScore() {
+        const answered = results.filter(result => result !== undefined).length;
+        const correct = results.filter(result => result === true).length;
+        score.innerHTML = '<span class="en-text">Score: ' + correct + '/' + questions.length +
+          ' correct · ' + answered + '/' + questions.length + ' answered</span>' +
+          '<span class="th-text">คะแนน: ถูก ' + correct + '/' + questions.length +
+          ' ข้อ · ตอบแล้ว ' + answered + '/' + questions.length + ' ข้อ</span>';
+      }
+
+      questions.forEach((question, index) => {
+        const card = document.createElement('article');
+        card.className = 'fill-blank-card';
+        card.innerHTML = '<div class="q-title"><span class="q-num">Q' + (index + 1) + '</span>' +
+          '<div class="fill-blank-prompts"><div class="en-text">' + question.en + '</div>' +
+          '<div class="th-text">' + question.th + '</div></div></div>' +
+          '<label class="fill-blank-entry"><span class="en-text">Your answer</span>' +
+          '<span class="th-text">คำตอบของคุณ</span><input type="text" autocomplete="off" ' +
+          'aria-label="Answer to fill-in-the-blank question ' + (index + 1) + '"></label>' +
+          '<button type="button" class="btn btn-primary fill-blank-check">Check answer / ตรวจคำตอบ</button>' +
+          '<div class="fill-blank-feedback" aria-live="polite"></div>';
+
+        const input = card.querySelector('input');
+        const checkButton = card.querySelector('.fill-blank-check');
+        const feedback = card.querySelector('.fill-blank-feedback');
+
+        function checkAnswer() {
+          const entered = normalizeAnswer(input.value);
+          if (!entered) {
+            feedback.innerHTML = '<span class="en-text">Type an answer first.</span>' +
+              '<span class="th-text">กรุณาพิมพ์คำตอบก่อน</span>';
+            reorderBilingualContent(feedback);
+            input.focus();
+            return;
+          }
+          const accepted = question.answers.map(normalizeAnswer);
+          const correct = accepted.includes(entered);
+          results[index] = correct;
+          card.classList.toggle('answered-correct', correct);
+          card.classList.toggle('answered-wrong', !correct);
+          feedback.innerHTML = correct
+            ? '<strong class="en-text">✅ Correct!</strong><strong class="th-text">✅ ถูกต้อง!</strong>'
+            : '<span class="en-text">Answer: <strong>' + question.answerEn + '</strong></span>' +
+              '<span class="th-text">คำตอบ: <strong>' + question.answerTh + '</strong></span>';
+          reorderBilingualContent(feedback);
+          updateScore();
+        }
+
+        checkButton.addEventListener('click', checkAnswer);
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') checkAnswer();
+        });
+        container.appendChild(card);
+      });
+
+      reorderBilingualContent(section);
+      updateScore();
+    }
+
     if (window.QUIZ_DATA) {
       window.renderQuiz();
     }
+    renderFillBlanks();
 
     if (chapterId === 'hub') {
       try {
@@ -2666,12 +2764,9 @@ body {
   } else {
     initApp();
   }
-})();
-</script>
+})();</script>
 
-<script>
-
-/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
+<script>/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
 (function() {
   function initGoodNotes() {
     if (document.getElementById('gn-toolbar')) return;
@@ -2687,6 +2782,9 @@ body {
     let color = '#ef4444';
     let size = 4;
     let isDrawing = false;
+    let strokeFrame = 0;
+    let renderedPointCount = 0;
+    let canvasScale = 1;
     let currentStroke = null;
     let strokes = [];
     let stickers = [];
@@ -2824,16 +2922,21 @@ body {
     function resizeCanvas() {
       const { w, h } = getDocSize();
       const dpr = window.devicePixelRatio || 1;
+      const scale = Math.min(dpr, Math.sqrt(16000000 / Math.max(1, w * h)));
+      const pixelWidth = Math.max(1, Math.round(w * scale));
+      const pixelHeight = Math.max(1, Math.round(h * scale));
+      const changed = canvas.width !== pixelWidth || canvas.height !== pixelHeight ||
+        canvas.style.width !== w + 'px' || canvas.style.height !== h + 'px' ||
+        canvasScale !== scale;
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       stickerLayer.style.width = w + 'px';
       stickerLayer.style.height = h + 'px';
-      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      redrawAll();
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+      canvasScale = scale;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      if (changed) redrawAll();
     }
 
     function drawStroke(s) {
@@ -2868,8 +2971,44 @@ body {
       ctx.restore();
     }
 
+    function drawStrokeSegment(s, startIndex) {
+      const points = s.points;
+      if (!points || points.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (s.tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = s.size * 3.8;
+      } else if (s.tool === 'highlighter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 0.34;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size * 4.5;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1.0;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size;
+      }
+      const first = points[Math.min(startIndex, points.length - 1)];
+      ctx.beginPath();
+      ctx.moveTo(first.x, first.y);
+      for (let i = Math.max(startIndex + 1, 1); i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      if (points.length === 1) {
+        ctx.lineTo(first.x + 0.1, first.y + 0.1);
+      }
+      ctx.stroke();
+      ctx.restore();
+      renderedPointCount = points.length;
+    }
+
     function redrawAll() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const { w, h } = getDocSize();
+      ctx.clearRect(0, 0, w, h);
       for (const s of strokes) drawStroke(s);
       if (currentStroke) drawStroke(currentStroke);
     }
@@ -2887,23 +3026,38 @@ body {
       canvas.setPointerCapture(e.pointerId);
       isDrawing = true;
       currentStroke = { tool: mode, color, size: Number(size), points: [getDocPoint(e)] };
-      redrawAll();
+      renderedPointCount = 0;
+      drawStrokeSegment(currentStroke, 0);
     });
 
     canvas.addEventListener('pointermove', (e) => {
       if (!isDrawing || !currentStroke) return;
       e.preventDefault();
       currentStroke.points.push(getDocPoint(e));
-      redrawAll();
+      if (!strokeFrame) {
+        strokeFrame = requestAnimationFrame(() => {
+          strokeFrame = 0;
+          if (currentStroke && renderedPointCount < currentStroke.points.length) {
+            drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+          }
+        });
+      }
     });
 
     function finishStroke() {
       if (!isDrawing) return;
       isDrawing = false;
       if (currentStroke) {
+        if (strokeFrame) {
+          cancelAnimationFrame(strokeFrame);
+          strokeFrame = 0;
+        }
+        if (renderedPointCount < currentStroke.points.length) {
+          drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+        }
         strokes.push(currentStroke);
         currentStroke = null;
-        redrawAll();
+        renderedPointCount = 0;
         saveState();
       }
     }
@@ -3129,12 +3283,20 @@ body {
     });
 
     // Keep canvas aligned when sections/answers expand or collapse
+    let resizeFrame = 0;
+    function scheduleCanvasResize() {
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resizeCanvas();
+      });
+    }
     if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => resizeCanvas());
+      const ro = new ResizeObserver(scheduleCanvasResize);
       ro.observe(document.body);
     }
-    window.addEventListener('resize', resizeCanvas);
-    setTimeout(resizeCanvas, 400);
+    window.addEventListener('resize', scheduleCanvasResize);
+    setTimeout(scheduleCanvasResize, 400);
 
     openDB().then(() => loadState());
   }
@@ -3144,8 +3306,6 @@ body {
   } else {
     initGoodNotes();
   }
-})();
-
-</script>
+})();</script>
 </body>
 </html>

@@ -745,9 +745,9 @@ body {
       <span>Bilingual Study &amp; Exam Hub</span>
     </a>
     <div class="controls">
-      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇹🇭+🇬🇧 2 ภาษา</button>
-      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
+      <button type="button" class="btn active" data-lang-btn="both" onclick="setLang('both')">🇬🇧+🇹🇭 Bilingual</button>
       <button type="button" class="btn" data-lang-btn="en" onclick="setLang('en')">🇬🇧 EN</button>
+      <button type="button" class="btn" data-lang-btn="th" onclick="setLang('th')">🇹🇭 ไทย</button>
       <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
     </div>
   </header>
@@ -2456,6 +2456,7 @@ body {
           <div class="feedback-box" id="fb-29"></div>
         </div></div>
     </section>
+    <script src="../fill-blank-data.js"></script>
     <script>window.QUIZ_DATA = [{"q_th": "ในธุรกิจร้านอาหารบุฟเฟต์ที่นำ Activity-Based Costing (ABC) มาใช้ การจับเวลาพนักงานต้อนรับและจัดเตรียมโต๊ะเป็นนาทีมีวัตถุประสงค์หลักเพื่ออะไร?", "q_en": "In a buffet restaurant applying Activity-Based Costing (ABC), what is the primary purpose of timing reception and table-setup activities in minutes?", "opts": [{"th": "เพื่อตั้งราคาขายให้ต่ำกว่าคู่แข่งในย่านเดียวกันเสมอ", "en": "To always undercut neighboring rivals"}, {"th": "เพื่อหักเงินเดือนพนักงานที่ไม่ทำยอดขาย", "en": "To deduct wages from non-selling staff"}, {"th": "เพื่อแปลงค่าแรงพนักงานส่วนกลางให้เป็นต้นทุนบริการต่อลูกค้า 1 คนได้อย่างแม่นยำ", "en": "To accurately convert shared staff labor into a per-guest service cost"}, {"th": "เพื่อตัดต้นทุนค่าวัตถุดิบอาหารออกจากราคาขายทั้งหมด", "en": "To exclude all food ingredient costs from the price"}, {"th": "เพื่อคำนวณอัตราดอกเบี้ยเงินกู้ของโรงแรม", "en": "To compute hotel loan interest rates"}], "ans": 2, "short_th": "แปลงค่าแรงทางอ้อมเป็นต้นทุนกิจกรรมต่อหัวลูกค้าได้แม่นยำ", "short_en": "Converts indirect labor into accurate per-guest activity costs.", "why_th": "การจับเวลาแต่ละกิจกรรม (เช่น ต้อนรับ 4 นาที × 0.54 HK$/นาที) ช่วยให้ปันส่วนค่าแรงส่วนกลางเข้าสู่ต้นทุนต่อหัวได้อย่างเป็นธรรม", "why_en": "Timing each activity (e.g., 4 min × 0.54 HK$/min) allocates shared labor accurately per guest.", "wrong_th": {"0": "ABC เน้นสะท้อนต้นทุนจริง ไม่ใช่การตัดราคาตามคู่แข่ง", "1": "ABC เป็นเครื่องมือวิเคราะห์ต้นทุนกิจกรรม ไม่ใช่การลงโทษหักเงินเดือน", "3": "ต้นทุนอาหารยังคงต้องนำมารวมกับต้นทุนบริการ", "4": "ไม่เกี่ยวข้องกับต้นทุนกิจกรรมบริการอาหาร"}, "wrong_en": {"0": "ABC focuses on true cost reflection rather than price-matching.", "1": "ABC is a cost analysis tool, not a wage penalty mechanism.", "3": "Food costs must still be combined with service costs.", "4": "Unrelated to food-service activity costs."}}, {"q_th": "ต้นทุนใดต่อไปนี้จัดเป็น 'ต้นทุนนอกการผลิต' (Nonmanufacturing Costs)?", "q_en": "Which of the following is classified as a 'Nonmanufacturing Cost'?", "opts": [{"th": "ค่าขนส่งสินค้าไปส่งให้ลูกค้าและค่าโฆษณา", "en": "Delivery expenses to customers and advertising costs"}, {"th": "ค่าวัตถุดิบทางตรงที่ใช้ประกอบสินค้า", "en": "Direct raw materials used in product assembly"}, {"th": "ค่าแรงพนักงานในสายการผลิตโรงงาน", "en": "Wages of factory assembly-line workers"}, {"th": "ค่าไฟฟ้าที่ใช้เดินเครื่องจักรในโรงงาน", "en": "Electricity used to power factory machinery"}, {"th": "ค่าเสื่อมราคาเครื่องจักรในโรงงานผลิต", "en": "Depreciation of factory production machinery"}], "ans": 0, "short_th": "ค่าจัดส่งสินค้าและค่าโฆษณาเป็น Nonmanufacturing Costs", "short_en": "Customer delivery and advertising are Nonmanufacturing Costs.", "why_th": "Nonmanufacturing Costs คือค่าใช้จ่ายนอกสายการผลิต เช่น ค่าบริหาร ค่าการตลาด และค่ากระจายสินค้าถึงมือลูกค้า", "why_en": "Nonmanufacturing costs are expenses outside production such as administrative, marketing, and distribution costs.", "wrong_th": {"1": "วัตถุดิบทางตรงเป็นต้นทุนการผลิต (Manufacturing Cost)", "2": "ค่าแรงสายการผลิตเป็น Direct Labor ซึ่งเป็นต้นทุนการผลิต", "3": "ค่าไฟฟ้าเครื่องจักรโรงงานเป็นต้นทุนการผลิต", "4": "ค่าเสื่อมเครื่องจักรโรงงานเป็นค่าโสหุ้ยการผลิต"}, "wrong_en": {"1": "Direct raw materials are a manufacturing cost.", "2": "Factory assembly wages are direct labor (manufacturing cost).", "3": "Electricity for factory machines is a manufacturing cost.", "4": "Factory machinery depreciation is manufacturing overhead."}}, {"q_th": "จากผลสำรวจบริษัท 110 แห่งของ Govender (2000) ในตาราง 3.1 กลุ่มธุรกิจสัดส่วนมากที่สุด (38.2%) เลือกใช้ฐานต้นทุนแบบใด?", "q_en": "According to Govender's (2000) survey of 110 firms in Table 3.1, which cost base is used by the largest share (38.2%)?", "opts": [{"th": "ต้นทุนผันแปรทั้งการผลิตและนอกการผลิต (ไม่รวมต้นทุนคงที่)", "en": "Variable manufacturing and nonmanufacturing costs only"}, {"th": "ต้นทุนผันแปรและต้นทุนคงที่ เฉพาะที่เกี่ยวกับการผลิต (Manufacturing Costs)", "en": "Variable and fixed costs exclusively for manufacturing"}, {"th": "ต้นทุนผันแปรและต้นทุนคงที่ ทั้งการผลิตและนอกการผลิต", "en": "Variable and fixed costs for both manufacturing and nonmanufacturing"}, {"th": "ต้นทุนคงที่นอกการผลิตเพียงอย่างเดียว", "en": "Fixed nonmanufacturing costs exclusively"}, {"th": "ต้นทุนผันแปรเฉพาะที่เกี่ยวกับการผลิตเท่านั้น", "en": "Variable manufacturing costs only"}], "ans": 1, "short_th": "38.2% ใช้ต้นทุนผันแปรและคงที่เฉพาะส่วนการผลิต", "short_en": "38.2% use variable and fixed manufacturing costs exclusively.", "why_th": "ตาราง 3.1 ระบุว่า 38.2% ใช้ Variable + Fixed Manufacturing Costs และ 36.4% ใช้ทั้ง Manufacturing และ Nonmanufacturing Costs", "why_en": "Table 3.1 shows 38.2% use variable and fixed manufacturing costs, while 36.4% include nonmanufacturing costs too.", "wrong_th": {"0": "กลุ่มนี้มีสัดส่วน 12.7%", "2": "กลุ่มนี้มีสัดส่วน 36.4% ซึ่งเป็นอันดับสอง", "3": "ไม่มีกลุ่มตัวอย่างใดใช้ฐานนี้", "4": "กลุ่มนี้มีสัดส่วน 12.7%"}, "wrong_en": {"0": "This group accounts for 12.7%.", "2": "This group accounts for 36.4%, the second largest.", "3": "No sampled firms used this base exclusively.", "4": "This group accounts for 12.7%."}}, {"q_th": "บริษัทผู้ผลิตนมกล่องได้รับ 'คำสั่งซื้อพิเศษ' (Special Order) จากสายการบินแห่งหนึ่งให้ผลิตล็อตเสริมในช่วงที่โรงงานมีกำลังการผลิตเหลือว่าง เหตุใดบริษัทจึงอาจตั้งราคาโดยไม่รวมต้นทุนคงที่เดิมของโรงงาน?", "q_en": "A dairy manufacturer receives a 'Special Order' from an airline during idle factory capacity. Why might it price the order without existing factory fixed costs?", "opts": [{"th": "เพราะคำสั่งซื้อพิเศษไม่ต้องใช้วัตถุดิบในการผลิตเลย", "en": "Because special orders require zero raw materials"}, {"th": "เพราะกฎหมายห้ามคิดต้นทุนคงที่กับลูกค้าองค์กร", "en": "Because laws ban charging fixed costs to corporate buyers"}, {"th": "เพราะต้นทุนคงที่เดิมของโรงงานถูกจ่ายไปแล้วและไม่เพิ่มขึ้นจากคำสั่งซื้อพิเศษนี้ ตราบใดที่ราคาคุ้มต้นทุนผันแปรส่วนเพิ่มก็สร้างกำไรส่วนเกินได้", "en": "Because existing fixed costs are already incurred and do not rise with the special order; any price above incremental variable cost adds contribution margin"}, {"th": "เพราะต้นทุนคงที่ของโรงงานจะกลายเป็นศูนย์ในเดือนถัดไป", "en": "Because factory fixed costs become zero next month"}, {"th": "เพราะต้องการให้สายการบินนำไปขายต่อในราคาขาดทุน", "en": "To force the airline to resell at a loss"}], "ans": 2, "short_th": "ต้นทุนคงที่เดิมไม่เพิ่มตามออเดอร์พิเศษ ราคาที่สูงกว่า Variable Cost ช่วยเพิ่มกำไรส่วนเกินได้", "short_en": "Existing fixed costs stay unchanged; pricing above incremental variable cost adds contribution.", "why_th": "ตามส่วนที่ 3.2.1 คำสั่งซื้อพิเศษ (Special Orders) ในช่วงที่มีกำลังการผลิตเหลือว่างสามารถพิจารณาเฉพาะต้นทุนส่วนเพิ่ม (Variable Cost) ได้โดยไม่กระทบตลาดปกติ", "why_en": "Per Section 3.2.1, special orders utilizing idle capacity can be priced above incremental variable costs without disrupting regular markets.", "wrong_th": {"0": "ยังคงต้องใช้วัตถุดิบและแรงงานผันแปรตามจำนวนกล่องที่ผลิตเพิ่ม", "1": "ไม่มีข้อห้ามทางกฎหมาย เป็นการตัดสินใจเชิงบริหารต้นทุน", "3": "ต้นทุนคงที่ยังคงอยู่เท่าเดิมในรอบบัญชีถัดไป", "4": "ไม่สมเหตุสมผลและไม่เกี่ยวข้อง"}, "wrong_en": {"0": "Raw materials and variable labor are still incurred per unit.", "1": "No such law exists; it is a managerial costing decision.", "3": "Fixed costs persist in subsequent periods.", "4": "Illogical and irrelevant."}}, {"q_th": "ในธุรกิจร้านกาแฟสด ค่าเมล็ดกาแฟและแก้วนมต่อแก้วจัดเป็นต้นทุนประเภทใดเมื่อจำแนกตามการระบุเข้าสู่ตัวสินค้า (Traceability) และพฤติกรรมต้นทุน (Volume Behavior)?", "q_en": "In a specialty coffee shop, coffee beans and milk per cup fall into which cost classifications by traceability and volume behavior?", "opts": [{"th": "Fixed Cost และ Administrative Expense", "en": "Fixed Cost and Administrative Expense"}, {"th": "Nonmanufacturing Cost และ Sunk Cost", "en": "Nonmanufacturing Cost and Sunk Cost"}, {"th": "Indirect Cost (ต้นทุนทางอ้อม) และ Fixed Cost (ต้นทุนคงที่)", "en": "Indirect Cost and Fixed Cost"}, {"th": "Indirect Cost และ Nonmanufacturing Cost", "en": "Indirect Cost and Nonmanufacturing Cost"}, {"th": "Direct Cost (ต้นทุนทางตรง) และ Variable Cost (ต้นทุนผันแปร)", "en": "Direct Cost and Variable Cost"}], "ans": 4, "short_th": "Direct Cost (ระบุเข้าแก้วได้ชัด) และ Variable Cost (เปลี่ยนตามจำนวนแก้ว)", "short_en": "Direct Cost (traceable to each cup) and Variable Cost (scales with cups sold).", "why_th": "เมล็ดกาแฟและนมสามารถระบุปริมาณต่อแก้วได้โดยตรง (Direct) และใช้เพิ่มขึ้นตามจำนวนแก้วที่ขาย (Variable)", "why_en": "Coffee beans and milk trace directly to each drink (Direct) and scale with cup volume (Variable).", "wrong_th": {"0": "ไม่ใช่ค่าใช้จ่ายบริหารคงที่", "1": "เป็นวัตถุดิบหลักในการชงเครื่องดื่มจึงเป็นต้นทุนการผลิต", "2": "เมล็ดกาแฟและนมระบุเข้าแต่ละแก้วได้ชัดเจนและแปรผันตามยอดขาย", "3": "ไม่ถูกต้องทั้งสองเกณฑ์"}, "wrong_en": {"0": "Not a fixed administrative expense.", "1": "They are core production ingredients, not nonmanufacturing costs.", "2": "Beans and milk trace directly to each cup and vary with sales volume.", "3": "Incorrect on both classifications."}}, {"q_th": "กรณีศึกษา Kubota Farm (2566) สวนทุเรียนมีต้นทุนเฉลี่ยปีที่ 3 ขึ้นไป 9,120 บาท/ไร่ ผลผลิต 1,500 กก./ไร่ ต้นทุนทางตรงต่อกิโลกรัมคือเท่าใด?", "q_en": "In Kubota Farm (2566), durian costs 9,120 Baht/rai from Year 3 onward with a 1,500 kg/rai yield. What is the direct cost per kg?", "opts": [{"th": "12.20 บาท/กิโลกรัม", "en": "12.20 Baht/kg"}, {"th": "5.42 บาท/กิโลกรัม", "en": "5.42 Baht/kg"}, {"th": "6.08 บาท/กิโลกรัม", "en": "6.08 Baht/kg"}, {"th": "9.12 บาท/กิโลกรัม", "en": "9.12 Baht/kg"}, {"th": "16.45 บาท/กิโลกรัม", "en": "16.45 Baht/kg"}], "ans": 2, "short_th": "9,120 ÷ 1,500 = 6.08 บาท/กก.", "short_en": "9,120 ÷ 1,500 = 6.08 Baht/kg.", "why_th": "ต้นทุนทางตรงต่อหน่วย = ต้นทุนเฉพาะของพืชนั้น ÷ ปริมาณผลผลิต = 9,120 ÷ 1,500 = 6.08 บาท/กิโลกรัม", "why_en": "Direct unit cost = 9,120 ÷ 1,500 = 6.08 Baht/kg.", "wrong_th": {"0": "12.20 บาท/กก. เป็นต้นทุนทางตรงของลำไย (9,760 ÷ 800)", "1": "5.42 บาท/กก. เป็นต้นทุนทางตรงของมะม่วง (8,580 ÷ 1,583)", "3": "เกิดจากการหารด้วย 1,000 แทน 1,500 กก.", "4": "สลับตัวตั้งและตัวหาร (1,500 ÷ 9,120 × 100)"}, "wrong_en": {"0": "12.20 Baht/kg is longan's direct cost (9,760 ÷ 800).", "1": "5.42 Baht/kg is mango's direct cost (8,580 ÷ 1,583).", "3": "Divides by 1,000 instead of 1,500 kg.", "4": "Inverts numerator and denominator."}}, {"q_th": "หากร้านอาหารใช้ระบบ Activity-Based Pricing (ABP) พบว่าลูกค้ากลุ่มจัดเลี้ยงใช้เวลาพนักงานดูแลและทำความสะอาดมากกว่าลูกค้าทั่วไป 3 เท่า แนวทางปรับราคาขายที่สอดคล้องกับ ABP คือข้อใด?", "q_en": "If a restaurant's Activity-Based Pricing (ABP) analysis shows banquet guests require 3× more staff service and cleanup time than regular diners, what pricing adjustment aligns with ABP?", "opts": [{"th": "คิดค่าบริการหรือตั้งราคาแพ็กเกจจัดเลี้ยงให้สูงขึ้นตามต้นทุนกิจกรรมจริงที่ใช้มากขึ้น", "en": "Charge a higher package price or service fee for banquets reflecting the higher actual activity costs consumed"}, {"th": "ลดราคาแพ็กเกจจัดเลี้ยงให้ถูกกว่าลูกค้าทั่วไปครึ่งหนึ่ง", "en": "Discount banquet packages to half the regular price"}, {"th": "เลิกให้บริการพนักงานเสิร์ฟทั้งหมดโดยไม่แจ้งลูกค้า", "en": "Eliminate all waitstaff without informing guests"}, {"th": "นำค่าใช้จ่ายจัดเลี้ยงทั้งหมดไปบวกเพิ่มในเมนูอาหารจานเดียวของลูกค้าทั่วไป", "en": "Load all banquet overhead onto regular single-dish diners"}, {"th": "คิดราคาเท่ากันทุกกลุ่มและยกเลิกการบันทึกต้นทุนกิจกรรม", "en": "Charge identical prices to all groups and stop tracking activities"}], "ans": 0, "short_th": "ปรับราคาตามปริมาณการใช้กิจกรรมจริงของลูกค้าแต่ละกลุ่ม", "short_en": "Align prices with actual activity consumption across customer groups.", "why_th": "ABP ช่วยให้ธุรกิจเห็นความแตกต่างของการใช้ทรัพยากรในแต่ละกิจกรรม และตั้งราคาให้สะท้อนต้นทุนที่เกิดขึ้นจริง", "why_en": "ABP reveals differences in resource consumption across activities so prices accurately reflect true costs.", "wrong_th": {"1": "ยิ่งขายยิ่งขาดทุนเพราะต้นทุนกิจกรรมสูงกว่า", "2": "ทำลายคุณภาพบริการโดยไม่แก้โครงสร้างราคา", "3": "จะทำให้ลูกค้าทั่วไปรู้สึกว่าอาหารแพงเกินจริงและหนีไปร้านอื่น", "4": "ขัดกับหลักการ ABP ที่ตั้งราคาตามกิจกรรมจริง"}, "wrong_en": {"1": "Would deepen losses since activity costs are higher.", "2": "Destroys service quality without aligning prices.", "3": "Overprices regular dishes and drives away everyday diners.", "4": "Contradicts ABP's principle of pricing by actual activity usage."}}, {"q_th": "ในกรณีศึกษาร้านบุฟเฟต์โรงแรมฮ่องกง (ตาราง 3.3–3.5) เหตุใดร้านจึงขาดทุนเมื่อตั้งราคา 128 HK$ หรือโปรโมชัน 99 HK$?", "q_en": "In the Hong Kong hotel buffet case (Tables 3.3–3.5), why did the restaurant lose money at 128 HK$ or 99 HK$?", "opts": [{"th": "เพราะค่าวัตถุดิบอาหารเพียงอย่างเดียวสูงถึง 200 HK$/คน", "en": "Because raw food ingredients alone cost 200 HK$/guest"}, {"th": "เพราะร้านลืมบวกภาษีมูลค่าเพิ่ม 7%", "en": "Because the restaurant forgot 7% VAT"}, {"th": "เพราะค่าแรงพนักงานเสิร์ฟสูงถึง 54 HK$/นาที", "en": "Because waiter labor cost was 54 HK$/minute"}, {"th": "เพราะต้นทุนรวมจริงต่อคนสูงถึง 161.74 HK$ (อาหาร 105.03 + กิจกรรมบริการ 56.71)", "en": "Because true total cost per guest was 161.74 HK$ (105.03 food + 56.71 service activities)"}, {"th": "เพราะลูกค้าไม่สั่งเมนูแซลมอนซาชิมิ", "en": "Because customers avoided salmon sashimi"}], "ans": 3, "short_th": "ต้นทุนจริง = 105.03 (อาหาร) + 56.71 (บริการ) = 161.74 HK$/คน สูงกว่าราคาขาย 128 HK$", "short_en": "True cost = 105.03 (food) + 56.71 (service) = 161.74 HK$/guest, exceeding the 128 HK$ price.", "why_th": "ABC เปิดเผยต้นทุนแฝงด้านบริการ (ค่าแรงรายนาที + บำรุงรักษา 43.21 + วัสดุ 3.39 = 56.71 HK$) เมื่อรวมค่าอาหาร 105.03 HK$ จึงเท่ากับ 161.74 HK$/คน", "why_en": "ABC uncovered hidden service costs (56.71 HK$) plus food costs (105.03 HK$) = 161.74 HK$/guest.", "wrong_th": {"0": "ค่าอาหารรวม 20 เมนูเท่ากับ 105.03 HK$/คน", "1": "ปัญหาหลักคือไม่ทราบต้นทุนทางอ้อมต่อหัว", "2": "ค่าแรงคือ 0.54 HK$/นาที (32.14 HK$/ชม.)", "4": "แซลมอนซาชิมิมีต้นทุน 14.95 HK$ และรวมอยู่ใน 105.03 HK$ แล้ว"}, "wrong_en": {"0": "Food cost across 20 items was 105.03 HK$/guest.", "1": "The root issue was unallocated indirect overhead.", "2": "Labor rate was 0.54 HK$/min (32.14 HK$/hr).", "4": "Salmon sashimi (14.95 HK$) was included in the 105.03 HK$."}}, {"q_th": "โรงงานผลิตกระเป๋าปันส่วนค่าเช่าคลังสินค้าส่วนกลาง 24,000 บาท ให้กระเป๋า 3 รุ่นตามพื้นที่จัดเก็บ 100 ตร.ม., 200 ตร.ม. และ 300 ตร.ม. รุ่นที่ 2 (200 ตร.ม.) รับภาระค่าเช่าเท่าใด?", "q_en": "A bag factory allocates 24,000 Baht of shared warehouse rent across 3 models using 100, 200, and 300 sq.m. How much rent is allocated to Model 2 (200 sq.m.)?", "opts": [{"th": "4,000 บาท", "en": "4,000 Baht"}, {"th": "8,000 บาท", "en": "8,000 Baht"}, {"th": "24,000 บาท", "en": "24,000 Baht"}, {"th": "12,000 บาท", "en": "12,000 Baht"}, {"th": "6,000 บาท", "en": "6,000 Baht"}], "ans": 1, "short_th": "(200 / 600) × 24,000 = 8,000 บาท", "short_en": "(200 / 600) × 24,000 = 8,000 Baht.", "why_th": "พื้นที่รวม = 100 + 200 + 300 = 600 ตร.ม. (ตก 40 บาท/ตร.ม.) รุ่นที่ 2 ใช้ 200 ตร.ม. จึงรับต้นทุน 200 × 40 = 8,000 บาท", "why_en": "Total area = 600 sq.m. (40 Baht/sq.m.). Model 2 uses 200 sq.m. → 200 × 40 = 8,000 Baht.", "wrong_th": {"0": "4,000 บาท เป็นส่วนของรุ่นที่ 1 (100/600 × 24,000)", "2": "นั่นคือค่าเช่ารวมทั้งหมดของทุกขนาด", "3": "12,000 บาท เป็นส่วนของรุ่นที่ 3 (300/600 × 24,000)", "4": "คำนวณสัดส่วนพื้นที่คลาดเคลื่อน"}, "wrong_en": {"0": "4,000 Baht is Model 1's share (100/600 × 24,000).", "2": "That is the total rent across all models.", "3": "12,000 Baht is Model 3's share (300/600 × 24,000).", "4": "Incorrect area proportion."}}, {"q_th": "สินค้าขายราคา 100 บาท ต้นทุนขาย (COGS) 80 บาท ค่าใช้จ่ายอื่น 10 บาท ข้อใดถูกต้องเกี่ยวกับอัตรากำไร?", "q_en": "A product sells for 100 Baht with COGS of 80 Baht and other expenses of 10 Baht. Which margin statement is true?", "opts": [{"th": "Net Profit เท่ากับ 10% ของต้นทุนรวม หรือ 11.11% ของราคาขาย", "en": "Net Profit equals 10% of total cost or 11.11% of price"}, {"th": "Gross Profit เท่ากับ 20% ของราคาขาย หรือ 25% ของ COGS", "en": "Gross Profit equals 20% of price, or 25% of COGS"}, {"th": "Net Profit เท่ากับ 20% ของราคาขาย", "en": "Net Profit equals 20% of price"}, {"th": "Gross Profit และ Net Profit เท่ากันที่ 10 บาท", "en": "Gross Profit and Net Profit both equal 10 Baht"}, {"th": "Gross Profit เท่ากับ 25% ของราคาขาย หรือ 20% ของ COGS", "en": "Gross Profit equals 25% of price, or 20% of COGS"}], "ans": 1, "short_th": "Gross Profit = 20 บาท → 20/100 = 20% ของ Price และ 20/80 = 25% ของ COGS", "short_en": "Gross Profit = 20 Baht → 20% of Price and 25% of COGS.", "why_th": "Gross Profit = 100 - 80 = 20 บาท คิดเป็น 20% ของราคาขาย (20/100) และ 25% ของ COGS (20/80)", "why_en": "Gross Profit = 20 Baht, which is 20% of selling price (20/100) and 25% of COGS (20/80).", "wrong_th": {"0": "สลับฐานระหว่างราคาขาย (10%) กับต้นทุนรวม (10/90 = 11.11%)", "2": "Net Profit คือ 10 บาท หรือ 10% ของราคาขาย", "3": "Gross Profit = 20 บาท ส่วน Net Profit = 10 บาท", "4": "ตัวเลข 25% และ 20% สลับฐานกัน"}, "wrong_en": {"0": "Swaps price (10%) and total cost (11.11%).", "2": "Net Profit is 10 Baht (10% of price).", "3": "Gross Profit is 20 Baht; Net Profit is 10 Baht.", "4": "The 25% and 20% figures are swapped."}}, {"q_th": "สินค้ามีต้นทุน 16 บาท ต้องการบวกกำไร 20% ของต้นทุน (Markup on Cost) ราคาขายเท่ากับข้อใด?", "q_en": "An item costs 16 Baht. With a 20% Markup on Cost, what is the selling price?", "opts": [{"th": "20.00 บาท", "en": "20.00 Baht"}, {"th": "19.60 บาท", "en": "19.60 Baht"}, {"th": "21.33 บาท", "en": "21.33 Baht"}, {"th": "19.20 บาท", "en": "19.20 Baht"}, {"th": "18.00 บาท", "en": "18.00 Baht"}], "ans": 3, "short_th": "16 + (0.20 × 16) = 19.20 บาท", "short_en": "16 + (0.20 × 16) = 19.20 Baht.", "why_th": "Markup on Cost: Price = 16 × 1.20 = 19.20 บาท", "why_en": "Markup on Cost: Price = 16 × 1.20 = 19.20 Baht.", "wrong_th": {"0": "20.00 บาท เป็นวิธี Markup on Price [16 / (1 - 0.20)]", "1": "คำนวณ 20% ของ 16 คลาดเคลื่อน", "2": "หารด้วย 0.75 แทนที่จะคูณ 1.20", "4": "บวกเพิ่ม 2 บาทตรง ๆ ไม่ใช่ 20%"}, "wrong_en": {"0": "20.00 Baht is Markup on Price.", "1": "Miscalculates 20% of 16.", "2": "Divides by 0.75 instead of multiplying by 1.20.", "4": "Adds 2 Baht flat instead of 20%."}}, {"q_th": "สินค้ามีต้นทุนรวม 75 บาท หากผู้บริหารต้องการอัตรากำไรสุทธิ 25% ของราคาขาย (Markup on Price) จะต้องตั้งราคาขายเท่าใด?", "q_en": "An item has a total cost of 75 Baht. If management requires a 25% profit margin on the selling price (Markup on Price), what must the selling price be?", "opts": [{"th": "95.00 บาท", "en": "95.00 Baht"}, {"th": "100.00 บาท", "en": "100.00 Baht"}, {"th": "80.00 บาท", "en": "80.00 Baht"}, {"th": "93.75 บาท", "en": "93.75 Baht"}, {"th": "112.50 บาท", "en": "112.50 Baht"}], "ans": 1, "short_th": "75 / (1 - 0.25) = 75 / 0.75 = 100.00 บาท", "short_en": "75 / (1 - 0.25) = 75 / 0.75 = 100.00 Baht.", "why_th": "ใช้สูตร Markup on Price: Selling Price = Cost / (1 - %Markup) = 75 / 0.75 = 100.00 บาท (กำไร 25 บาท คิดเป็น 25% ของ 100 บาท)", "why_en": "Markup on Price: Price = 75 / (1 - 0.25) = 100.00 Baht (25 Baht profit is 25% of 100 Baht).", "wrong_th": {"0": "ไม่ตรงตามสูตร Cost / (1 - Markup)", "2": "ได้กำไรเพียง 6.25% ของราคาขาย", "3": "93.75 บาท เป็นวิธี Markup on Cost (75 × 1.25) ซึ่งจะได้กำไรเพียง 20% ของราคาขาย", "4": "ได้กำไร 33.33% ของราคาขาย เกินเป้าหมาย"}, "wrong_en": {"0": "Does not match Cost / (1 - Markup).", "2": "Yields only a 6.25% margin on price.", "3": "93.75 Baht is Markup on Cost (75 × 1.25), yielding only a 20% price margin.", "4": "Yields a 33.33% margin on price."}}, {"q_th": "ธุรกิจกระดาษมี COGS = 900 บาท ค่าใช้จ่ายอื่น = 100 บาท (รวม 1,000 บาท) ต้องการ Gross Profit Margin 19.98% ของยอดขาย ราคาขายคือเท่าใด?", "q_en": "A paper firm has COGS = 900 Baht and other costs = 100 Baht (Total = 1,000 Baht). For a 19.98% Gross Profit Margin on sales, what is the price?", "opts": [{"th": "1,249.69 บาท", "en": "1,249.69 Baht"}, {"th": "999.75 บาท", "en": "999.75 Baht"}, {"th": "1,199.80 บาท", "en": "1,199.80 Baht"}, {"th": "1,079.82 บาท", "en": "1,079.82 Baht"}, {"th": "1,124.72 บาท", "en": "1,124.72 Baht"}], "ans": 4, "short_th": "900 / (1 - 0.1998) = 1,124.72 บาท", "short_en": "900 / (1 - 0.1998) = 1,124.72 Baht.", "why_th": "Gross Profit Margin บนยอดขายต้องใช้ COGS 900 บาท และสูตร Markup on Price: 900 / 0.8002 = 1,124.72 บาท", "why_en": "Gross Profit Margin on sales pairs COGS (900) with Markup on Price: 900 / 0.8002 = 1,124.72 Baht.", "wrong_th": {"0": "ใช้ Total Cost 1,000 ซึ่งเหมาะกับ Net Profit มากกว่า Gross Profit", "1": "ใช้ฐานต้นทุนผิด (800 บาท)", "2": "ใช้ Total Cost 1,000 และ Markup on Cost", "3": "ใช้สูตร Markup on Cost (900 × 1.1998) ซึ่งผิดฐาน"}, "wrong_en": {"0": "Uses Total Cost (1,000), which applies to Net Profit.", "1": "Uses an incorrect cost base of 800.", "2": "Uses Total Cost and Markup on Cost.", "3": "Uses Markup on Cost instead of Markup on Price."}}, {"q_th": "จากธุรกิจกระดาษเดิม (COGS = 900, ค่าใช้จ่ายอื่น = 100, รวม = 1,000 บาท) หากต้องการ Net Profit Margin 15% ของยอดขาย ราคาขายคือเท่าใด?", "q_en": "Using the same paper firm (COGS = 900, other costs = 100, Total = 1,000 Baht), for a 15% Net Profit Margin on sales, what is the price?", "opts": [{"th": "1,035.00 บาท", "en": "1,035.00 Baht"}, {"th": "1,150.00 บาท", "en": "1,150.00 Baht"}, {"th": "1,176.47 บาท", "en": "1,176.47 Baht"}, {"th": "1,058.82 บาท", "en": "1,058.82 Baht"}, {"th": "1,294.12 บาท", "en": "1,294.12 Baht"}], "ans": 2, "short_th": "1,000 / (1 - 0.15) = 1,176.47 บาท", "short_en": "1,000 / (1 - 0.15) = 1,176.47 Baht.", "why_th": "Net Profit Margin บนยอดขายต้องใช้ Total Cost 1,000 บาท และสูตร Markup on Price: 1,000 / 0.85 = 1,176.47 บาท", "why_en": "Net Profit Margin on sales pairs Total Cost (1,000) with Markup on Price: 1,000 / 0.85 = 1,176.47 Baht.", "wrong_th": {"0": "ผิดทั้งฐานต้นทุน (900) และสูตร (Markup on Cost)", "1": "ใช้สูตร Markup on Cost (1,000 × 1.15) ทำให้กำไรสุทธิจริงเหลือ 13.04%", "3": "ลืมรวมค่าใช้จ่ายอื่น 100 บาท (ใช้แค่ 900)", "4": "บวกค่าใช้จ่ายอื่นซ้ำซ้อนเป็น 1,100 บาท"}, "wrong_en": {"0": "Wrong base (900) and wrong formula (Markup on Cost).", "1": "Uses Markup on Cost, giving only 13.04% net margin.", "3": "Omits the 100 Baht other expenses.", "4": "Double-counts the 100 Baht expense."}}, {"q_th": "เหตุใดเจ้าของโรงเรียนอนุบาลในบทที่ 3.2.1 จึงไม่รวมค่าเช่าที่ดินในค่าเล่าเรียน?", "q_en": "Why did the preschool owner in Section 3.2.1 exclude land rent from tuition pricing?", "opts": [{"th": "เพราะเจ้าของต้องการขาดทุนเพื่อขอเงินอุดหนุน", "en": "Because the owner wanted a loss for subsidies"}, {"th": "เพราะที่ดินผืนนั้นเป็นบ้านพักอาศัยของเจ้าของเองที่อาศัยอยู่แล้วไม่ว่าจะเปิดโรงเรียนหรือไม่", "en": "Because the land was the owner's personal residence where they lived regardless of operating the school"}, {"th": "เพราะกฎหมายห้ามโรงเรียนเอกชนคิดค่าเช่าที่ดิน", "en": "Because laws ban private schools from charging land rent"}, {"th": "เพราะใช้ระบบ Activity-Based Pricing เต็มรูปแบบ", "en": "Because it used full Activity-Based Pricing"}, {"th": "เพราะค่าเช่าที่ดินเป็นต้นทุนผันแปรรายวัน", "en": "Because land rent is a daily variable cost"}], "ans": 1, "short_th": "เป็นบ้านที่อยู่อาศัยเดิมของเจ้าของ ไม่ได้เกิดรายจ่ายค่าเช่าเพิ่ม", "short_en": "It was the owner's existing residence with no incremental rent outlay.", "why_th": "เจ้าของอาศัยอยู่ที่บ้านหลังนั้นอยู่แล้ว จึงไม่มองว่าเป็นค่าเช่าที่ต้องผลักภาระเข้าค่าเทอม", "why_en": "Since the owner lived on the property anyway, they excluded imputed land rent from tuition.", "wrong_th": {"0": "ไม่เป็นความจริง", "2": "ไม่มีข้อห้ามทางกฎหมายในกรณีนี้", "3": "ตัวอย่างนี้แสดงเรื่องดุลยพินิจการเลือกต้นทุนตามบริบท", "4": "ค่าเช่าที่ดินเป็นต้นทุนคงที่"}, "wrong_en": {"0": "Incorrect.", "2": "No such legal ban exists.", "3": "This illustrates contextual cost selection.", "4": "Land rent is a fixed cost."}}, {"q_th": "หากราคาขาย 250 บาท และต้นทุน 200 บาท อัตรา Markup on Price คือเท่าใด?", "q_en": "If price = 250 Baht and cost = 200 Baht, what is Markup on Price?", "opts": [{"th": "50%", "en": "50%"}, {"th": "80%", "en": "80%"}, {"th": "15%", "en": "15%"}, {"th": "25%", "en": "25%"}, {"th": "20%", "en": "20%"}], "ans": 4, "short_th": "กำไร 50 ÷ ราคาขาย 250 = 20%", "short_en": "50 ÷ 250 = 20%.", "why_th": "กำไร 50 ÷ ราคาขาย 250 = 20%", "why_en": "50 ÷ 250 = 20%.", "wrong_th": {"0": "ตัวเลือก 50% ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "1": "ตัวเลือก 80% คลาดเคลื่อนจากข้อมูลโจทย์", "2": "ตัวเลือก 15% ไม่ถูกต้องตามนิยามบทที่ 3", "3": "ตัวเลือก 25% เกิดจากการสลับสูตรหรือฐานต้นทุน"}, "wrong_en": {"0": "50% does not match the analytical calculation.", "1": "80% deviates from the given parameters.", "2": "15% is inconsistent with Chapter 3 definitions.", "3": "25% results from swapping formulas or cost bases."}}, {"q_th": "หากราคาขาย 250 บาท และต้นทุน 200 บาท อัตรา Markup on Cost คือเท่าใด?", "q_en": "If price = 250 Baht and cost = 200 Baht, what is Markup on Cost?", "opts": [{"th": "30%", "en": "30%"}, {"th": "25%", "en": "25%"}, {"th": "50%", "en": "50%"}, {"th": "20%", "en": "20%"}, {"th": "125%", "en": "125%"}], "ans": 1, "short_th": "กำไร 50 ÷ ต้นทุน 200 = 25%", "short_en": "50 ÷ 200 = 25%.", "why_th": "กำไร 50 ÷ ต้นทุน 200 = 25%", "why_en": "50 ÷ 200 = 25%.", "wrong_th": {"0": "ตัวเลือก 30% ไม่ถูกต้องตามนิยามบทที่ 3", "2": "ตัวเลือก 50% ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "3": "ตัวเลือก 20% เกิดจากการสลับสูตรหรือฐานต้นทุน", "4": "ตัวเลือก 125% คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "30% is inconsistent with Chapter 3 definitions.", "2": "50% does not match the analytical calculation.", "3": "20% results from swapping formulas or cost bases.", "4": "125% deviates from the given parameters."}}, {"q_th": "ร้านเฟอร์นิเจอร์ซื้อสินค้า 3 ชิ้น ทุน 10,000 / 20,000 / 30,000 บาท เงินเดือนพนักงาน 15,000 บาท ปันส่วนตามราคาทุน ชิ้นที่ 3 มีต้นทุนรวมเท่าใด?", "q_en": "Furniture items cost 10k, 20k, 30k Baht with 15k salary allocated by cost. What is Item 3's total cost?", "opts": [{"th": "12,500 บาท", "en": "12,500 Baht"}, {"th": "45,000 บาท", "en": "45,000 Baht"}, {"th": "25,000 บาท", "en": "25,000 Baht"}, {"th": "37,500 บาท", "en": "37,500 Baht"}, {"th": "35,000 บาท", "en": "35,000 Baht"}], "ans": 3, "short_th": "30,000 + (3/6 × 15,000) = 37,500 บาท", "short_en": "30,000 + 7,500 = 37,500 Baht.", "why_th": "30,000 + (3/6 × 15,000) = 37,500 บาท", "why_en": "30,000 + 7,500 = 37,500 Baht.", "wrong_th": {"0": "ตัวเลือก 12,500 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "1": "ตัวเลือก 45,000 บาท ไม่ถูกต้องตามนิยามบทที่ 3", "2": "ตัวเลือก 25,000 บาท ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "4": "ตัวเลือก 35,000 บาท เกิดจากการสลับสูตรหรือฐานต้นทุน"}, "wrong_en": {"0": "12,500 Baht deviates from the given parameters.", "1": "45,000 Baht is inconsistent with Chapter 3 definitions.", "2": "25,000 Baht does not match the analytical calculation.", "4": "35,000 Baht results from swapping formulas or cost bases."}}, {"q_th": "จากโจทย์ร้านเฟอร์นิเจอร์เดิม ชิ้นที่ 1 (ทุน 10,000 บาท) เมื่อรวมเงินเดือนปันส่วนแล้วมีต้นทุนรวมเท่าใด?", "q_en": "In the same furniture case, what is Item 1's (10,000 Baht) total cost after salary allocation?", "opts": [{"th": "25,000 บาท", "en": "25,000 Baht"}, {"th": "37,500 บาท", "en": "37,500 Baht"}, {"th": "12,500 บาท", "en": "12,500 Baht"}, {"th": "15,000 บาท", "en": "15,000 Baht"}, {"th": "11,667 บาท", "en": "11,667 Baht"}], "ans": 2, "short_th": "10,000 + (1/6 × 15,000) = 12,500 บาท", "short_en": "10,000 + 2,500 = 12,500 Baht.", "why_th": "10,000 + (1/6 × 15,000) = 12,500 บาท", "why_en": "10,000 + 2,500 = 12,500 Baht.", "wrong_th": {"0": "ตัวเลือก 25,000 บาท ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "1": "ตัวเลือก 37,500 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก 15,000 บาท เกิดจากการสลับสูตรหรือฐานต้นทุน", "4": "ตัวเลือก 11,667 บาท ไม่ถูกต้องตามนิยามบทที่ 3"}, "wrong_en": {"0": "25,000 Baht does not match the analytical calculation.", "1": "37,500 Baht deviates from the given parameters.", "3": "15,000 Baht results from swapping formulas or cost bases.", "4": "11,667 Baht is inconsistent with Chapter 3 definitions."}}, {"q_th": "จากโจทย์ร้านเฟอร์นิเจอร์เดิม ชิ้นที่ 2 (ทุน 20,000 บาท) เมื่อรวมเงินเดือนปันส่วนแล้วมีต้นทุนรวมเท่าใด?", "q_en": "In the same furniture case, what is Item 2's (20,000 Baht) total cost after salary allocation?", "opts": [{"th": "22,500 บาท", "en": "22,500 Baht"}, {"th": "12,500 บาท", "en": "12,500 Baht"}, {"th": "25,000 บาท", "en": "25,000 Baht"}, {"th": "27,500 บาท", "en": "27,500 Baht"}, {"th": "37,500 บาท", "en": "37,500 Baht"}], "ans": 2, "short_th": "20,000 + (2/6 × 15,000) = 25,000 บาท", "short_en": "20,000 + 5,000 = 25,000 Baht.", "why_th": "20,000 + (2/6 × 15,000) = 25,000 บาท", "why_en": "20,000 + 5,000 = 25,000 Baht.", "wrong_th": {"0": "ตัวเลือก 22,500 บาท เกิดจากการสลับสูตรหรือฐานต้นทุน", "1": "ตัวเลือก 12,500 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก 27,500 บาท ไม่ถูกต้องตามนิยามบทที่ 3", "4": "ตัวเลือก 37,500 บาท ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ"}, "wrong_en": {"0": "22,500 Baht results from swapping formulas or cost bases.", "1": "12,500 Baht deviates from the given parameters.", "3": "27,500 Baht is inconsistent with Chapter 3 definitions.", "4": "37,500 Baht does not match the analytical calculation."}}, {"q_th": "ข้อมูลธุรกิจไทย ปี 2565 (ภาพ 3.1) อุตสาหกรรมใดมี Net Profit Margin สูงเป็นอันดับ 1 (24.34%)?", "q_en": "In Thai 2565 data (Figure 3.1), which industry had the highest Net Profit Margin (24.34%)?", "opts": [{"th": "เงินทุนและหลักทรัพย์", "en": "Financial and Securities Services"}, {"th": "การแพทย์", "en": "Healthcare"}, {"th": "การธนาคาร", "en": "Banking"}, {"th": "พัฒนาอสังหาริมทรัพย์", "en": "Real Estate Development"}, {"th": "กระดาษและวัสดุการพิมพ์", "en": "Paper and Printing Materials"}], "ans": 0, "short_th": "อันดับ 1 คือ เงินทุนและหลักทรัพย์ 24.34%", "short_en": "Rank #1 is Financial & Securities (24.34%).", "why_th": "อันดับ 1 คือ เงินทุนและหลักทรัพย์ 24.34%", "why_en": "Rank #1 is Financial & Securities (24.34%).", "wrong_th": {"1": "ตัวเลือก การแพทย์ ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "2": "ตัวเลือก การธนาคาร เกิดจากการสลับสูตรหรือฐานต้นทุน", "3": "ตัวเลือก พัฒนาอสังหาริมทรัพย์ คลาดเคลื่อนจากข้อมูลโจทย์", "4": "ตัวเลือก กระดาษและวัสดุการพิมพ์ ไม่ถูกต้องตามนิยามบทที่ 3"}, "wrong_en": {"1": "Healthcare does not match the analytical calculation.", "2": "Banking results from swapping formulas or cost bases.", "3": "Real Estate Development deviates from the given parameters.", "4": "Paper and Printing Materials is inconsistent with Chapter 3 definitions."}}, {"q_th": "ข้อมูลธุรกิจไทย ปี 2565 (ภาพ 3.1) อุตสาหกรรมใดมี Net Profit Margin อันดับ 2 (19.34%)?", "q_en": "In Thai 2565 data (Figure 3.1), which industry ranked #2 in Net Profit Margin (19.34%)?", "opts": [{"th": "พัฒนาอสังหาริมทรัพย์", "en": "Real Estate"}, {"th": "เงินทุนและหลักทรัพย์", "en": "Financial and Securities"}, {"th": "กระดาษและวัสดุการพิมพ์", "en": "Paper and Printing"}, {"th": "การแพทย์", "en": "Healthcare"}, {"th": "การธนาคาร", "en": "Banking"}], "ans": 4, "short_th": "อันดับ 2 คือ การธนาคาร 19.34%", "short_en": "Rank #2 is Banking (19.34%).", "why_th": "อันดับ 2 คือ การธนาคาร 19.34%", "why_en": "Rank #2 is Banking (19.34%).", "wrong_th": {"0": "ตัวเลือก พัฒนาอสังหาริมทรัพย์ คลาดเคลื่อนจากข้อมูลโจทย์", "1": "ตัวเลือก เงินทุนและหลักทรัพย์ เกิดจากการสลับสูตรหรือฐานต้นทุน", "2": "ตัวเลือก กระดาษและวัสดุการพิมพ์ ไม่ถูกต้องตามนิยามบทที่ 3", "3": "ตัวเลือก การแพทย์ ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ"}, "wrong_en": {"0": "Real Estate deviates from the given parameters.", "1": "Financial and Securities results from swapping formulas or cost bases.", "2": "Paper and Printing is inconsistent with Chapter 3 definitions.", "3": "Healthcare does not match the analytical calculation."}}, {"q_th": "ต้นทุนสินค้า 400 บาท ต้องการ Markup on Price 20% ราคาขายคือเท่าใด?", "q_en": "Cost is 400 Baht; desired Markup on Price is 20%. What is the selling price?", "opts": [{"th": "420 บาท", "en": "420 Baht"}, {"th": "500 บาท", "en": "500 Baht"}, {"th": "450 บาท", "en": "450 Baht"}, {"th": "480 บาท", "en": "480 Baht"}, {"th": "520 บาท", "en": "520 Baht"}], "ans": 1, "short_th": "400 / (1 - 0.20) = 500 บาท", "short_en": "400 / 0.80 = 500 Baht.", "why_th": "400 / (1 - 0.20) = 500 บาท", "why_en": "400 / 0.80 = 500 Baht.", "wrong_th": {"0": "ตัวเลือก 420 บาท ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "2": "ตัวเลือก 450 บาท ไม่ถูกต้องตามนิยามบทที่ 3", "3": "ตัวเลือก 480 บาท เกิดจากการสลับสูตรหรือฐานต้นทุน", "4": "ตัวเลือก 520 บาท คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "420 Baht does not match the analytical calculation.", "2": "450 Baht is inconsistent with Chapter 3 definitions.", "3": "480 Baht results from swapping formulas or cost bases.", "4": "520 Baht deviates from the given parameters."}}, {"q_th": "ต้นทุนสินค้า 400 บาท ต้องการ Markup on Cost 20% ราคาขายคือเท่าใด?", "q_en": "Cost is 400 Baht; desired Markup on Cost is 20%. What is the selling price?", "opts": [{"th": "480 บาท", "en": "480 Baht"}, {"th": "520 บาท", "en": "520 Baht"}, {"th": "500 บาท", "en": "500 Baht"}, {"th": "460 บาท", "en": "460 Baht"}, {"th": "420 บาท", "en": "420 Baht"}], "ans": 0, "short_th": "400 × 1.20 = 480 บาท", "short_en": "400 × 1.20 = 480 Baht.", "why_th": "400 × 1.20 = 480 บาท", "why_en": "400 × 1.20 = 480 Baht.", "wrong_th": {"1": "ตัวเลือก 520 บาท ไม่ถูกต้องตามนิยามบทที่ 3", "2": "ตัวเลือก 500 บาท เกิดจากการสลับสูตรหรือฐานต้นทุน", "3": "ตัวเลือก 460 บาท คลาดเคลื่อนจากข้อมูลโจทย์", "4": "ตัวเลือก 420 บาท ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ"}, "wrong_en": {"1": "520 Baht is inconsistent with Chapter 3 definitions.", "2": "500 Baht results from swapping formulas or cost bases.", "3": "460 Baht deviates from the given parameters.", "4": "420 Baht does not match the analytical calculation."}}, {"q_th": "ค่าแป้งและน้ำตาลในร้านเบเกอรี่จัดเป็นต้นทุนประเภทใด?", "q_en": "Flour and sugar in a bakery are what type of cost?", "opts": [{"th": "ต้นทุนคงที่", "en": "Fixed cost"}, {"th": "ต้นทุนผันแปร และ ต้นทุนการผลิตทางตรง", "en": "Variable and direct manufacturing cost"}, {"th": "ต้นทุนทางอ้อม", "en": "Indirect cost"}, {"th": "ต้นทุนนอกการผลิต", "en": "Nonmanufacturing cost"}, {"th": "ค่าใช้จ่ายบริหาร", "en": "Administrative expense"}], "ans": 1, "short_th": "เปลี่ยนตามยอดผลิตและระบุเข้าสินค้าได้ตรง", "short_en": "Scales with output and directly traceable.", "why_th": "เปลี่ยนตามยอดผลิตและระบุเข้าสินค้าได้ตรง", "why_en": "Scales with output and directly traceable.", "wrong_th": {"0": "ตัวเลือก ต้นทุนคงที่ เกิดจากการสลับสูตรหรือฐานต้นทุน", "2": "ตัวเลือก ต้นทุนทางอ้อม คลาดเคลื่อนจากข้อมูลโจทย์", "3": "ตัวเลือก ต้นทุนนอกการผลิต ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "4": "ตัวเลือก ค่าใช้จ่ายบริหาร ไม่ถูกต้องตามนิยามบทที่ 3"}, "wrong_en": {"0": "Fixed cost results from swapping formulas or cost bases.", "2": "Indirect cost deviates from the given parameters.", "3": "Nonmanufacturing cost does not match the analytical calculation.", "4": "Administrative expense is inconsistent with Chapter 3 definitions."}}, {"q_th": "ค่าเช่าเตาอบรายเดือนของร้านเบเกอรี่จัดเป็นต้นทุนประเภทใด?", "q_en": "Monthly oven rental in a bakery is what type of cost?", "opts": [{"th": "วัตถุดิบทางตรง", "en": "Direct Material"}, {"th": "ส่วนบวกเพิ่ม", "en": "Markup"}, {"th": "ต้นทุนผันแปร (Variable Cost)", "en": "Variable Cost"}, {"th": "ค่าการตลาด", "en": "Marketing expense"}, {"th": "ต้นทุนคงที่ (Fixed Cost)", "en": "Fixed Cost"}], "ans": 4, "short_th": "จ่ายคงที่ทุกเดือนไม่ขึ้นกับปริมาณขนม", "short_en": "Constant monthly cost regardless of volume.", "why_th": "จ่ายคงที่ทุกเดือนไม่ขึ้นกับปริมาณขนม", "why_en": "Constant monthly cost regardless of volume.", "wrong_th": {"0": "ตัวเลือก วัตถุดิบทางตรง ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "1": "ตัวเลือก ส่วนบวกเพิ่ม ไม่ถูกต้องตามนิยามบทที่ 3", "2": "ตัวเลือก ต้นทุนผันแปร (Variable Cost) เกิดจากการสลับสูตรหรือฐานต้นทุน", "3": "ตัวเลือก ค่าการตลาด คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "Direct Material does not match the analytical calculation.", "1": "Markup is inconsistent with Chapter 3 definitions.", "2": "Variable Cost results from swapping formulas or cost bases.", "3": "Marketing expense deviates from the given parameters."}}, {"q_th": "หากใช้ Markup on Cost 25% จะเทียบเท่ากับกี่เปอร์เซ็นต์ของราคาขาย (Markup on Price)?", "q_en": "A 25% Markup on Cost equals what % Markup on Price?", "opts": [{"th": "30%", "en": "30%"}, {"th": "33.33%", "en": "33.33%"}, {"th": "25%", "en": "25%"}, {"th": "20%", "en": "20%"}, {"th": "15%", "en": "15%"}], "ans": 3, "short_th": "0.25 / (1 + 0.25) = 20%", "short_en": "0.25 / 1.25 = 20%.", "why_th": "0.25 / (1 + 0.25) = 20%", "why_en": "0.25 / 1.25 = 20%.", "wrong_th": {"0": "ตัวเลือก 30% ไม่ถูกต้องตามนิยามบทที่ 3", "1": "ตัวเลือก 33.33% ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "2": "ตัวเลือก 25% เกิดจากการสลับสูตรหรือฐานต้นทุน", "4": "ตัวเลือก 15% คลาดเคลื่อนจากข้อมูลโจทย์"}, "wrong_en": {"0": "30% is inconsistent with Chapter 3 definitions.", "1": "33.33% does not match the analytical calculation.", "2": "25% results from swapping formulas or cost bases.", "4": "15% deviates from the given parameters."}}, {"q_th": "หากต้องการกำไร 25% ของราคาขาย (Markup on Price) คิดเป็นกี่เปอร์เซ็นต์ของต้นทุน (Markup on Cost)?", "q_en": "A 25% Markup on Price equals what % Markup on Cost?", "opts": [{"th": "50%", "en": "50%"}, {"th": "25%", "en": "25%"}, {"th": "33.33%", "en": "33.33%"}, {"th": "20%", "en": "20%"}, {"th": "15%", "en": "15%"}], "ans": 2, "short_th": "0.25 / (1 - 0.25) = 33.33%", "short_en": "0.25 / 0.75 = 33.33%.", "why_th": "0.25 / (1 - 0.25) = 33.33%", "why_en": "0.25 / 0.75 = 33.33%.", "wrong_th": {"0": "ตัวเลือก 50% คลาดเคลื่อนจากข้อมูลโจทย์", "1": "ตัวเลือก 25% เกิดจากการสลับสูตรหรือฐานต้นทุน", "3": "ตัวเลือก 20% ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "4": "ตัวเลือก 15% ไม่ถูกต้องตามนิยามบทที่ 3"}, "wrong_en": {"0": "50% deviates from the given parameters.", "1": "25% results from swapping formulas or cost bases.", "3": "20% does not match the analytical calculation.", "4": "15% is inconsistent with Chapter 3 definitions."}}, {"q_th": "ความเสี่ยงหลักของการคิดราคาคุ้มเฉพาะต้นทุนผันแปร (Variable Costs) ช่วงสงครามราคาคืออะไร?", "q_en": "What is the main risk of variable-cost-only pricing during a price war?", "opts": [{"th": "ผิดกฎหมายบัญชี", "en": "Illegal accounting"}, {"th": "กำไรสุทธิสูงสุดทันที", "en": "Immediate max net profit"}, {"th": "ต้นทุนคงที่หายไปเอง", "en": "Fixed costs vanish"}, {"th": "ราคาขายสูงเกินไปจนไม่มีคนซื้อ", "en": "Price becomes too high"}, {"th": "หากแข่งขันยืดเยื้อกว่าที่คาด จะขาดทุนระยะยาวเพราะไม่คุ้มต้นทุนคงที่", "en": "Long-term losses if competition lasts longer than expected"}], "ans": 4, "short_th": "รายได้ไม่พอชดเชยต้นทุนคงที่ในระยะยาว", "short_en": "Fixed costs remain uncovered long-term.", "why_th": "รายได้ไม่พอชดเชยต้นทุนคงที่ในระยะยาว", "why_en": "Fixed costs remain uncovered long-term.", "wrong_th": {"0": "ตัวเลือก ผิดกฎหมายบัญชี ไม่ถูกต้องตามนิยามบทที่ 3", "1": "ตัวเลือก กำไรสุทธิสูงสุดทันที คลาดเคลื่อนจากข้อมูลโจทย์", "2": "ตัวเลือก ต้นทุนคงที่หายไปเอง ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "3": "ตัวเลือก ราคาขายสูงเกินไปจนไม่มีคนซื้อ เกิดจากการสลับสูตรหรือฐานต้นทุน"}, "wrong_en": {"0": "Illegal accounting is inconsistent with Chapter 3 definitions.", "1": "Immediate max net profit deviates from the given parameters.", "2": "Fixed costs vanish does not match the analytical calculation.", "3": "Price becomes too high results from swapping formulas or cost bases."}}, {"q_th": "ใน BCG Matrix ธุรกิจอาจไม่รวมต้นทุนทั้งหมดให้สินค้ากลุ่มใดโดยใช้กำไรจาก Cash Cow มาช่วย?", "q_en": "In BCG Matrix, which items may exclude full costs using Cash Cow profits?", "opts": [{"th": "Question Mark และ Star", "en": "Question Mark and Star"}, {"th": "สินค้าเลิกผลิต", "en": "Discontinued items"}, {"th": "สินค้าผูกขาด 100%", "en": "100% monopoly items"}, {"th": "Cash Cow เท่านั้น", "en": "Cash Cow only"}, {"th": "Dog เท่านั้น", "en": "Dog only"}], "ans": 0, "short_th": "อุดหนุน Question Mark และ Star ที่กำลังเติบโต", "short_en": "Supports growing Question Mark and Star items.", "why_th": "อุดหนุน Question Mark และ Star ที่กำลังเติบโต", "why_en": "Supports growing Question Mark and Star items.", "wrong_th": {"1": "ตัวเลือก สินค้าเลิกผลิต คลาดเคลื่อนจากข้อมูลโจทย์", "2": "ตัวเลือก สินค้าผูกขาด 100% ไม่ถูกต้องตามนิยามบทที่ 3", "3": "ตัวเลือก Cash Cow เท่านั้น ไม่ตรงกับค่าที่คำนวณได้ตามหลักการ", "4": "ตัวเลือก Dog เท่านั้น เกิดจากการสลับสูตรหรือฐานต้นทุน"}, "wrong_en": {"1": "Discontinued items deviates from the given parameters.", "2": "100% monopoly items is inconsistent with Chapter 3 definitions.", "3": "Cash Cow only does not match the analytical calculation.", "4": "Dog only results from swapping formulas or cost bases."}}];</script>
     
   </main>
@@ -2509,8 +2510,19 @@ body {
       if (btn) btn.innerHTML = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
     }
 
+    function reorderBilingualContent(root) {
+      const scope = root || document;
+      scope.querySelectorAll('.th-text').forEach(th => {
+        const en = th.nextElementSibling;
+        if (en && en.classList.contains('en-text')) {
+          th.parentNode.insertBefore(en, th);
+        }
+      });
+    }
+
     // Language Toggle (Both / TH / EN)
     window.setLang = function(mode, save = true) {
+      reorderBilingualContent(document);
       document.body.classList.remove('lang-th', 'lang-en');
       if (mode === 'th') document.body.classList.add('lang-th');
       if (mode === 'en') document.body.classList.add('lang-en');
@@ -2640,6 +2652,7 @@ body {
       }
 
       fb.innerHTML = html;
+      reorderBilingualContent(fb);
       fb.classList.add('show');
     }
 
@@ -2683,15 +2696,100 @@ body {
         </div>`;
       }).join('');
 
+      reorderBilingualContent(container);
       Object.keys(saved).forEach(k => {
         renderFeedback(parseInt(k, 10), saved[k]);
       });
       updateScoreBoard();
     };
 
+    function renderFillBlanks() {
+      const questions = window.FILL_BLANK_DATA;
+      const quizSection = document.getElementById('quiz-section');
+      if (!Array.isArray(questions) || !questions.length || !quizSection ||
+          document.getElementById('fill-blank-section')) return;
+
+      const section = document.createElement('section');
+      section.className = 'card';
+      section.id = 'fill-blank-section';
+      section.innerHTML = '<h2>✍️ Fill in the Blank Practice / แบบฝึกหัดเติมคำ</h2>' +
+        '<p><span class="en-text">Complete each sentence. English appears first, followed by a Thai translation. Answers may be entered in either language.</span>' +
+        '<span class="th-text">เติมคำในแต่ละประโยค โดยแสดงภาษาอังกฤษก่อนคำแปลไทย พิมพ์คำตอบได้ทั้งภาษาอังกฤษหรือภาษาไทย</span></p>' +
+        '<p class="fill-blank-score" id="fill-blank-score" aria-live="polite"></p>' +
+        '<div id="fill-blank-container"></div>';
+      quizSection.parentNode.insertBefore(section, quizSection);
+
+      const container = section.querySelector('#fill-blank-container');
+      const score = section.querySelector('#fill-blank-score');
+      const results = [];
+
+      function normalizeAnswer(value) {
+        return String(value || '').normalize('NFKC').toLocaleLowerCase()
+          .replace(/[^\p{L}\p{N}]/gu, '');
+      }
+
+      function updateScore() {
+        const answered = results.filter(result => result !== undefined).length;
+        const correct = results.filter(result => result === true).length;
+        score.innerHTML = '<span class="en-text">Score: ' + correct + '/' + questions.length +
+          ' correct · ' + answered + '/' + questions.length + ' answered</span>' +
+          '<span class="th-text">คะแนน: ถูก ' + correct + '/' + questions.length +
+          ' ข้อ · ตอบแล้ว ' + answered + '/' + questions.length + ' ข้อ</span>';
+      }
+
+      questions.forEach((question, index) => {
+        const card = document.createElement('article');
+        card.className = 'fill-blank-card';
+        card.innerHTML = '<div class="q-title"><span class="q-num">Q' + (index + 1) + '</span>' +
+          '<div class="fill-blank-prompts"><div class="en-text">' + question.en + '</div>' +
+          '<div class="th-text">' + question.th + '</div></div></div>' +
+          '<label class="fill-blank-entry"><span class="en-text">Your answer</span>' +
+          '<span class="th-text">คำตอบของคุณ</span><input type="text" autocomplete="off" ' +
+          'aria-label="Answer to fill-in-the-blank question ' + (index + 1) + '"></label>' +
+          '<button type="button" class="btn btn-primary fill-blank-check">Check answer / ตรวจคำตอบ</button>' +
+          '<div class="fill-blank-feedback" aria-live="polite"></div>';
+
+        const input = card.querySelector('input');
+        const checkButton = card.querySelector('.fill-blank-check');
+        const feedback = card.querySelector('.fill-blank-feedback');
+
+        function checkAnswer() {
+          const entered = normalizeAnswer(input.value);
+          if (!entered) {
+            feedback.innerHTML = '<span class="en-text">Type an answer first.</span>' +
+              '<span class="th-text">กรุณาพิมพ์คำตอบก่อน</span>';
+            reorderBilingualContent(feedback);
+            input.focus();
+            return;
+          }
+          const accepted = question.answers.map(normalizeAnswer);
+          const correct = accepted.includes(entered);
+          results[index] = correct;
+          card.classList.toggle('answered-correct', correct);
+          card.classList.toggle('answered-wrong', !correct);
+          feedback.innerHTML = correct
+            ? '<strong class="en-text">✅ Correct!</strong><strong class="th-text">✅ ถูกต้อง!</strong>'
+            : '<span class="en-text">Answer: <strong>' + question.answerEn + '</strong></span>' +
+              '<span class="th-text">คำตอบ: <strong>' + question.answerTh + '</strong></span>';
+          reorderBilingualContent(feedback);
+          updateScore();
+        }
+
+        checkButton.addEventListener('click', checkAnswer);
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') checkAnswer();
+        });
+        container.appendChild(card);
+      });
+
+      reorderBilingualContent(section);
+      updateScore();
+    }
+
     if (window.QUIZ_DATA) {
       window.renderQuiz();
     }
+    renderFillBlanks();
 
     if (chapterId === 'hub') {
       try {
@@ -2712,12 +2810,9 @@ body {
   } else {
     initApp();
   }
-})();
-</script>
+})();</script>
 
-<script>
-
-/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
+<script>/* === GoodNotes Annotation Engine (Per-Device IndexedDB + localStorage) === */
 (function() {
   function initGoodNotes() {
     if (document.getElementById('gn-toolbar')) return;
@@ -2733,6 +2828,9 @@ body {
     let color = '#ef4444';
     let size = 4;
     let isDrawing = false;
+    let strokeFrame = 0;
+    let renderedPointCount = 0;
+    let canvasScale = 1;
     let currentStroke = null;
     let strokes = [];
     let stickers = [];
@@ -2870,16 +2968,21 @@ body {
     function resizeCanvas() {
       const { w, h } = getDocSize();
       const dpr = window.devicePixelRatio || 1;
+      const scale = Math.min(dpr, Math.sqrt(16000000 / Math.max(1, w * h)));
+      const pixelWidth = Math.max(1, Math.round(w * scale));
+      const pixelHeight = Math.max(1, Math.round(h * scale));
+      const changed = canvas.width !== pixelWidth || canvas.height !== pixelHeight ||
+        canvas.style.width !== w + 'px' || canvas.style.height !== h + 'px' ||
+        canvasScale !== scale;
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       stickerLayer.style.width = w + 'px';
       stickerLayer.style.height = h + 'px';
-      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      redrawAll();
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+      canvasScale = scale;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      if (changed) redrawAll();
     }
 
     function drawStroke(s) {
@@ -2914,8 +3017,44 @@ body {
       ctx.restore();
     }
 
+    function drawStrokeSegment(s, startIndex) {
+      const points = s.points;
+      if (!points || points.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (s.tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = s.size * 3.8;
+      } else if (s.tool === 'highlighter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 0.34;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size * 4.5;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1.0;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size;
+      }
+      const first = points[Math.min(startIndex, points.length - 1)];
+      ctx.beginPath();
+      ctx.moveTo(first.x, first.y);
+      for (let i = Math.max(startIndex + 1, 1); i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      if (points.length === 1) {
+        ctx.lineTo(first.x + 0.1, first.y + 0.1);
+      }
+      ctx.stroke();
+      ctx.restore();
+      renderedPointCount = points.length;
+    }
+
     function redrawAll() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const { w, h } = getDocSize();
+      ctx.clearRect(0, 0, w, h);
       for (const s of strokes) drawStroke(s);
       if (currentStroke) drawStroke(currentStroke);
     }
@@ -2933,23 +3072,38 @@ body {
       canvas.setPointerCapture(e.pointerId);
       isDrawing = true;
       currentStroke = { tool: mode, color, size: Number(size), points: [getDocPoint(e)] };
-      redrawAll();
+      renderedPointCount = 0;
+      drawStrokeSegment(currentStroke, 0);
     });
 
     canvas.addEventListener('pointermove', (e) => {
       if (!isDrawing || !currentStroke) return;
       e.preventDefault();
       currentStroke.points.push(getDocPoint(e));
-      redrawAll();
+      if (!strokeFrame) {
+        strokeFrame = requestAnimationFrame(() => {
+          strokeFrame = 0;
+          if (currentStroke && renderedPointCount < currentStroke.points.length) {
+            drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+          }
+        });
+      }
     });
 
     function finishStroke() {
       if (!isDrawing) return;
       isDrawing = false;
       if (currentStroke) {
+        if (strokeFrame) {
+          cancelAnimationFrame(strokeFrame);
+          strokeFrame = 0;
+        }
+        if (renderedPointCount < currentStroke.points.length) {
+          drawStrokeSegment(currentStroke, Math.max(0, renderedPointCount - 1));
+        }
         strokes.push(currentStroke);
         currentStroke = null;
-        redrawAll();
+        renderedPointCount = 0;
         saveState();
       }
     }
@@ -3175,12 +3329,20 @@ body {
     });
 
     // Keep canvas aligned when sections/answers expand or collapse
+    let resizeFrame = 0;
+    function scheduleCanvasResize() {
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resizeCanvas();
+      });
+    }
     if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => resizeCanvas());
+      const ro = new ResizeObserver(scheduleCanvasResize);
       ro.observe(document.body);
     }
-    window.addEventListener('resize', resizeCanvas);
-    setTimeout(resizeCanvas, 400);
+    window.addEventListener('resize', scheduleCanvasResize);
+    setTimeout(scheduleCanvasResize, 400);
 
     openDB().then(() => loadState());
   }
@@ -3190,8 +3352,6 @@ body {
   } else {
     initGoodNotes();
   }
-})();
-
-</script>
+})();</script>
 </body>
 </html>
